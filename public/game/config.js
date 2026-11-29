@@ -225,6 +225,37 @@ export const SPECIES = {
       { code: 'CAS', name: 'caspofungin', zone: 12 },
     ],
   },
+  fiona: {
+    facts: [
+      "Fiona doesn't bud: she grows longer, then splits down the middle into two equal cells.",
+      "Fiona was first isolated from East African millet beer; *pombe* means \"beer\" in Swahili.",
+      "Studying Fiona helped win a 2001 Nobel Prize for how cells control their division.",
+      "Fiona's genus name, *Schizosaccharomyces*, means \"splitting sugar fungus.\"",
+      "Fiona grows mainly from her ends, so her rod-shaped cells lengthen, not widen.",
+      "Fiona builds a new wall, called a septum, across her middle before she splits in two.",
+      "Fiona's two halves are nearly equal in size, unlike a budding yeast's mother and bud.",
+      "Fiona is a sac fungus on an old branch of her own, apart from budding yeasts like Sasha.",
+      "Scientists grow Fiona in labs worldwide to learn how cells grow, copy DNA and divide.",
+      "Fiona can ferment sugar into alcohol and has been found in fermented drinks.",
+    ],
+    scientific: 'Schizosaccharomyces pombe',
+    color: '#4a4fb8', // for her name above the dish
+    kind: 'yeast',
+    // Capsule-shaped cells that split in two instead of budding (see
+    // yeast.js), with a new wall (septum) in her `wall` color.
+    fission: true,
+    // All periwinkle. Her cells have no glint, so `highlight` goes unused.
+    colors: { fill: '#e2e4fb', stroke: '#5b5fc7', highlight: '#eef0fd', dark: '#2b2d6e', wall: '#a3a8ee' },
+    // There are no standard disk sizes for Schizosaccharomyces, so these are
+    // estimates.
+    antifungals: [
+      { code: 'AMB', name: 'amphotericin B', zone: 20 },
+      { code: 'TRB', name: 'terbinafine', zone: 24 },
+      { code: 'VOR', name: 'voriconazole', zone: 22 },
+      { code: 'ITC', name: 'itraconazole', zone: 20 },
+      { code: 'FLC', name: 'fluconazole', zone: 12 },
+    ],
+  },
   ruby: {
     facts: [
       "Ruby is the \"bleeding tooth fungus\": her young white cap oozes bright red drops.",

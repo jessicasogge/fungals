@@ -99,3 +99,10 @@ export const CIGAR_SPACING = 1.35;
 // Neve's capsule
 export const CAPSULE = 1.5;
 export const CAPSULE_SPACING = 1.4;
+
+// Fiona's capsule-shaped cells (fission yeast): FISSION_LENGTH end to end
+// and FISSION_WIDTH across, in SVG units, with round ends. They cluster
+// like Maizey's cigars, spaced FISSION_SPACING times as far apart.
+export const FISSION_LENGTH = R * 2.3;
+export const FISSION_WIDTH = R * 1.15;
+export const FISSION_SPACING = 1.35;

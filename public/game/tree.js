@@ -28,6 +28,11 @@ export const TREE = {
           note: 'Make their spores inside a tiny sac.',
           kids: [
             {
+              id: 'fission', name: 'Fission yeasts and cousins', sci: 'Taphrinomycotina',
+              note: 'An old branch of sac fungi. Its yeasts split in two instead of budding.',
+              kids: gals('fiona'),
+            },
+            {
               id: 'budding', name: 'Budding yeasts', sci: 'Saccharomycotina',
               note: 'Single cells that bud to multiply.',
               kids: gals('sasha', 'candi', 'peachy', 'yara'),

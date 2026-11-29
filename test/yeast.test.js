@@ -640,6 +640,75 @@ describe('a yeast with cigar-shaped cells (Maizey)', () => {
   });
 });
 
+describe('a yeast that splits in two (Fiona)', () => {
+  it('draws capsule-shaped cells with round ends and no glint', () => {
+    const player = makeGroup('fiona', { isPlayer: true });
+    const body = player.svg.querySelector('.cell-body');
+    expect(body.tagName).toBe('path');
+    expect(body.getAttribute('d').match(/A/g)).toHaveLength(2);
+    expect(player.svg.querySelector(`[fill="${SPECIES.fiona.colors.highlight}"]`)).toBeNull();
+  });
+
+  it('grows her own cell to twice her length, pinching in, instead of swelling a bud', () => {
+    const player = makeGroup('fiona', { isPlayer: true });
+    const width = () => Number(player.svg.getAttribute('viewBox').split(' ')[2]);
+    const before = width();
+    player.startBud();
+    expect(Math.abs(Math.sin(player.budding.angle))).toBeLessThan(1e-9);
+    player.update(0.35);
+    expect(player.svg.querySelector('.bud')).toBeNull();
+    expect(player.svg.querySelector('.splitting')).not.toBeNull();
+    // Not halfway yet: no wall.
+    expect(player.svg.querySelector('.septum')).toBeNull();
+    player.update(1);
+    expect(width()).toBeGreaterThan(before * 1.5);
+    // Pinched in at the middle, where her new wall is: the top edge dips
+    // below her ends.
+    const d = player.svg.querySelector('.splitting').getAttribute('d');
+    const [, top, dip] = d.match(/^M \S+ (\S+) Q 0 (\S+)/).map(Number);
+    expect(dip).toBeGreaterThan(top + 1);
+    const wall = player.svg.querySelector('.septum');
+    expect(wall.getAttribute('stroke')).toBe(SPECIES.fiona.colors.wall);
+    expect(wall.getAttribute('opacity')).toBe('1');
+  });
+
+  it('puts her new wall at the middle of her doubled cell, one cell from her face', () => {
+    const player = makeGroup('fiona', { isPlayer: true });
+    player.startBud();
+    player.budding.angle = Math.PI;
+    player.update(1);
+    const [, x] = player.svg.querySelector('.septum').getAttribute('d').match(/^M (\S+)/);
+    expect(Number(x)).toBeCloseTo(-23 / 2);
+    // The twin pinches off a whole cell length away, out past that end.
+    const unit = player.reach() / (23 / 2); // pixels per SVG unit
+    expect(player.budSpot()[0] - player.x).toBeCloseTo(-23 * unit);
+  });
+
+  it('splits into a full-size twin, and her offspring do too', () => {
+    const player = makeGroup('fiona', { isPlayer: true, x: 0 });
+    const cluster = makeGroup('fiona', { x: 40, y: 0 });
+    player.startBud();
+    player.update(1);
+    expect(player.budReady()).toBe(true);
+    player.divide([cluster], DISH_RADIUS);
+    expect(player.budding).toBeNull();
+    expect(player.svg.querySelector('.splitting')).toBeNull();
+    expect(cluster.cells.at(-1).grow).toBe(1);
+    const lone = makeGroup('fiona', { x: -150, y: 0 });
+    const child = lone.divide([], DISH_RADIUS);
+    expect(child.cells[0].grow).toBe(1);
+  });
+
+  it('clusters her cells about as far apart as Maizey\'s', () => {
+    const spread = (name) => {
+      const group = makeGroup(name, { x: 30, y: 0 });
+      const spot = group.attachSpot(130, 0, [], DISH_RADIUS);
+      return Math.hypot(spot.x, spot.y);
+    };
+    expect(spread('fiona')).toBeCloseTo(spread('maizey'), 0);
+  });
+});
+
 describe('a yeast in a capsule (Neve)', () => {
   it('wraps her round cell in a glossy capsule, drawn behind it', () => {
     const player = makeGroup('neve', { isPlayer: true });

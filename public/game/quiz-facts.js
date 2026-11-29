@@ -155,4 +155,10 @@ export const QUIZ_FACTS = {
     "Esme's species name, *esculenta*, means \"good to eat.\"",
     "Esme keeps her wild rice host from flowering and makes its stems swell.",
   ],
+  fiona: [
+    "Fiona doesn't bud: she grows longer, then splits down the middle into two equal cells.",
+    "Fiona was first found in African millet beer, and *pombe* means \"beer\" in Swahili.",
+    "Fiona's genus name, *Schizosaccharomyces*, means \"splitting sugar fungus.\"",
+    "Fiona's two halves are twins, the same size, unlike a budding yeast's mother and bud.",
+  ],
 };
