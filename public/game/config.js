@@ -228,15 +228,15 @@ export const SPECIES = {
   fiona: {
     facts: [
       "Fiona doesn't bud: she grows longer, then splits down the middle into two equal cells.",
-      "Fiona was first found in African millet beer, and *pombe* means \"beer\" in Swahili.",
-      "Studying Fiona helped win a Nobel Prize for how cells decide when to divide.",
+      "Fiona was first isolated from East African millet beer; *pombe* means \"beer\" in Swahili.",
+      "Studying Fiona helped win a 2001 Nobel Prize for how cells control their division.",
       "Fiona's genus name, *Schizosaccharomyces*, means \"splitting sugar fungus.\"",
-      "Fiona grows only at her ends, so her capsule-shaped cells get longer but not wider.",
+      "Fiona grows mainly from her ends, so her rod-shaped cells lengthen, not widen.",
       "Fiona builds a new wall, called a septum, across her middle before she splits in two.",
-      "Fiona's two halves are twins, the same size, unlike a budding yeast's mother and bud.",
+      "Fiona's two halves are nearly equal in size, unlike a budding yeast's mother and bud.",
       "Fiona is a sac fungus on an old branch of her own, apart from budding yeasts like Sasha.",
       "Scientists grow Fiona in labs worldwide to learn how cells grow, copy DNA and divide.",
-      "Fiona can ferment sugar into alcohol, which is how she ended up in millet beer.",
+      "Fiona can ferment sugar into alcohol and has been found in fermented drinks.",
     ],
     scientific: 'Schizosaccharomyces pombe',
     color: '#4a4fb8', // for her name above the dish
