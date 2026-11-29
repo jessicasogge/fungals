@@ -1,14 +1,14 @@
 import { touchesDisk } from './antifungal.js';
 import {
-  CAPSULE, CAPSULE_SPACING, chainSpot, CIGAR_LENGTH, CIGAR_SPACING, CIGAR_WIDTH, clusterSpot, R, ROD_LENGTH,
-  ROD_WIDTH,
+  CAPSULE, CAPSULE_SPACING, chainSpot, CIGAR_LENGTH, CIGAR_SPACING, CIGAR_WIDTH, clusterSpot, FISSION_LENGTH,
+  FISSION_SPACING, FISSION_WIDTH, R, ROD_LENGTH, ROD_WIDTH,
 } from './attach.js';
 import { GAME } from './config.js';
 import { idlePose, newMover } from './mover.js';
 import { coaster } from './physics.js';
 
-// Budding yeast (Sasha, Candi, Olive, Yara, Peachy, Maizey, Neve): the
-// player stays one cell.
+// Budding yeast (Sasha, Candi, Olive, Yara, Peachy, Maizey, Neve, Esme), and
+// Fiona, who splits instead: the player stays one cell.
 // Eating grows a bud that pinches off; daughters form clusters up to GROUP_CAP,
 // growing toward where the player budded.
 //
@@ -22,6 +22,12 @@ import { coaster } from './physics.js';
 //
 // `capsule` (Neve): round cells, each in a thick, glossy, see-through
 // capsule, drawn under all the cells; her clusters are spaced to fit them.
+//
+// `fission` (Fiona): capsule-shaped cells that don't bud. Where the others
+// swell a bud, the player's own cell grows to twice her length, pinches in
+// at the middle, and a new wall (septum) forms there; the far half then
+// pinches off as a full-size twin. Her daughters start full size too, and
+// cluster like Maizey's cigars. The player stays level.
 export function yeastGroup({ mover, svg, species, isPlayer }) {
   const CELL_SIZE = 5; // one cell's width, as a percent of the dish
   const OUTLINE = 1.7; // each cell's outline width, in SVG units
@@ -30,8 +36,10 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
   const cigars = Boolean(species.cigars);
   const capsule = Boolean(species.capsule);
   const perox = Boolean(species.peroxisomes);
-  // A long cell (a rod or a cigar) buds from her ends; her length tip to tip.
-  const LONG = rods ? ROD_LENGTH : cigars ? CIGAR_LENGTH : 0;
+  const fission = Boolean(species.fission);
+  // A long cell (a rod, a cigar or a capsule) buds or splits from her ends;
+  // her length tip to tip.
+  const LONG = rods ? ROD_LENGTH : cigars ? CIGAR_LENGTH : fission ? FISSION_LENGTH : 0;
   // How far a cell reaches from its middle, at most: half a long cell's
   // length, or an oval's radius.
   const CELL_REACH = LONG ? LONG / 2 : capsule ? R * CAPSULE : R;
@@ -66,10 +74,14 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
   const BUD_SWELL_MS = 700;
   const GROW_MS = 1500;
 
+  // How far along the player's bud (or Fiona's split) is, 0 to 1.
+  const budProgress = () => Math.min(1, group.budding.ms / BUD_SWELL_MS);
+
   // How big the player's bud is right now, as a fraction of a full cell.
+  // Fiona's twin is always full size: she splits in half, not in a bud.
   function budSize() {
-    const t = Math.min(1, group.budding.ms / BUD_SWELL_MS);
-    return BUD_START + (BUD_PINCH - BUD_START) * t;
+    if (fission) return 1;
+    return BUD_START + (BUD_PINCH - BUD_START) * budProgress();
   }
 
   // Where the player's bud is, in SVG units: just outside her outline in the
@@ -78,6 +90,12 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
     const { angle } = group.budding;
     const r = R * budSize();
     const sin = Math.sin(angle);
+    if (fission) {
+      // The far half of her lengthening cell, a whole cell length out once
+      // she's doubled.
+      const d = LONG * budProgress();
+      return [Math.cos(angle) * d, sin * d, LONG / 2];
+    }
     if (LONG) {
       // Out past her end, joined to her where the two rounded tips meet.
       const half = (LONG / 2) * budSize();
@@ -135,9 +153,42 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
       `C ${h} ${k * 0.58} ${h * 0.57} ${k} 0 ${k} C ${-h * 0.57} ${k} ${-h} ${k * 0.58} ${-h} 0 Z`;
   }
 
+  // A capsule `l` long and `w` wide, centered on (0, 0) and lying along x,
+  // with round ends, its sides pinched in `pinch` at the middle.
+  function capsulePath(l, w, pinch = 0) {
+    const [h, r] = [l / 2 - w / 2, w / 2];
+    return `M ${-h} ${-r} Q 0 ${-r + 2 * pinch} ${h} ${-r} A ${r} ${r} 0 0 1 ${h} ${r} ` +
+      `Q 0 ${r - 2 * pinch} ${-h} ${r} A ${r} ${r} 0 0 1 ${-h} ${-r} Z`;
+  }
+
+  // Fiona's own cell while she splits: grown out past one end to up to
+  // twice her length, pinching in at the middle, where her new wall fades
+  // in once it's clear of her face. Her face stays on her half.
+  function splittingMarkup(c) {
+    const t = budProgress();
+    const way = Math.cos(group.budding.angle) < 0 ? -1 : 1;
+    const mid = c.x + (way * LONG * t) / 2;
+    const half = FISSION_WIDTH / 2;
+    const pinch = half * 0.35 * Math.max(0, t * 2 - 1);
+    let out = `<path class="cell-body splitting" d="${capsulePath(LONG * (1 + t), FISSION_WIDTH, pinch)}" ` +
+      `transform="translate(${mid} ${c.y})" fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="${OUTLINE}" />`;
+    const wall = Math.max(0, Math.min(1, (t - 0.7) / 0.2));
+    if (wall > 0) {
+      const reach = half - pinch - OUTLINE;
+      out += `<path class="septum" d="M ${mid} ${c.y - reach} L ${mid} ${c.y + reach}" stroke="${colors.wall}" ` +
+        `stroke-width="${OUTLINE * 0.8}" stroke-linecap="round" opacity="${wall}" />`;
+    }
+    return out;
+  }
+
   function cellBody(c) {
     const paint = `fill="${colors.fill}" stroke="${colors.stroke}" stroke-width="${OUTLINE}"`;
     const size = c.grow ?? 1;
+    if (fission) {
+      if (c.face && group.budding) return splittingMarkup(c);
+      return `<path class="cell-body" d="${capsulePath(LONG * size, FISSION_WIDTH * size)}" ` +
+        `transform="translate(${c.x} ${c.y}) rotate(${c.tilt ?? 0})" ${paint} />`;
+    }
     if (LONG) {
       const d = rods
         ? eggPath(ROD_LENGTH * size, ROD_WIDTH * size)
@@ -184,13 +235,14 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
   }
 
   function cellMarkup(c) {
-    let out = cellBody(c) + (rods ? droplets(c) : shine(c));
+    // Fiona's cells have no glint.
+    let out = cellBody(c) + (rods ? droplets(c) : fission ? '' : shine(c));
     if (perox) out += peroxisomes(c);
     if (c.face) {
       out +=
         // A cigar is slimmer than an oval, so her face is a little smaller
         // and sits a touch higher, to keep her cheeks inside her outline.
-        `<g transform="translate(${c.x} ${c.y})${cigars ? ' translate(0 -0.6) scale(0.82)' : ''}">` +
+        `<g transform="translate(${c.x} ${c.y})${cigars || fission ? ' translate(0 -0.6) scale(0.82)' : ''}">` +
         `<circle cx="-3.6" cy="0" r="2" fill="${colors.dark}" />` +
         `<circle cx="3.6" cy="0" r="2" fill="${colors.dark}" />` +
         '<circle cx="-3" cy="-0.6" r="0.75" fill="white" />' +
@@ -204,9 +256,9 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
   }
 
   // The player's swelling bud, drawn behind her so her outline crosses it,
-  // like the gals' pictures.
+  // like the gals' pictures. (Fiona's split is part of her own cell.)
   function budMarkup() {
-    if (!group.budding) return '';
+    if (!group.budding || fission) return '';
     const [bx, by] = budCenter();
     return cellMarkup({ x: bx, y: by, grow: budSize(), tilt: 0, bud: true });
   }
@@ -331,8 +383,9 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
         return !disks.some((disk) =>
           touchesDisk(disk, [[sx, sy, cellRadius]], dishRadius));
       };
-      // Maizey's cigars and Neve's capsules need a little more room.
-      const spacing = cigars ? CIGAR_SPACING : capsule ? CAPSULE_SPACING : 1;
+      // Maizey's cigars, Fiona's capsules and Neve's capsules need a little
+      // more room.
+      const spacing = cigars ? CIGAR_SPACING : fission ? FISSION_SPACING : capsule ? CAPSULE_SPACING : 1;
       const spot = rods
         ? chainSpot(group.cells, px, py, allowed)
         : clusterSpot(group.cells, group.twist, px, py, allowed, spacing);
@@ -360,11 +413,12 @@ export function yeastGroup({ mover, svg, species, isPlayer }) {
     // has room and is close enough (and not onto an antifungal disk), or else
     // starts a new one. `from` is where she starts in the dish: the player's
     // bud, if one has swelled on her side, or else the cell in an offspring
-    // group that ate a nutrient. She starts as small as the bud was.
+    // group that ate a nutrient. She starts as small as the bud was, or full
+    // size for Fiona, whose daughters are her twins.
     // Returns the new group, or null if the daughter joined one.
     divide(others, dishRadius, disks = [], from = group.budding ? group.budSpot() : [group.x, group.y]) {
       const [fx, fy] = from;
-      const grow = group.budding ? budSize() : BUD_START;
+      const grow = fission ? 1 : group.budding ? budSize() : BUD_START;
       if (group.budding) {
         // Pinched off: the bud is the daughter now.
         group.budding = null;

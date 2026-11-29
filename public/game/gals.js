@@ -455,6 +455,26 @@ export const GALS = [
       ${face(82, 89, '#2d4a12')}
     `,
   },
+  // Fiona: Schizosaccharomyces pombe, the fission yeast, drawn mid-split:
+  // one long, capsule-shaped periwinkle cell, pinching in a little at the
+  // middle, where a new wall (septum) is forming. Her face is on one half.
+  // In the dish she splits in two instead of budding (see yeast.js).
+  {
+    id: 'fiona',
+    name: 'Fiona',
+    looks: 'a periwinkle Schizosaccharomyces pombe yeast: one long, capsule-shaped cell, pinching in at the middle where a new wall is forming, about to split in two',
+    motion: 'bob',
+    frames: { home: '12 14 184 184', picker: '16 18 176 176', dish: '12 14 184 184' },
+    art: `
+      <g transform="rotate(-10 100 111)">
+        <!-- her capsule-shaped cell, grown long and pinching in a little at the middle, where she is about to split in two -->
+        <path d="M 61 76 C 80 76 92 79.5 100 79.5 C 108 79.5 120 76 139 76 A 35 35 0 0 1 139 146 C 120 146 108 142.5 100 142.5 C 92 142.5 80 146 61 146 A 35 35 0 0 1 61 76 Z" fill="#e2e4fb" stroke="#5b5fc7" stroke-width="4" stroke-linejoin="round" />
+        <!-- the new wall (septum) across her middle: each half becomes a whole new cell -->
+        <path d="M 100 82 L 100 140" stroke="#a3a8ee" stroke-width="3" stroke-linecap="round" />
+      </g>
+      ${face(63, 112, '#2b2d6e')}
+    `,
+  },
   // Ruby: Hydnellum peckii, the bleeding tooth fungus: a fuzzy white
   // mushroom cap beaded with red drops, with spikes ("teeth") underneath. In
   // the dish she plays like Fumi (see mold.js), and her colonies bead with

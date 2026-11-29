@@ -35,6 +35,9 @@ describe('the family tree', () => {
     expect(lineage('neve')).not.toContain(branchById('sac'));
     expect(lineage('olive').at(-1)).toBe(lineage('maizey').at(-1));
     expect(lineage('esme').at(-1)).toBe(lineage('maizey').at(-1));
+    // Fiona is a sac fungus, but on her own branch, apart from the budding yeasts.
+    expect(lineage('fiona')).toContain(branchById('sac'));
+    expect(lineage('fiona')).not.toContain(branchById('budding'));
   });
 
   it('finds the gals on any branch, however far down', () => {
