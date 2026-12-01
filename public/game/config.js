@@ -689,16 +689,16 @@ export const SPECIES = {
   },
   allie: {
     facts: [
-      "Allie is one of the most common molds in the air, and a top cause of mold allergies.",
-      "Allie's spores fly highest on warm, dry, windy days, when allergy counts climb.",
-      "Allie makes the dark spots on old tomatoes, apples and potato leaves.",
+      "Allie is among the most common airborne molds and a well-known cause of allergies.",
+      "Allie's spores often peak on warm, dry, windy days, when allergy counts climb.",
+      "Allie and her close relatives cause dark leaf spots and fruit rots on many crops.",
       "Allie's spores grow in chains, the youngest at the tip, each on the beak of the last.",
       "Allie's big spores are split into little \"windowpanes\" by walls running both ways.",
       "Allie's spores are dark from melanin, a pigment that also colors skin and hair.",
-      "Allie's dark melanin helps her spores survive sunlight and drying out.",
-      "Allie lives on plants and in soil, and indoors on damp walls and window frames.",
-      "Allie is a sac fungus, on a branch with many molds that make spots on leaves.",
-      "Allie's colonies on agar turn dark olive-brown and velvety from the middle out.",
+      "Allie's dark pigment can help her spores survive sunlight and drying out.",
+      "Allie lives on plants and in soil, and indoors where damp builds up.",
+      "Allie is a sac fungus, on a branch with many molds that spot leaves.",
+      "Allie's colonies on agar are fast-growing, dark olive-brown, and suede-like.",
     ],
     scientific: 'Alternaria alternata',
     color: '#6b5a2e', // for her name above the dish
