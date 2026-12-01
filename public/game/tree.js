@@ -48,7 +48,7 @@ export const TREE = {
                 },
                 {
                   id: 'dothideo', name: 'Dark molds and leaf spots', sci: 'Dothideomycetes',
-                  note: 'Dark molds, many with windowpane spores, on leaves and in the air.',
+                  note: 'Dark molds and plant fungi, many with spotting or dark windowpane spores.',
                   kids: gals('allie'),
                 },
                 {
