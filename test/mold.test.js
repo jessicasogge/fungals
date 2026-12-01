@@ -430,6 +430,17 @@ describe("Phoebe's colonies", () => {
   });
 });
 
+describe("Allie's colonies", () => {
+  it('darken to a velvety olive-brown', () => {
+    const layer = document.createElement('div');
+    document.querySelector('.agar').append(layer);
+    const colonies = moldColonies({ layer, nutrients: fakeNutrients(), colors: SPECIES.allie.colors, velvety: true });
+    const colony = colonies.plant(0, 0);
+    expect(colony.el.classList).toContain('velvety');
+    expect(colony.el.style.getPropertyValue('--spores')).toBe(SPECIES.allie.colors.spores);
+  });
+});
+
 describe("Bea's pods", () => {
   let layer;
   beforeEach(() => {

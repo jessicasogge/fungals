@@ -687,6 +687,33 @@ export const SPECIES = {
       { code: 'ITC', name: 'itraconazole', zone: 13 },
     ],
   },
+  allie: {
+    facts: [
+      "Allie is among the most common airborne molds and a well-known cause of allergies.",
+      "Allie's spores often peak on warm, dry, windy days, when allergy counts climb.",
+      "Allie and her close relatives cause dark leaf spots and fruit rots on many crops.",
+      "Allie's spores grow in chains, the youngest at the tip, each on the beak of the last.",
+      "Allie's big spores are split into little \"windowpanes\" by walls running both ways.",
+      "Allie's spores are dark from melanin, a pigment that also colors skin and hair.",
+      "Allie's dark pigment can help her spores survive sunlight and drying out.",
+      "Allie lives on plants and in soil, and indoors where damp builds up.",
+      "Allie is a sac fungus, on a branch with many molds that spot leaves.",
+      "Allie's colonies on agar are fast-growing, dark olive-brown, and suede-like.",
+    ],
+    scientific: 'Alternaria alternata',
+    color: '#6b5a2e', // for her name above the dish
+    kind: 'mold',
+    // Colonies darken to a velvety olive-brown (mold.js).
+    velvety: true,
+    colors: { fill: '#f1ead2', stroke: '#6b5a2e', highlight: '#ffffff', dark: '#3a2f12', spores: '#4f4626' },
+    // Estimated zones. No fluconazole: she shrugs it off.
+    antifungals: [
+      { code: 'POS', name: 'posaconazole', zone: 24 },
+      { code: 'AMB', name: 'amphotericin B', zone: 22 },
+      { code: 'VOR', name: 'voriconazole', zone: 16 },
+      { code: 'ITC', name: 'itraconazole', zone: 14 },
+    ],
+  },
   fumi: {
     facts: [
       "Fumi's species name, *fumigatus*, means \"smoky,\" for her smoky grey-green colonies.",
