@@ -124,7 +124,7 @@ npm test                # run the tests
 npm run test:coverage   # run them and check how much of the game they cover
 ```
 
-The tests use [Vitest](https://vitest.dev/). Most of the game logic runs in [jsdom](https://github.com/jsdom/jsdom), a simulated browser page. The coverage check fails if the tests leave game code untested (the thresholds are in [`vitest.config.js`](vitest.config.js)), and the deploy runs it, so untested code doesn't ship.
+The tests use [Vitest](https://vitest.dev/). Most of the game logic runs in [jsdom](https://github.com/jsdom/jsdom), a simulated browser page. The coverage check fails if the tests leave game code untested (the thresholds are in [`vitest.config.js`](vitest.config.js)), and the deploy runs it, so untested code doesn't ship. Every pull request also runs the tests, the coverage check and the art check (below) before it merges ([`.github/workflows/pr-checks.yml`](.github/workflows/pr-checks.yml)); each run saves the art check's pictures, under **Artifacts** on its Actions page.
 
 ### Checking the art
 

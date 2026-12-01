@@ -1,0 +1,35 @@
+# Checks every pull request before it merges: the tests with their coverage
+# thresholds (see vitest.config.js), and the art check (scripts/check-art.mjs).
+# The art check's contact sheet and close-ups are saved with each run.
+name: PR checks
+
+on:
+  pull_request:
+
+# A new push to a PR cancels its older run.
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:art
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: art-check
+          path: art-check/
+          if-no-files-found: ignore
