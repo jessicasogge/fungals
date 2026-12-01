@@ -710,10 +710,10 @@ export const SPECIES = {
     // There are no standard disk sizes for Alternaria, so these are
     // estimates. Like most molds she shrugs off fluconazole, so it isn't used.
     antifungals: [
-      { code: 'VOR', name: 'voriconazole', zone: 22 },
-      { code: 'POS', name: 'posaconazole', zone: 20 },
-      { code: 'ITC', name: 'itraconazole', zone: 18 },
-      { code: 'AMB', name: 'amphotericin B', zone: 12 },
+      { code: 'POS', name: 'posaconazole', zone: 24 },
+      { code: 'AMB', name: 'amphotericin B', zone: 22 },
+      { code: 'VOR', name: 'voriconazole', zone: 16 },
+      { code: 'ITC', name: 'itraconazole', zone: 14 },
     ],
   },
   fumi: {
