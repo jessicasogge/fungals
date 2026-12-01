@@ -39,8 +39,8 @@ export function colonyRadius(seconds, { full = GAME.COLONY_FULL, grow = GAME.COL
 // same way (--sheen, 0 to 1). With `staining` (Ruthie), its red pigment
 // seeps out into the agar around it as it ripens (--stain, 0 to 1). With
 // `leaning` (Phoebe), it turns golden as it ripens, with the gold gathered
-// on the side facing the light (--lean, 0 to 1). With `velvety` (Allie),
-// it darkens from the middle out to a deep, velvety olive-brown.
+// on the side facing the light (--lean, 0 to 1). `velvety` (Allie): it
+// darkens to a velvety olive-brown.
 // Positions and sizes use fractions of the dish radius.
 export const DROPS = [
   // Where each drop sits on the colony (percent across and down), and how

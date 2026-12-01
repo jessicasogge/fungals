@@ -703,12 +703,10 @@ export const SPECIES = {
     scientific: 'Alternaria alternata',
     color: '#6b5a2e', // for her name above the dish
     kind: 'mold',
-    // Her colonies darken from the middle out to a deep, velvety olive-brown
-    // (see mold.js).
+    // Colonies darken to a velvety olive-brown (mold.js).
     velvety: true,
     colors: { fill: '#f1ead2', stroke: '#6b5a2e', highlight: '#ffffff', dark: '#3a2f12', spores: '#4f4626' },
-    // There are no standard disk sizes for Alternaria, so these are
-    // estimates. Like most molds she shrugs off fluconazole, so it isn't used.
+    // Estimated zones. No fluconazole: she shrugs it off.
     antifungals: [
       { code: 'POS', name: 'posaconazole', zone: 24 },
       { code: 'AMB', name: 'amphotericin B', zone: 22 },

@@ -1837,9 +1837,7 @@ body:not(.picker-page) .signature {
     0 0 5px 2px rgba(255, 255, 255, 0.95);
 }
 
-/* Allie's colonies (mold.js): pale and fuzzy at the edge, darkening from
-   the middle out to a deep, velvety olive-brown (her --spores color), with
-   fine fuzz all over. */
+/* Allie's colonies (mold.js): darken to a velvety olive-brown. */
 .colony.velvety {
   background:
     radial-gradient(circle, color-mix(in srgb, var(--spores, #4f4626) 92%, white) 0 calc(var(--ripe, 0%) * 0.55),
