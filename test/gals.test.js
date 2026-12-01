@@ -151,7 +151,7 @@ describe('byScientificName', () => {
     expect(order).toHaveLength(GALS.length);
     expect(new Set(order).size).toBe(GALS.length);
     expect(GALS).toEqual(before);
-    expect(order[0].id).toBe('fumi'); // Aspergillus fumigatus
+    expect(order[0].id).toBe('allie'); // Alternaria alternata
   });
 });
 

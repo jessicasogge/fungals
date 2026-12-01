@@ -47,6 +47,11 @@ export const TREE = {
                   kids: gals('fumi', 'miri', 'penelope', 'trixie', 'ruthie'),
                 },
                 {
+                  id: 'dothideo', name: 'Dark molds and leaf spots', sci: 'Dothideomycetes',
+                  note: 'Dark molds, many with windowpane spores, on leaves and in the air.',
+                  kids: gals('allie'),
+                },
+                {
                   id: 'flask', name: 'Flask fungi', sci: 'Sordariomycetes',
                   note: 'Many make their spores in flask-shaped bodies.',
                   kids: gals('rosie', 'ember', 'quinn'),

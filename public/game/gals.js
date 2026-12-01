@@ -951,6 +951,34 @@ export const GALS = [
       ${face(100, 104, '#4f3000')}
     `,
   },
+  // Allie: Alternaria alternata, an airborne mold: a short chain of
+  // olive-bronze spores on a little stalk, each club-shaped and tapering to
+  // a beak where the next grows, split into "windowpanes" by cross walls and
+  // fainter lengthwise ones (muriform). Her face is on the biggest spore. In
+  // the dish she plays like Fumi (see mold.js), and her colonies darken to a
+  // velvety olive-brown.
+  {
+    id: 'allie',
+    name: 'Allie',
+    looks: 'an olive-bronze Alternaria alternata mold: a short chain of club-shaped spores, each tapering to a beak where the next grows, divided into little windowpanes',
+    motion: 'bob',
+    frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    art: `
+      <!-- a short stalk up from the agar -->
+      <path class="bleed" d="M 100 192 L 100 174" stroke="#6b5a2e" stroke-width="9" stroke-linecap="round" />
+      <path class="bleed" d="M 100 192 L 100 174" stroke="#f1ead2" stroke-width="4.6" stroke-linecap="round" />
+      <!-- her chain of spores, youngest at the tip: each one club-shaped, tapering to a beak where the next grows, and divided by cross walls into little "windowpanes" -->
+      <g transform="translate(113.3 55.1) rotate(34)"><path d="M 0 0 C 10.4 0.0 11.0 -4.2 11.0 -11.2 C 11.0 -19.2 3.9 -19.3 2.6 -21.0 L 2.6 -32.4 A 2.6 2.6 0 0 0 -2.6 -32.4 L -2.6 -21.0 C -3.9 -19.3 -11.0 -19.2 -11.0 -11.2 C -11.0 -4.2 -10.4 0.0 0.0 0.0 Z" fill="#d7c48f" stroke="#6b5a2e" stroke-width="3" stroke-linejoin="round" /><path d="M -8.6 -9.5 L 8.6 -9.5 " stroke="#9c8a55" stroke-width="2" stroke-linecap="round" /><path d="M 0 -2.1 L 0 -17.8 " stroke="#b3a26e" stroke-width="1.5" stroke-linecap="round" /></g>
+      <g transform="translate(100.0 96.0) rotate(18)"><path d="M 0 0 C 17.1 0.0 18.0 -5.5 18.0 -14.7 C 18.0 -25.3 6.0 -33.1 4.0 -36.0 L 4.0 -42.0 A 4.0 4.0 0 0 0 -4.0 -42.0 L -4.0 -36.0 C -6.0 -33.1 -18.0 -25.3 -18.0 -14.7 C -18.0 -5.5 -17.1 0.0 0.0 0.0 Z" fill="#d7c48f" stroke="#6b5a2e" stroke-width="3" stroke-linejoin="round" /><path d="M -15.5 -10.8 L 15.5 -10.8 M -13.5 -23.0 L 13.5 -23.0 " stroke="#9c8a55" stroke-width="2" stroke-linecap="round" /><path d="M -4 -2.2 L -4 -10.8 M 4 -10.8 L 4 -23.0 M -2.5 -23.0 L -2.5 -31.7 " stroke="#b3a26e" stroke-width="1.5" stroke-linecap="round" /></g>
+      <g transform="translate(100.0 178.0) rotate(0)"><path d="M 0 0 C 38.0 0.0 40.0 -10.3 40.0 -27.5 C 40.0 -47.3 9.0 -62.6 6.0 -68.0 L 6.0 -80.0 A 6.0 6.0 0 0 0 -6.0 -80.0 L -6.0 -68.0 C -9.0 -62.6 -40.0 -47.3 -40.0 -27.5 C -40.0 -10.3 -38.0 0.0 0.0 0.0 Z" fill="#f1ead2" stroke="#6b5a2e" stroke-width="3.6" stroke-linejoin="round" /><path d="M -22.5 -53.0 L 22.5 -53.0 " stroke="#9c8a55" stroke-width="2.4" stroke-linecap="round" /><path d="M -8 -54.4 L -8 -61.2 M 8 -54.4 L 8 -61.2 " stroke="#b3a26e" stroke-width="1.8" stroke-linecap="round" /></g>
+      ${face(100, 148, '#3a2f12')}
+    `,
+    dishArt: `
+      <!-- one of her spores: club-shaped, tapering to a short beak, with a cross wall and a fainter lengthwise one -->
+      <g transform="translate(100 146)"><path d="M 0 0 C 38.0 0.0 40.0 -11.0 40.0 -29.4 C 40.0 -50.6 7.5 -66.2 5.0 -72.0 L 5.0 -87.0 A 5.0 5.0 0 0 0 -5.0 -87.0 L -5.0 -72.0 C -7.5 -66.2 -40.0 -50.6 -40.0 -29.4 C -40.0 -11.0 -38.0 0.0 0.0 0.0 Z" fill="#f1ead2" stroke="#6b5a2e" stroke-width="4" stroke-linejoin="round" /><path d="M -15.0 -61.9 L 15.0 -61.9" stroke="#9c8a55" stroke-width="2.4" stroke-linecap="round" /><path d="M 0 -61.9 L 0 -69.8" stroke="#b3a26e" stroke-width="1.8" stroke-linecap="round" /></g>
+      ${face(100, 114, '#3a2f12')}
+    `,
+  },
 ];
 
 // The home row shows at most HOME_MAX gals, so not every gal is on it.

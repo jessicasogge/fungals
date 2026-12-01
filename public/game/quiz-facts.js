@@ -161,4 +161,10 @@ export const QUIZ_FACTS = {
     "Fiona's genus name, *Schizosaccharomyces*, means \"splitting sugar fungus.\"",
     "Fiona's two halves are twins, the same size, unlike a budding yeast's mother and bud.",
   ],
+  allie: [
+    "Allie is one of the most common molds in the air, and a top cause of mold allergies.",
+    "Allie makes the dark spots on old tomatoes, apples and potato leaves.",
+    "Allie's spores grow in chains, the youngest at the tip, each on the beak of the last.",
+    "Allie's big spores are split into little \"windowpanes\" by walls running both ways.",
+  ],
 };
