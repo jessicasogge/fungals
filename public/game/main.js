@@ -55,10 +55,11 @@ function start() {
   // start new ones.
   const mold = species.kind === 'mold';
   const nutrients = scatterNutrients({ avoid: disks, count: mold ? GAME.MOLD_NUTRIENTS : GAME.YEAST_NUTRIENTS });
-  // Directions for a yeast, a mold, or Bea, whose spores grow pods.
-  const directions = (species.pods && 'for-pods') || (mold && 'for-mold');
+  // Directions for a yeast, Fiona (who splits), a mold, or Bea (pods).
+  const directions = (species.pods && 'for-pods') || (mold && 'for-mold')
+    || (species.fission && 'for-fission');
   for (const how of document.querySelectorAll('.how-to-play')) {
-    const kind = ['for-mold', 'for-pods'].find((c) => how.classList.contains(c));
+    const kind = ['for-mold', 'for-pods', 'for-fission'].find((c) => how.classList.contains(c));
     how.hidden = kind !== (directions || undefined);
   }
   if (mold) {
