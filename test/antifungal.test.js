@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { antifungalsFor, diskSpot, diskSpots, touchedDisk, touchesDisk, touchMessage, zoneWidth } from '../public/game/antifungal.js';
-import { GAME, LEVELS, SPECIES } from '../public/game/config.js';
+import { antifungalsFor, diskSpot, diskSpots, touchedDisk, touchesDisk, zoneWidth } from '../public/game/antifungal.js';
+import { GAME, SPECIES } from '../public/game/config.js';
 
 describe('diskSpot', () => {
   it('keeps the disk off the starting spot and away from the rim', () => {

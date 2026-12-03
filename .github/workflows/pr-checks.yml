@@ -1,5 +1,6 @@
-# Checks every pull request before it merges: the tests with their coverage
-# thresholds (see vitest.config.js), and the art check (scripts/check-art.mjs).
+# Checks every pull request before it merges: the linter (eslint.config.js),
+# the tests with their coverage thresholds (see vitest.config.js), and the art
+# check (scripts/check-art.mjs).
 # The art check's contact sheet and close-ups are saved with each run.
 name: PR checks
 
@@ -24,6 +25,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run test:coverage
       - run: npx playwright install --with-deps chromium
       - run: npm run check:art
