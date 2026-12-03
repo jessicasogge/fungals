@@ -88,3 +88,18 @@ describe('pages without a start button', () => {
     await expect(open('pal-picker.html')).resolves.toBeNull();
   });
 });
+
+describe('the daily dish link', () => {
+  it("names today's gal, with her picture, and opens the daily dish", async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 9, 10));
+    await open();
+    const { dailyGal, dayNumber } = await import('../public/game/daily.js');
+    const { GALS, galById } = await import('../public/game/gals.js');
+    const gal = galById(dailyGal(dayNumber(), GALS.map((g) => g.id)));
+    const link = document.querySelector('.daily-link');
+    expect(link.textContent.replace(/\s+/g, ' ').trim()).toBe(`Daily Dish: ${gal.name}`);
+    expect(link.querySelector('.gal-icon').classList).toContain(gal.id);
+    expect(link.getAttribute('href')).toBe('./petri-dish.html?daily');
+  });
+});

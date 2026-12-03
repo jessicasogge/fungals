@@ -35,6 +35,8 @@ vi.mock('../public/game/antifungal.js', async (importActual) => ({
 }));
 
 const { playGame } = await import('../public/game/game.js');
+const { dailyRun } = await import('../public/game/daily.js');
+const { track } = await import('../public/game/track.js');
 const { makeColony } = await import('../public/game/colony.js');
 
 // (jsdom changes import.meta.url to a web address, so find the file from the project folder.)
@@ -60,11 +62,11 @@ function makeFakeColony() {
 }
 
 // Start a level as Sasha (or `gal`) and return the pop-up.
-function start({ level = 1, target = LEVELS[level - 1].target, gal = 'sasha', disks = [] } = {}) {
+function start({ level = 1, target = LEVELS[level - 1].target, gal = 'sasha', disks = [], daily = null } = {}) {
   const galEl = document.createElement('div');
   galEl.dataset.gal = gal;
   galEl.dataset.name = gal[0].toUpperCase() + gal.slice(1);
-  playGame(galEl, SPECIES[gal], nutrients, disks, { level, target });
+  playGame(galEl, SPECIES[gal], nutrients, disks, { level, target, daily });
   return document.querySelector('.win-banner');
 }
 
@@ -347,5 +349,65 @@ describe('spreading zones', () => {
     const atGameOver = d.zone;
     for (let i = 0; i < 50; i++) frame(50);
     expect(d.zone).toBe(atGameOver);
+  });
+});
+
+describe('the daily dish', () => {
+  const daily = () => dailyRun(5, 'Sasha', document.querySelector('.daily-clock'));
+  const win = () => {
+    const banner = start({ level: 3, daily: daily() });
+    fake.colony.setCells(16);
+    frame();
+    vi.runAllTimers();
+    return banner;
+  };
+
+  it('counts cells under the daily dish, not a level', () => {
+    start({ level: 3, daily: daily() });
+    expect(document.querySelector('.cell-count').textContent).toBe('Daily dish #5 · 1 / 16 cells');
+    expect(document.querySelector('.daily-clock').hidden).toBe(false);
+  });
+
+  it('shows her time and a result to copy, and offers to try again', async () => {
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const banner = win();
+    expect(banner.querySelector('h2').textContent).toBe('New best!');
+    expect(banner.querySelector('.win-message').textContent).toBe('Sasha grew 16 cells in 0:00.0.');
+    expect(banner.querySelector('.play-again').textContent).toBe('Try again');
+    expect(banner.querySelector('.start-over').hidden).toBe(true);
+    const result = banner.querySelector('.daily-result');
+    expect(result.hidden).toBe(false);
+    expect(result.querySelector('.share-text').textContent).toBe('FunGals daily dish #5 🧫\nSasha: 16 cells in 0:00.0');
+    const copy = result.querySelector('.copy-result');
+    await copy.onclick();
+    expect(writeText).toHaveBeenCalledWith('FunGals daily dish #5 🧫\nSasha: 16 cells in 0:00.0');
+    expect(copy.textContent).toBe('Copied!');
+    expect(track).toHaveBeenCalledWith('daily-complete/sasha', 'Sasha finished Daily dish #5');
+  });
+
+  it('says how to copy it by hand when the clipboard is off limits', async () => {
+    vi.stubGlobal('navigator', { clipboard: { writeText: async () => { throw new Error('denied'); } } });
+    const copy = win().querySelector('.copy-result');
+    await copy.onclick();
+    expect(copy.textContent).toBe('Select the text to copy it');
+  });
+
+  it('offers to try the same dish again after a game over, with no "Start over"', () => {
+    const banner = start({ level: 3, daily: daily() });
+    fake.hit = disk(0.05);
+    frame();
+    vi.runAllTimers();
+    expect(banner.querySelector('.play-again').textContent).toBe('Try again');
+    expect(banner.querySelector('.start-over').hidden).toBe(true);
+    expect(banner.querySelector('.daily-result').hidden).toBe(true);
+  });
+
+  it("leaves the result box hidden in a normal level's pop-up", () => {
+    const banner = start({ level: 2 });
+    fake.colony.setCells(8);
+    frame();
+    vi.runAllTimers();
+    expect(banner.querySelector('.daily-result').hidden).toBe(true);
   });
 });

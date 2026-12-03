@@ -108,10 +108,11 @@ export function antifungalsFor(list, count) {
 }
 
 // Put one disk per antifungal on the agar and return where they are.
-export function placeAntifungals(antifungals) {
+// `random` lays them out (the daily dish passes a seeded one).
+export function placeAntifungals(antifungals, random = Math.random) {
   const agar = document.querySelector('.agar');
   const zones = antifungals.map((antifungal) => zoneWidth(antifungal.zone));
-  return diskSpots(zones).map((spot, i) => {
+  return diskSpots(zones, random).map((spot, i) => {
     const antifungal = antifungals[i];
     // The zone of inhibition: a clear ring around the disk, drawn underneath it.
     const zoneEl = document.createElement('div');
@@ -120,7 +121,7 @@ export function placeAntifungals(antifungals) {
     zoneEl.style.top = `${50 + spot.fy * 50}%`;
     zoneEl.style.width = `${(spot.r + spot.zone) * 100}%`;
     // A slightly uneven edge, different for each zone, like on a real plate.
-    const wobble = () => `${48 + Math.random() * 4}%`;
+    const wobble = () => `${48 + random() * 4}%`;
     zoneEl.style.borderRadius =
       `${wobble()} ${wobble()} ${wobble()} ${wobble()} / ${wobble()} ${wobble()} ${wobble()} ${wobble()}`;
     zoneEl.setAttribute('aria-hidden', 'true');

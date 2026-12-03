@@ -338,7 +338,8 @@ const podCount = (n) => `${n} ${n === 1 ? 'pod' : 'pods'}`;
 
 // The mold game loop: like the yeast game (game.js), but you plant colonies
 // instead of budding, and `target` is how many colonies win the level.
-export function playMold(galEl, species, nutrients, disks, { level = 1, target = LEVELS[0].colonies } = {}) {
+// `daily` is a daily dish's run (daily.js), timing it.
+export function playMold(galEl, species, nutrients, disks, { level = 1, target = LEVELS[0].colonies, daily = null } = {}) {
   const agar = document.querySelector('.agar');
   const count = species.pods ? podCount : colonyCount;
   const counter = document.querySelector('.cell-count');
@@ -378,7 +379,7 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
 
   function updateCounter() {
     const shown = Math.min(colonies.count(), target);
-    counter.textContent = `Level ${level} · ${shown} / ${count(target)}`;
+    counter.textContent = `${daily?.label ?? `Level ${level}`} · ${shown} / ${count(target)}`;
   }
 
   function stop() {
@@ -399,6 +400,7 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
       steer(spore, keys.direction(), touch.target(), GAME.SPORE_SPEED * radius * seconds,
         GAME.ARRIVE * radius, touch.drag(), GAME.DRAG_SPEED * radius * seconds);
       spore.place();
+      daily?.tick(seconds, spore.x, spore.y);
 
       const hit = touchedDisk(disks, spore.body(), radius);
       if (hit) {
@@ -429,9 +431,15 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
   function showWin() {
     const name = galEl.dataset.name;
     const gal = galEl.dataset.gal;
+    showFact(gal, species);
+    if (daily) {
+      track(`daily-complete/${gal}`, `${name} finished ${daily.label}`);
+      const result = daily.finish(count(target));
+      banner.show(result.title, result.message, 'Try again', { share: result.share });
+      return;
+    }
     track(`level-complete/${gal}/level-${level}`, `${name} finished level ${level}`);
     if (level === LEVELS.length) track(`won-all-levels/${gal}`, `${name} beat every level`);
-    showFact(gal, species);
     if (level < LEVELS.length) {
       banner.show(`Level ${level} complete!`, `You grew ${count(target)}!`,
         `Play level ${level + 1}`, { next: level + 1 });
@@ -446,8 +454,8 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
     showDrugFact(code, galEl.dataset.gal, species); // how the drug that got her works
     track(`game-over/${galEl.dataset.gal}/level-${level}/${code}`,
       `${galEl.dataset.name} hit ${name} on level ${level}`);
-    banner.show('Game over', touchMessage(galEl.dataset.name, disk), `Try level ${level} again`,
-      { startOver: level > 1 });
+    banner.show('Game over', touchMessage(galEl.dataset.name, disk), daily ? 'Try again' : `Try level ${level} again`,
+      { startOver: !daily && level > 1 });
   }
 
   spreadZones(disks, 0);

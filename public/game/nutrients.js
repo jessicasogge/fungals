@@ -3,7 +3,8 @@
 // `avoid` lists areas to keep clear, like the antifungal disks, each as
 // { fx, fy, r } in fractions of the dish radius. `count` is how many flecks
 // are on the agar at a time.
-export function scatterNutrients({ avoid = [], count = 10 } = {}) {
+// `random` places them (the daily dish passes a seeded one).
+export function scatterNutrients({ avoid = [], count = 10, random = Math.random } = {}) {
   const agar = document.querySelector('.agar');
   const COUNT = count;
   const RESPAWN_MS = 3000;
@@ -26,8 +27,8 @@ export function scatterNutrients({ avoid = [], count = 10 } = {}) {
       const gap = strict ? MIN_GAP : 0.01;
       for (let tries = 0; tries < 100; tries++) {
         // Uniform over the disk, kept away from the rim.
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.sqrt(Math.random()) * 0.82;
+        const angle = random() * Math.PI * 2;
+        const distance = Math.sqrt(random()) * 0.82;
         const fx = Math.cos(angle) * distance;
         const fy = Math.sin(angle) * distance;
         const clearOfGal = !strict || Math.hypot(fx - avoidX, fy - avoidY) > 0.3;
@@ -51,10 +52,10 @@ export function scatterNutrients({ avoid = [], count = 10 } = {}) {
     const el = document.createElement('span');
     el.className = 'nutrient';
     // Its radius as a fraction of the dish radius, matching the CSS widths.
-    const small = Math.random() < 0.4;
+    const small = random() < 0.4;
     if (small) el.classList.add('small');
     // A random color of the rainbow for each fleck.
-    el.style.setProperty('--hue', Math.floor(Math.random() * 360));
+    el.style.setProperty('--hue', Math.floor(random() * 360));
     el.style.left = `${50 + spot.fx * 50}%`;
     el.style.top = `${50 + spot.fy * 50}%`;
     el.setAttribute('aria-hidden', 'true');

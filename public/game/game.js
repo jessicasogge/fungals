@@ -12,8 +12,8 @@ import { steer, touchSteering } from './touch.js';
 import { track } from './track.js';
 
 // `level` is which level this is (1 to 7) and `target` how many cells it
-// takes to beat it.
-export function playGame(galEl, species, nutrients, disks, { level = 1, target = LEVELS[0].target } = {}) {
+// takes to beat it. `daily` is a daily dish's run (daily.js), timing it.
+export function playGame(galEl, species, nutrients, disks, { level = 1, target = LEVELS[0].target, daily = null } = {}) {
   const agar = document.querySelector('.agar');
   const counter = document.querySelector('.cell-count');
   const dishRadius = () => agar.clientWidth / 2;
@@ -43,7 +43,7 @@ export function playGame(galEl, species, nutrients, disks, { level = 1, target =
 
   function updateCounter() {
     const shown = Math.min(colony.cellCount(), target);
-    counter.textContent = `Level ${level} · ${shown} / ${target} cells`;
+    counter.textContent = `${daily?.label ?? `Level ${level}`} · ${shown} / ${target} cells`;
   }
 
   function step(time) {
@@ -61,6 +61,7 @@ export function playGame(galEl, species, nutrients, disks, { level = 1, target =
     if (!finished) {
       steer(player, keys.direction(), touch.target(), GAME.SPEED * radius * seconds, GAME.ARRIVE * radius,
         touch.drag(), GAME.DRAG_SPEED * radius * seconds);
+      daily?.tick(seconds, player.x, player.y);
     }
 
     colony.tick(seconds);
@@ -104,9 +105,15 @@ export function playGame(galEl, species, nutrients, disks, { level = 1, target =
   function showWin() {
     const name = galEl.dataset.name;
     const gal = galEl.dataset.gal;
+    showFact(gal, species);
+    if (daily) {
+      track(`daily-complete/${gal}`, `${name} finished ${daily.label}`);
+      const result = daily.finish(`${target} cells`);
+      banner.show(result.title, result.message, 'Try again', { share: result.share });
+      return;
+    }
     track(`level-complete/${gal}/level-${level}`, `${name} finished level ${level}`);
     if (level === LEVELS.length) track(`won-all-levels/${gal}`, `${name} beat every level`);
-    showFact(gal, species);
     if (level < LEVELS.length) {
       banner.show(`Level ${level} complete!`, `You grew a colony of ${target} cells!`,
         `Play level ${level + 1}`, { next: level + 1 });
@@ -124,8 +131,8 @@ export function playGame(galEl, species, nutrients, disks, { level = 1, target =
     banner.show(
       'Game over',
       touchMessage(galEl.dataset.name, disk),
-      `Try level ${level} again`,
-      { startOver: level > 1 }, // on level 1 they'd do the same thing
+      daily ? 'Try again' : `Try level ${level} again`,
+      { startOver: !daily && level > 1 }, // on level 1 they'd do the same thing
     );
   }
 

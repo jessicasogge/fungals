@@ -47,6 +47,11 @@
           <h2>You won!</h2>
           <p class="win-message"></p>
           <p class="fun-fact" hidden><strong>Did you know?</strong> <span class="fun-fact-text"></span></p>
+          <!-- The daily dish's result, to copy and share (game/daily.js) -->
+          <div class="daily-result" hidden>
+            <p class="share-text"></p>
+            <button class="pick-btn copy-result" type="button">Copy my result</button>
+          </div>
           <div class="banner-buttons">
             <button class="pick-btn play-again" type="button">Play again</button>
             <button class="pick-btn start-over" type="button" hidden>Start over</button>
@@ -55,6 +60,8 @@
       </div>
 
       <p class="cell-count" aria-live="polite">Level 1 · 1 / 4 cells</p>
+      <!-- The daily dish's clock (game/daily.js) -->
+      <p class="daily-clock" hidden>0:00.0</p>
 
       <p class="how-to-play">
         <span class="for-keys">Use the arrow keys to swim.</span>

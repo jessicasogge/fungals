@@ -20,6 +20,7 @@ vi.mock('../public/game/touch.js', async (importActual) => ({
 vi.mock('../public/game/spores.js', () => ({ sporeBurst: vi.fn() }));
 vi.mock('../public/game/track.js', () => ({ track: vi.fn() }));
 
+const { dailyRun } = await import('../public/game/daily.js');
 const { CAPS, colonyRadius, DROPS, INK_DROPS, moldColonies, PINHEADS, playMold, POD_SPORES, sporeGroup, swimmerGroup, TUFTS } = await import('../public/game/mold.js');
 const { sporeBurst } = await import('../public/game/spores.js');
 const { track } = await import('../public/game/track.js');
@@ -556,7 +557,7 @@ describe('playing as a mold', () => {
   let mover;
 
   // Start a level as Fumi, with nutrient flecks at `spots`.
-  function start({ level = 1, target = LEVELS[level - 1].colonies, disks = [], spots = [] } = {}) {
+  function start({ level = 1, target = LEVELS[level - 1].colonies, disks = [], spots = [], daily = null } = {}) {
     frames = [];
     now = 0;
     vi.stubGlobal('requestAnimationFrame', (run) => frames.push(run));
@@ -569,7 +570,7 @@ describe('playing as a mold', () => {
     galEl.dataset.gal = 'fumi';
     galEl.dataset.name = 'Fumi';
     const nutrients = fakeNutrients(spots);
-    playMold(galEl, SPECIES.fumi, nutrients, disks, { level, target });
+    playMold(galEl, SPECIES.fumi, nutrients, disks, { level, target, daily });
     return { nutrients, banner: document.querySelector('.win-banner') };
   }
 
@@ -749,5 +750,32 @@ describe('playing as a mold', () => {
     // The "Did you know?" line says how voriconazole works, not a fact about Fumi.
     expect(banner.querySelector('.fun-fact-text').textContent).toBe(ANTIFUNGAL_FACTS.VOR);
     expect(track).toHaveBeenCalledWith('game-over/fumi/level-2/VOR', 'Fumi hit voriconazole on level 2');
+  });
+
+  it('plays a daily dish against the clock, timing from her first move', () => {
+    sessionStorage.clear();
+    const daily = dailyRun(7, 'Fumi', document.querySelector('.daily-clock'));
+    const { banner } = start({ level: 3, target: 1, spots: [[0.2, 0]], daily });
+    expect(counter()).toBe('Daily dish #7 · 0 / 1 colony');
+    frame(); // first frame: no time has passed
+    play(1); // not moving yet: the clock waits
+    expect(document.querySelector('.daily-clock').textContent).toBe('0:00.0');
+    fake.keys = [1, 0];
+    play(1.5); // floats right onto the nutrient and wins
+    vi.runAllTimers();
+    expect(banner.querySelector('h2').textContent).toBe('New best!');
+    expect(banner.querySelector('.win-message').textContent).toMatch(/^Fumi grew 1 colony in 0:0\d\.\d\.$/);
+    expect(banner.querySelector('.play-again').textContent).toBe('Try again');
+    expect(banner.querySelector('.daily-result').hidden).toBe(false);
+    expect(track).toHaveBeenCalledWith('daily-complete/fumi', 'Fumi finished Daily dish #7');
+  });
+
+  it('offers to try the same daily dish again after a game over', () => {
+    const daily = dailyRun(7, 'Fumi', document.querySelector('.daily-clock'));
+    const { banner } = start({ level: 3, disks: [disk(0, 0)], daily });
+    frame();
+    vi.runAllTimers();
+    expect(banner.querySelector('.play-again').textContent).toBe('Try again');
+    expect(banner.querySelector('.start-over').hidden).toBe(true);
   });
 });

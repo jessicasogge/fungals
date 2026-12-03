@@ -1,5 +1,6 @@
 // The home page: the row of gals, and the "Press Start to Play" button.
-import { HOME_GALS, homeGal } from './game/gals.js';
+import { dailyGal, dayNumber } from './game/daily.js';
+import { GALS, HOME_GALS, galById, galTile, homeGal } from './game/gals.js';
 import { goTo, watchLoading } from './game/loading.js';
 
 // "Growing the colony…" while the next screen loads.
@@ -7,6 +8,13 @@ watchLoading();
 
 const friends = document.querySelector('.friends');
 friends?.append(...HOME_GALS.map(homeGal));
+
+// The daily dish link shows today's gal.
+const dailyLink = document.querySelector('.daily-link');
+if (dailyLink) {
+  const gal = galById(dailyGal(dayNumber(), GALS.map((g) => g.id)));
+  dailyLink.replaceChildren(galTile(gal), `Daily Dish: ${gal.name}`);
+}
 
 const startButton = document.querySelector('.start-btn');
 

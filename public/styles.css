@@ -823,6 +823,68 @@ a.gal-card:active {
   width: min(620px, 100%);
 }
 
+/* The daily dish link, with today's gal in a little tile. */
+.daily-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.7rem;
+}
+
+.daily-link .gal-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 9px;
+}
+
+.daily-link .gal-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* The daily dish's clock under the cell count, and its result to share. */
+.daily-clock {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #134e4a;
+}
+
+.daily-result {
+  margin: 0.5rem 0 0.25rem;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+}
+
+.daily-result[hidden] {
+  display: none;
+}
+
+.win-banner .daily-result .share-text {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  white-space: pre-line;
+  background: #f4f1fb;
+  border: 1px dashed #b9a8de;
+  border-radius: 12px;
+}
+
+/* Copying is the side option; "Try again" stays the main button. */
+.daily-result .copy-result {
+  margin-top: 0;
+  padding: 0.45rem 0.9rem;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 2px solid #0f766e;
+  font-size: 0.9rem;
+}
+
+.daily-result .copy-result:hover {
+  background: #ccfbf1;
+}
+
 .home-links {
   display: flex;
   flex-wrap: wrap;

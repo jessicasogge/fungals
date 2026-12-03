@@ -132,13 +132,13 @@ describe('picking the level', () => {
   }
 
   it('starts at level 1 when the address has no level', async () => {
-    expect(await startedAt('?pal=sasha')).toEqual({ level: 1, target: LEVELS[0].target });
+    expect(await startedAt('?pal=sasha')).toEqual({ level: 1, target: LEVELS[0].target, daily: null });
   });
 
   it.each(LEVELS.map((level, i) => [i + 1, level]))(
     'level %i uses its own cell target and number of disks',
     async (n, level) => {
-      expect(await startedAt(`?pal=sasha&level=${n}`)).toEqual({ level: n, target: level.target });
+      expect(await startedAt(`?pal=sasha&level=${n}`)).toEqual({ level: n, target: level.target, daily: null });
       expect(document.querySelectorAll('.agar .antifungal')).toHaveLength(level.disks);
     },
   );
@@ -173,5 +173,44 @@ describe('a broken address', () => {
     const playGame = await open('?pal=sasha"]');
     expect(location.replace).toHaveBeenCalledWith('./pal-picker.html');
     expect(playGame).not.toHaveBeenCalled();
+  });
+});
+
+describe("today's daily dish", () => {
+  // Open ?daily on a given date and return what the game was started with.
+  async function openDaily(date) {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(date);
+    const playGame = await open('?daily');
+    const { playMold } = await import('../public/game/mold.js');
+    vi.useRealTimers();
+    const [args] = [...playGame.mock.calls, ...playMold.mock.calls];
+    return args;
+  }
+  const disks = () => [...document.querySelectorAll('.agar .antifungal')]
+    .map((el) => [el.textContent, el.style.left, el.style.top]);
+  const flecks = () => [...document.querySelectorAll('.agar .nutrient')].map((el) => [el.style.left, el.style.top]);
+
+  it("plays the day's gal at the daily dish's level, with a clock", async () => {
+    const { dailyGal, dayNumber, DAILY_LEVEL } = await import('../public/game/daily.js');
+    const { GALS } = await import('../public/game/gals.js');
+    const date = new Date(2026, 11, 9, 10);
+    const [galEl, species, , , options] = await openDaily(date);
+    const id = dailyGal(dayNumber(date), GALS.map((g) => g.id));
+    expect(galEl.dataset.gal).toBe(id);
+    expect(species).toEqual(SPECIES[id]);
+    expect(options.level).toBe(DAILY_LEVEL);
+    expect(options.daily.label).toBe('Daily dish #9');
+    expect(document.title).toBe(`FunGals | Daily dish #9 | ${galEl.dataset.name}`);
+    expect(document.querySelectorAll('.agar .antifungal')).toHaveLength(LEVELS[DAILY_LEVEL - 1].disks);
+  });
+
+  it('lays out the same dish every time that day, and a different one the next day', async () => {
+    await openDaily(new Date(2026, 11, 9, 8));
+    const first = [disks(), flecks()];
+    await openDaily(new Date(2026, 11, 9, 20));
+    expect([disks(), flecks()]).toEqual(first);
+    await openDaily(new Date(2026, 11, 10, 8));
+    expect([disks(), flecks()]).not.toEqual(first);
   });
 });
