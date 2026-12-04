@@ -441,6 +441,23 @@ describe("Allie's colonies", () => {
   });
 });
 
+describe("Camille's colonies", () => {
+  it('merge into one white rind: one shadow around the whole layer', () => {
+    const layer = document.createElement('div');
+    document.querySelector('.agar').append(layer);
+    const colonies = moldColonies({ layer, nutrients: fakeNutrients(), colors: SPECIES.camille.colors, rind: true });
+    const colony = colonies.plant(0, 0);
+    expect(layer.classList).toContain('rind');
+    expect(colony.el.classList).toContain('rind');
+  });
+
+  it("leave other molds' layers alone", () => {
+    const layer = document.createElement('div');
+    moldColonies({ layer, nutrients: fakeNutrients(), colors: SPECIES.fumi.colors });
+    expect(layer.classList).not.toContain('rind');
+  });
+});
+
 describe("Bea's pods", () => {
   let layer;
   beforeEach(() => {

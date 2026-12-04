@@ -167,4 +167,10 @@ export const QUIZ_FACTS = {
     "Allie's dark spores are tipped with a short beak and joined end to end in chains.",
     "Allie is a mold with dark, windowpane-celled spores that are a top airborne allergen.",
   ],
+  camille: [
+    "Camille makes the white, fuzzy rind on brie and camembert cheese.",
+    "Cheesemakers sprinkle Camille's spores on fresh cheese, and she grows a soft white coat.",
+    "Camille's species name, *camemberti*, comes from Camembert, a village in France.",
+    "Camille's wild relatives are gray-green, but cheesemakers chose white ones like her.",
+  ],
 };

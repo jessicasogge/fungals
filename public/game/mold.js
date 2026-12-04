@@ -40,7 +40,8 @@ export function colonyRadius(seconds, { full = GAME.COLONY_FULL, grow = GAME.COL
 // seeps out into the agar around it as it ripens (--stain, 0 to 1). With
 // `leaning` (Phoebe), it turns golden as it ripens, with the gold gathered
 // on the side facing the light (--lean, 0 to 1). `velvety` (Allie): it
-// darkens to a velvety olive-brown.
+// darkens to a velvety olive-brown. `rind` (Camille): snow-white colonies
+// that merge into one rind where they touch (the layer casts one shadow).
 // Positions and sizes use fractions of the dish radius.
 export const DROPS = [
   // Where each drop sits on the colony (percent across and down), and how
@@ -122,9 +123,11 @@ export function moldColonies({
   layer, disks = [], nutrients, colors, drops = false, wrinkled = false, powdery = false, caps = false,
   pods = false, onBurst = () => {}, fast = false, tufts = false, inky = false,
   pinheads = false, glowing = false, pearly = false, staining = false,
-  leaning = false, velvety = false,
+  leaning = false, velvety = false, rind = false,
 }) {
   const colonies = [];
+  // Camille's rind: one shadow around all her colonies, so touching ones merge.
+  if (rind) layer.classList.add('rind');
   // How long a colony takes to reach full size, and its radius after
   // `seconds`: Ember's grow quicker and bigger, and Bea's pods stay small.
   const growFor = fast ? GAME.FAST_GROW_SECONDS : GAME.COLONY_GROW_SECONDS;
@@ -166,7 +169,7 @@ export function moldColonies({
       el.className = ['colony', wrinkled && 'wrinkled', powdery && 'powdery', caps && 'cottony', pods && 'pod',
         tufts && 'fiery', inky && 'inky', pinheads && 'pinned', glowing && 'glowing',
         pearly && 'pearly', staining && 'staining',
-        leaning && 'leaning', velvety && 'velvety'].filter(Boolean).join(' ');
+        leaning && 'leaning', velvety && 'velvety', rind && 'rind'].filter(Boolean).join(' ');
       el.setAttribute('aria-hidden', 'true');
       el.style.setProperty('--spores', colors.spores);
       // A slightly uneven edge, different for each colony.
@@ -366,6 +369,7 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
     staining: Boolean(species.staining),
     leaning: Boolean(species.leaning),
     velvety: Boolean(species.velvety),
+    rind: Boolean(species.rind),
     pods: Boolean(species.pods), onBurst: (pod) => swimmers.release(pod.fx, pod.fy, pod.r),
   });
 

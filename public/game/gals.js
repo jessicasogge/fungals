@@ -974,6 +974,56 @@ export const GALS = [
       ${face(100, 114, '#3a2f12')}
     `,
   },
+  // Camille: Penicillium camemberti, the white cheese-rind mold, with a small
+  // airy brush of spore chains on a soft white stalk.
+  {
+    id: 'camille',
+    name: 'Camille',
+    looks: 'a cream-white Penicillium camemberti mold: a small brush of upright spore chains on three short branches, her face on a soft rounded stalk',
+    motion: 'bob',
+    frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    art: `
+      <!-- her stalk up from the agar -->
+      <path class="bleed" d="M 100 192 L 100 168" fill="none" stroke="#8a7867" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+      <path class="bleed" d="M 100 192 L 100 168" fill="none" stroke="#fbf7ee" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- her brush: three short branches, each with two spore-making tips -->
+      <path d="M 100 112 Q 96.4 94.0 78.4 82.0 M 78.4 82.0 L 72.6 71.5 M 78.4 82.0 L 76.2 70.2 M 100 112 Q 100.0 92.2 100.0 79.0 M 100.0 79.0 L 98.1 67.2 M 100.0 79.0 L 101.9 67.2 M 100 112 Q 103.6 94.0 121.6 82.0 M 121.6 82.0 L 123.8 70.2 M 121.6 82.0 L 127.4 71.5 " fill="none" stroke="#8a7867" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 100 112 Q 96.4 94.0 78.4 82.0 M 78.4 82.0 L 72.6 71.5 M 78.4 82.0 L 76.2 70.2 M 100 112 Q 100.0 92.2 100.0 79.0 M 100.0 79.0 L 98.1 67.2 M 100.0 79.0 L 101.9 67.2 M 100 112 Q 103.6 94.0 121.6 82.0 M 121.6 82.0 L 123.8 70.2 M 121.6 82.0 L 127.4 71.5 " fill="none" stroke="#fbf7ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- short chains of little round spores, fanning out like a whisk -->
+      <circle cx="68.8" cy="64.5" r="5.0" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="64.1" cy="56.1" r="4.6" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="59.5" cy="47.7" r="4.2" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="54.9" cy="39.2" r="3.8" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="74.8" cy="62.3" r="5.0" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="73.0" cy="52.9" r="4.6" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="71.3" cy="43.5" r="4.2" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="69.5" cy="34.0" r="3.8" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="96.8" cy="59.3" r="5.0" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="95.3" cy="49.8" r="4.6" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="93.8" cy="40.3" r="4.2" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="92.2" cy="30.8" r="3.8" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="103.2" cy="59.3" r="5.0" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="104.7" cy="49.8" r="4.6" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="106.2" cy="40.3" r="4.2" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="107.8" cy="30.8" r="3.8" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="125.2" cy="62.3" r="5.0" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="127.0" cy="52.9" r="4.6" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="128.7" cy="43.5" r="4.2" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="130.5" cy="34.0" r="3.8" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="131.2" cy="64.5" r="5.0" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="135.9" cy="56.1" r="4.6" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="140.5" cy="47.7" r="4.2" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <circle cx="145.1" cy="39.2" r="3.8" fill="#f1e8d6" stroke="#8a7867" stroke-width="2" />
+      <!-- a soft, rounded stretch of stalk, with her face -->
+      <rect x="69" y="108" width="62" height="64" rx="28" fill="#fbf7ee" stroke="#8a7867" stroke-width="4" />
+      ${face(100, 138, '#4a3f35')}
+    `,
+    dishArt: `
+      <!-- one small, round spore -->
+      <circle cx="100" cy="100" r="42" fill="#fbf7ee" stroke="#8a7867" stroke-width="4" />
+      ${face(100, 104, '#4a3f35')}
+    `,
+  },
 ];
 
 // The home row shows at most HOME_MAX gals, so not every gal is on it.
