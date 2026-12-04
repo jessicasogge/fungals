@@ -44,7 +44,7 @@ export const TREE = {
                 {
                   id: 'aspergillus', name: 'Molds and more', sci: 'Eurotiomycetes',
                   note: 'Spores in chains or bunches.',
-                  kids: gals('fumi', 'miri', 'penelope', 'trixie', 'ruthie'),
+                  kids: gals('fumi', 'miri', 'penelope', 'camille', 'trixie', 'ruthie'),
                 },
                 {
                   id: 'dothideo', name: 'Dark molds and leaf spots', sci: 'Dothideomycetes',

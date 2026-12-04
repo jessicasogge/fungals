@@ -714,6 +714,33 @@ export const SPECIES = {
       { code: 'ITC', name: 'itraconazole', zone: 14 },
     ],
   },
+  camille: {
+    facts: [
+      "Camille makes the white, fuzzy rind on brie and camembert cheese.",
+      "Cheesemakers add Camille's spores to milk or spray them on young cheese.",
+      "Camille softens cheese from the outside in, making it creamy and gooey.",
+      "Camille's species is named for Camembert cheese, which is named for a Normandy village.",
+      "Camille's white coat comes from a white mutant of a gray-green mold.",
+      "Camille is a clone, so her spore supply may be fading.",
+      "Camille is a cousin of Penelope, the penicillin mold, with the same brush-shaped stalks.",
+      "Camille's colonies on agar are white and fluffy, like cotton.",
+      "Camille likes it cool and damp, like the cellars where cheeses ripen.",
+      "Camille is a sac fungus, like her cousin Penelope and Fumi.",
+    ],
+    scientific: 'Penicillium camemberti',
+    color: '#7a6857', // for her name above the dish
+    kind: 'mold',
+    // Snow-white colonies that merge into one rind (mold.js).
+    rind: true,
+    colors: { fill: '#fbf7ee', stroke: '#8a7867', highlight: '#ffffff', dark: '#4a3f35', spores: '#f1e8d6' },
+    // Estimated zones. No fluconazole: she shrugs it off.
+    antifungals: [
+      { code: 'VOR', name: 'voriconazole', zone: 26 },
+      { code: 'POS', name: 'posaconazole', zone: 22 },
+      { code: 'ITC', name: 'itraconazole', zone: 18 },
+      { code: 'AMB', name: 'amphotericin B', zone: 16 },
+    ],
+  },
   fumi: {
     facts: [
       "Fumi's species name, *fumigatus*, means \"smoky,\" for her smoky grey-green colonies.",
