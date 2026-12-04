@@ -169,8 +169,8 @@ export const QUIZ_FACTS = {
   ],
   camille: [
     "Camille makes the white, fuzzy rind on brie and camembert cheese.",
-    "Cheesemakers sprinkle Camille's spores on fresh cheese, and she grows a soft white coat.",
-    "Camille's species name, *camemberti*, comes from Camembert, a village in France.",
+    "Cheesemakers add Camille's spores to milk or spray them on young cheese.",
+    "Camille's species is named for Camembert cheese, which is named for a Normandy village.",
     "Camille's wild relatives are gray-green, but cheesemakers chose white ones like her.",
   ],
 };
