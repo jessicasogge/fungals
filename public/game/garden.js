@@ -1,4 +1,4 @@
-// The plate sandbox page.
+// The dish garden page.
 import { SPECIES } from './config.js';
 import { byScientificName, galById, galTile } from './gals.js';
 import { pageReady, watchLoading } from './loading.js';
@@ -6,11 +6,11 @@ import { canPlant, grow, newColony, RAYS, smoothRays } from './plate.js';
 
 watchLoading();
 
-const canvas = document.querySelector('.sandbox-plate');
+const canvas = document.querySelector('.garden-plate');
 const ctx = canvas.getContext('2d');
-const picked = document.querySelector('.sandbox-picked');
-const said = document.querySelector('.sandbox-said');
-const tray = document.querySelector('.sandbox-tray');
+const picked = document.querySelector('.garden-picked');
+const said = document.querySelector('.garden-said');
+const tray = document.querySelector('.garden-tray');
 
 let colonies = [];
 let current = null;
@@ -27,7 +27,7 @@ function pick(gal) {
 for (const gal of byScientificName()) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'sandbox-pick';
+  button.className = 'garden-pick';
   button.dataset.gal = gal.id;
   button.setAttribute('aria-label', `Plant ${gal.name}`);
   button.append(galTile(gal));
@@ -164,7 +164,7 @@ canvas.addEventListener('keydown', (event) => {
   event.preventDefault();
   plant((Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 1.2);
 });
-document.querySelector('.sandbox-clear').addEventListener('click', () => {
+document.querySelector('.garden-clear').addEventListener('click', () => {
   colonies = [];
   told.clear();
   said.textContent = '';

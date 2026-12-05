@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FunGals | Plate Sandbox</title>
+    <title>FunGals | Dish Garden</title>
     <meta name="description" content="Plant any FunGals on a plate of agar and watch their colonies grow and meet. No disks, no goal." />
-    <link rel="canonical" href="https://jessicasogge.github.io/fungals/plate-sandbox.html" />
+    <link rel="canonical" href="https://jessicasogge.github.io/fungals/dish-garden.html" />
     <!-- How the link looks when it's shared (iMessage, Slack, Discord, social media) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FunGals" />
-    <meta property="og:title" content="FunGals | Plate Sandbox" />
+    <meta property="og:title" content="FunGals | Dish Garden" />
     <meta property="og:description" content="Plant any FunGals on a plate of agar and watch their colonies grow and meet. No disks, no goal." />
-    <meta property="og:url" content="https://jessicasogge.github.io/fungals/plate-sandbox.html" />
+    <meta property="og:url" content="https://jessicasogge.github.io/fungals/dish-garden.html" />
     <meta property="og:image" content="https://jessicasogge.github.io/fungals/social-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="picker-page">
-    <!-- "Growing the colony…" covers the page until game/sandbox.js has
+    <!-- "Growing the colony…" covers the page until game/garden.js has
          filled it in (see game/loading.js). -->
     <div class="loading-overlay arriving">
       <div class="loading-card" role="status">
@@ -33,18 +33,18 @@
         <span class="loading-text">Growing the colony…</span>
       </div>
     </div>
-    <main class="picker-shell sandbox-shell">
-      <h1>Plate Sandbox</h1>
-      <p class="sandbox-intro">Pick a gal and tap the plate to watch her grow!</p>
-      <div class="sandbox-tray" role="group" aria-label="Pick a gal to plant"></div>
-      <p class="sandbox-picked"></p>
-      <canvas class="sandbox-plate" tabindex="0" aria-label="A plate of agar. Tap to plant the gal you picked, or press Enter."></canvas>
-      <p class="sandbox-said" aria-live="polite"></p>
-      <button class="pick-btn sandbox-clear" type="button">Clear the plate</button>
+    <main class="picker-shell garden-shell">
+      <h1>Dish Garden</h1>
+      <p class="garden-intro">Pick a gal and tap the plate to watch her grow!</p>
+      <div class="garden-tray" role="group" aria-label="Pick a gal to plant"></div>
+      <p class="garden-picked"></p>
+      <canvas class="garden-plate" tabindex="0" aria-label="A plate of agar. Tap to plant the gal you picked, or press Enter."></canvas>
+      <p class="garden-said" aria-live="polite"></p>
+      <button class="pick-btn garden-clear" type="button">Clear the plate</button>
       <a class="back-link" href="./index.html">Back to home</a>
     </main>
     <footer class="signature">jsogge 2026</footer>
-    <script type="module" src="./game/sandbox.js"></script>
+    <script type="module" src="./game/garden.js"></script>
     <script data-goatcounter="https://petripals.goatcounter.com/count"
             async src="https://gc.zgo.at/count.js"></script>
   </body>

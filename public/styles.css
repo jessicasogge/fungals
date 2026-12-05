@@ -738,17 +738,17 @@ a.gal-card:active {
   text-decoration: none;
 }
 
-/* Plate sandbox */
-.sandbox-shell {
+/* Dish garden */
+.garden-shell {
   width: min(640px, 100%);
 }
 
-.sandbox-intro {
+.garden-intro {
   margin: 0.25rem 0 0;
   color: #475569;
 }
 
-.sandbox-tray {
+.garden-tray {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -756,7 +756,7 @@ a.gal-card:active {
   margin-top: 1rem;
 }
 
-.sandbox-pick {
+.garden-pick {
   padding: 0;
   border: 3px solid transparent;
   border-radius: 16px;
@@ -764,29 +764,29 @@ a.gal-card:active {
   cursor: pointer;
 }
 
-.sandbox-pick .gal-icon {
+.garden-pick .gal-icon {
   width: 52px;
   height: 52px;
   margin: 0;
   border-radius: 13px;
 }
 
-.sandbox-pick .gal-icon svg {
+.garden-pick .gal-icon svg {
   width: 44px;
   height: 44px;
 }
 
-.sandbox-pick[aria-pressed="true"] {
+.garden-pick[aria-pressed="true"] {
   border-color: #0f766e;
 }
 
-.sandbox-picked {
+.garden-picked {
   margin: 0.6rem 0 0;
   min-height: 1.5em;
   font-weight: 700;
 }
 
-.sandbox-plate {
+.garden-plate {
   display: block;
   width: min(480px, 100%);
   aspect-ratio: 1;
@@ -796,22 +796,22 @@ a.gal-card:active {
   touch-action: none;
 }
 
-.sandbox-plate:focus-visible,
-.sandbox-pick:focus-visible {
+.garden-plate:focus-visible,
+.garden-pick:focus-visible {
   outline: 3px solid #7c5cc4;
   outline-offset: 2px;
 }
 
-.sandbox-said {
+.garden-said {
   margin: 0.75rem 0 0;
   color: #134e4a;
 }
 
-.sandbox-said:empty {
+.garden-said:empty {
   display: none;
 }
 
-.sandbox-shell .back-link {
+.garden-shell .back-link {
   display: block;
   width: fit-content;
   margin: 1rem auto 0;

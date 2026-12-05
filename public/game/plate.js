@@ -1,4 +1,4 @@
-// Plate sandbox growth, in dish radii (rim at 1). Different gals stop GAP apart.
+// Dish garden growth, in dish radii (rim at 1). Different gals stop GAP apart.
 
 export const RAYS = 90;
 export const GAP = 0.018;

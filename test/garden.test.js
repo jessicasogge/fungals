@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SPECIES } from '../public/game/config.js';
 import { byScientificName } from '../public/game/gals.js';
 
-const page = readFileSync(resolve(process.cwd(), 'public/plate-sandbox.html'), 'utf8');
+const page = readFileSync(resolve(process.cwd(), 'public/dish-garden.html'), 'utf8');
 
 // jsdom can't draw: a stand-in context that counts fills.
 let fills;
@@ -47,15 +47,15 @@ async function open() {
   vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect')
     .mockReturnValue({ left: 0, top: 0, width: SIZE, height: SIZE });
   vi.resetModules();
-  await import('../public/game/sandbox.js');
+  await import('../public/game/garden.js');
 }
-const plate = () => document.querySelector('.sandbox-plate');
-const said = () => document.querySelector('.sandbox-said').textContent;
+const plate = () => document.querySelector('.garden-plate');
+const said = () => document.querySelector('.garden-said').textContent;
 function tap(x, y) {
   const r = (SIZE / 2) * 0.9;
   plate().dispatchEvent(new MouseEvent('pointerdown', { clientX: SIZE / 2 + x * r, clientY: SIZE / 2 + y * r }));
 }
-const pick = (id) => document.querySelector(`.sandbox-pick[data-gal="${id}"]`).click();
+const pick = (id) => document.querySelector(`.garden-pick[data-gal="${id}"]`).click();
 
 beforeEach(() => {
   frames = [];
@@ -67,14 +67,14 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('the plate sandbox', () => {
+describe('the dish garden', () => {
   it('offers every gal in the tray, in picker order, with the first one picked', async () => {
     await open();
-    const ids = [...document.querySelectorAll('.sandbox-pick')].map((b) => b.dataset.gal);
+    const ids = [...document.querySelectorAll('.garden-pick')].map((b) => b.dataset.gal);
     expect(ids).toEqual(byScientificName().map((g) => g.id));
     const first = byScientificName()[0];
-    expect(document.querySelector('.sandbox-picked').textContent).toBe(`Planting ${first.name}`);
-    expect(document.querySelector(`.sandbox-pick[data-gal="${first.id}"]`).getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('.garden-picked').textContent).toBe(`Planting ${first.name}`);
+    expect(document.querySelector(`.garden-pick[data-gal="${first.id}"]`).getAttribute('aria-pressed')).toBe('true');
     expect(said()).toBe('');
     expect(document.querySelector('.loading-overlay').hidden).toBe(true);
   });
@@ -82,9 +82,9 @@ describe('the plate sandbox', () => {
   it('picks another gal from the tray', async () => {
     await open();
     pick('camille');
-    expect(document.querySelector('.sandbox-picked').textContent).toBe('Planting Camille');
-    expect(document.querySelector('.sandbox-picked').style.color).not.toBe('');
-    expect(document.querySelector('.sandbox-pick[data-gal="camille"]').getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('.garden-picked').textContent).toBe('Planting Camille');
+    expect(document.querySelector('.garden-picked').style.color).not.toBe('');
+    expect(document.querySelector('.garden-pick[data-gal="camille"]').getAttribute('aria-pressed')).toBe('true');
   });
 
   it('plants where you tap, and draws molds white with her color and yeasts in her own color', async () => {
@@ -110,7 +110,7 @@ describe('the plate sandbox', () => {
     tap(0.3, 0);
     play(10);
     expect(said()).toBe('');
-    document.querySelector('.sandbox-clear').click();
+    document.querySelector('.garden-clear').click();
     pick('camille');
     tap(-0.3, 0);
     tap(0.3, 0);
@@ -134,7 +134,7 @@ describe('the plate sandbox', () => {
     tap(-0.3, 0);
     tap(0.3, 0);
     play(10);
-    document.querySelector('.sandbox-clear').click();
+    document.querySelector('.garden-clear').click();
     expect(said()).toBe('');
     expect(drawn()).toHaveLength(2);
     tap(-0.3, 0);
