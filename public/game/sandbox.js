@@ -51,15 +51,7 @@ function plant(x, y) {
 }
 
 function meet(c, other, same) {
-  if (same) {
-    say(`merge-${c.id}`, `Two ${galById(c.id).name} colonies grew together into one.`);
-    return;
-  }
-  const [first, second] = colonies.indexOf(c) < colonies.indexOf(other) ? [c, other] : [other, c];
-  const a = galById(first.id).name;
-  const b = galById(second.id).name;
-  say(`meet-${[c.id, other.id].sort().join('-')}`,
-    `${a} and ${b} stopped short of each other, leaving a thin clear line, like on a real plate.`);
+  if (same) say(`merge-${c.id}`, `Two ${galById(c.id).name} colonies grew together into one.`);
 }
 
 let size = 0;

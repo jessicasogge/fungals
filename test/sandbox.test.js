@@ -102,14 +102,14 @@ describe('the plate sandbox', () => {
     expect(drawn()).toHaveLength(4);
   });
 
-  it('says when two different gals meet, and when two of the same grow together', async () => {
+  it('says when two of the same gal grow together, and nothing when different gals meet', async () => {
     await open();
     pick('fumi');
     tap(-0.3, 0);
     pick('penelope');
     tap(0.3, 0);
     play(10);
-    expect(said()).toBe('Fumi and Penelope stopped short of each other, leaving a thin clear line, like on a real plate.');
+    expect(said()).toBe('');
     document.querySelector('.sandbox-clear').click();
     pick('camille');
     tap(-0.3, 0);
@@ -130,20 +130,17 @@ describe('the plate sandbox', () => {
 
   it('clears the plate', async () => {
     await open();
-    pick('fumi');
+    pick('camille');
     tap(-0.3, 0);
-    pick('penelope');
     tap(0.3, 0);
     play(10);
     document.querySelector('.sandbox-clear').click();
     expect(said()).toBe('');
     expect(drawn()).toHaveLength(2);
-    pick('fumi');
     tap(-0.3, 0);
-    pick('penelope');
     tap(0.3, 0);
     play(10);
-    expect(said()).toMatch(/stopped short/);
+    expect(said()).toMatch(/grew together/);
   });
 
   it('refits the plate when the window changes size', async () => {
