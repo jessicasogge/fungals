@@ -68,6 +68,7 @@ describe('the dish garden', () => {
     expect(ruby.querySelectorAll('.drop')).toHaveLength(3);
     expect(sasha.classList.contains('yeasty')).toBe(true);
     expect(sasha.style.getPropertyValue('--fill')).toBe(SPECIES.sasha.colors.fill);
+    expect(sasha.parentElement.style.getPropertyValue('--edge')).toBe(SPECIES.sasha.colors.stroke);
     const small = parseFloat(sasha.style.width);
     play(6);
     expect(parseFloat(sasha.style.width)).toBeGreaterThan(small);
@@ -102,7 +103,9 @@ describe('the dish garden', () => {
     plant('camille', -0.12, 0);
     tap(0.12, 0);
     plant('sasha', 0.5, 0.5);
+    tap(0.5, 0.75);
     play(6);
+    expect(document.querySelectorAll('.colonies.yeasts')).toHaveLength(1);
     document.querySelector('.garden-clear').click();
     expect(said()).toBe('');
     expect(colonies()).toHaveLength(0);

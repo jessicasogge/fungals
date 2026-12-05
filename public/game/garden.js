@@ -17,7 +17,7 @@ const LOOKS = ['drops', 'wrinkled', 'powdery', 'caps', 'pods', 'fast', 'tufts', 
 
 let plants = [];
 let molds = new Map(); // one layer of the game's colonies per mold gal
-let yeasts = null; // one layer for every yeast's colonies
+let yeasts = new Map(); // one layer per yeast gal, so hers merge
 let current = null;
 const told = new Set();
 
@@ -39,9 +39,9 @@ for (const gal of byScientificName()) {
 }
 pick(byScientificName()[0]);
 
-function newLayer() {
+function newLayer(className = 'colonies') {
   const layer = document.createElement('div');
-  layer.className = 'colonies';
+  layer.className = className;
   agar.append(layer);
   return layer;
 }
@@ -57,15 +57,18 @@ function moldsFor(id) {
 
 // A yeast's colony: smooth and round in her own colors, the game's colony size.
 function yeastColony(id, x, y) {
-  yeasts ??= newLayer();
+  if (!yeasts.has(id)) {
+    const layer = newLayer('colonies yeasts');
+    layer.style.setProperty('--edge', SPECIES[id].colors.stroke);
+    yeasts.set(id, layer);
+  }
   const el = document.createElement('div');
   el.className = 'colony yeasty';
   el.setAttribute('aria-hidden', 'true');
   el.style.setProperty('--fill', SPECIES[id].colors.fill);
-  el.style.setProperty('--edge', SPECIES[id].colors.stroke);
   el.style.left = `${50 + x * 50}%`;
   el.style.top = `${50 + y * 50}%`;
-  yeasts.append(el);
+  yeasts.get(id).append(el);
   const colony = {
     el, age: 0, r: colonyRadius(0),
     grow(seconds) {
@@ -118,7 +121,7 @@ document.querySelector('.garden-clear').addEventListener('click', () => {
   for (const layer of agar.querySelectorAll('.colonies')) layer.remove();
   plants = [];
   molds = new Map();
-  yeasts = null;
+  yeasts = new Map();
   told.clear();
   said.textContent = '';
 });

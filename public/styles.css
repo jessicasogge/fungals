@@ -798,11 +798,17 @@ a.gal-card:active {
   outline-offset: 2px;
 }
 
-/* A yeast's colony in the dish garden: smooth, round and domed, in her colors. */
+/* A yeast's colonies in the dish garden: smooth and round in her colors.
+   Her layer casts one soft edge around them all, so touching ones merge. */
+.colonies.yeasts {
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--edge) 60%, transparent))
+    drop-shadow(0 1px 1.5px color-mix(in srgb, var(--edge) 30%, transparent));
+}
+
 .colony.yeasty {
   border-radius: 50%;
-  background: radial-gradient(circle, var(--fill) 0 55%, color-mix(in srgb, var(--fill) 75%, var(--edge)) 100%);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--edge) 35%, transparent);
+  background: var(--fill);
+  box-shadow: none;
 }
 
 .garden-said {
