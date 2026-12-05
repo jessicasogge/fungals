@@ -28,7 +28,6 @@ async function open() {
 }
 const dish = () => document.querySelector('.garden-dish');
 const colonies = () => [...document.querySelectorAll('.garden-dish .colony')];
-const said = () => document.querySelector('.garden-said').textContent;
 function tap(x, y) {
   const r = SIZE / 2;
   dish().dispatchEvent(new MouseEvent('pointerdown', { clientX: r + x * r, clientY: r + y * r }));
@@ -74,17 +73,16 @@ describe('the dish garden', () => {
     expect(parseFloat(sasha.style.width)).toBeGreaterThan(small);
   });
 
-  it('trims different gals where they meet, and says when the same gal grows together', async () => {
+  it('trims different gals where they meet, and lets the same gal grow together', async () => {
     await open();
     plant('fumi', -0.15, 0);
     plant('penelope', 0.15, 0);
     play(6);
-    expect(said()).toBe('');
     for (const c of colonies()) expect(c.style.clipPath).toMatch(/^polygon\(/);
     plant('camille', -0.12, 0.6);
     tap(0.12, 0.6);
     play(6);
-    expect(said()).toBe('Two Camille colonies grew together into one.');
+    expect(document.querySelector('.garden-said')).toBeNull();
     expect(document.querySelectorAll('.colonies.rind')).toHaveLength(1);
   });
 
@@ -107,12 +105,9 @@ describe('the dish garden', () => {
     play(6);
     expect(document.querySelectorAll('.colonies.yeasts')).toHaveLength(1);
     document.querySelector('.garden-clear').click();
-    expect(said()).toBe('');
     expect(colonies()).toHaveLength(0);
     expect(document.querySelectorAll('.garden-dish .colonies')).toHaveLength(0);
     plant('camille', -0.12, 0);
-    tap(0.12, 0);
-    play(6);
-    expect(said()).toMatch(/grew together/);
+    expect(colonies()).toHaveLength(1);
   });
 });

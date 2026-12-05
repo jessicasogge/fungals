@@ -26,18 +26,15 @@ export function inside(c, x, y, pad = 0) {
 
 export const canPlant = (colonies, x, y) => Math.hypot(x, y) < RIM && !colonies.some((c) => inside(c, x, y));
 
-// Bring every colony's rays out to its current `r`. Calls onMeet(c, other)
-// when one of c's rays reaches another colony of the same gal.
-export function grow(colonies, onMeet = () => {}) {
+// Bring every colony's rays out to its current `r`.
+export function grow(colonies) {
   for (const c of colonies) {
     for (let i = 0; i < RAYS; i++) {
       if (c.stopped[i] || c.rays[i] >= c.r) continue;
       const a = (i / RAYS) * Math.PI * 2;
       const x = c.x + Math.cos(a) * c.r;
       const y = c.y + Math.sin(a) * c.r;
-      const others = colonies.filter((o) => o !== c && inside(o, x, y, o.id === c.id ? 0 : GAP));
-      for (const o of others) if (o.id === c.id) onMeet(c, o);
-      if (others.some((o) => o.id !== c.id)) {
+      if (colonies.some((o) => o.id !== c.id && inside(o, x, y, GAP))) {
         c.stopped[i] = true;
         continue;
       }

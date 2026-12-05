@@ -1,11 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { canPlant, clipPath, GAP, grow, inside, newColony, RAYS, reach } from '../public/game/plate.js';
 
 // Grow both colonies out to `r` a little at a time, the way the page does.
-function growTo(colonies, r, onMeet) {
+function growTo(colonies, r) {
   for (let t = 0.02; t <= r + 1e-9; t += 0.005) {
     for (const c of colonies) c.r = t;
-    grow(colonies, onMeet);
+    grow(colonies);
   }
 }
 
@@ -23,27 +23,23 @@ describe('colonies that meet', () => {
   it('trims two different gals a thin gap apart', () => {
     const a = newColony({ id: 'fumi', x: -0.15, y: 0 });
     const b = newColony({ id: 'penelope', x: 0.15, y: 0 });
-    const onMeet = vi.fn();
-    growTo([a, b], 0.15, onMeet);
+    growTo([a, b], 0.15);
     const between = 0.3 - reach(a, 0) - reach(b, Math.PI);
     expect(between).toBeGreaterThan(GAP * 0.5);
     expect(between).toBeLessThan(GAP * 3);
     expect(reach(a, Math.PI)).toBeCloseTo(0.15);
-    expect(onMeet).not.toHaveBeenCalled();
     expect(clipPath(a)).toMatch(/^polygon\(/);
   });
 
   it('lets two colonies of the same gal overlap, like in the game', () => {
     const a = newColony({ id: 'camille', x: -0.12, y: 0 });
     const b = newColony({ id: 'camille', x: 0.12, y: 0 });
-    const onMeet = vi.fn();
-    growTo([a, b], 0.15, onMeet);
+    growTo([a, b], 0.15);
     expect(reach(a, 0)).toBeCloseTo(0.15);
-    expect(onMeet).toHaveBeenCalledWith(a, b);
     expect(clipPath(a)).toBe('none');
   });
 
-  it('trims the same way when nobody is listening', () => {
+  it('trims a different gal against both of them', () => {
     const a = newColony({ id: 'camille', x: -0.12, y: 0 });
     const b = newColony({ id: 'camille', x: 0.12, y: 0 });
     const c = newColony({ id: 'sasha', x: 0, y: 0.25 });
