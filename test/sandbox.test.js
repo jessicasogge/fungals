@@ -75,7 +75,7 @@ describe('the plate sandbox', () => {
     const first = byScientificName()[0];
     expect(document.querySelector('.sandbox-picked').textContent).toBe(`Planting ${first.name}`);
     expect(document.querySelector(`.sandbox-pick[data-gal="${first.id}"]`).getAttribute('aria-pressed')).toBe('true');
-    expect(said()).toMatch(/^Tip:/);
+    expect(said()).toBe('');
     expect(document.querySelector('.loading-overlay').hidden).toBe(true);
   });
 
@@ -136,7 +136,7 @@ describe('the plate sandbox', () => {
     tap(0.3, 0);
     play(10);
     document.querySelector('.sandbox-clear').click();
-    expect(said()).toBe('A fresh plate. Plant away!');
+    expect(said()).toBe('');
     expect(drawn()).toHaveLength(2);
     pick('fumi');
     tap(-0.3, 0);

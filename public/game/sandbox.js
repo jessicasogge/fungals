@@ -11,7 +11,6 @@ const ctx = canvas.getContext('2d');
 const picked = document.querySelector('.sandbox-picked');
 const said = document.querySelector('.sandbox-said');
 const tray = document.querySelector('.sandbox-tray');
-const TIP = 'Tip: plant two different gals near each other and see where they meet.';
 
 let colonies = [];
 let current = null;
@@ -176,12 +175,11 @@ canvas.addEventListener('keydown', (event) => {
 document.querySelector('.sandbox-clear').addEventListener('click', () => {
   colonies = [];
   told.clear();
-  said.textContent = 'A fresh plate. Plant away!';
+  said.textContent = '';
 });
 
 window.addEventListener('resize', fit);
 fit();
-said.textContent = TIP;
 let last = null;
 function frame(time) {
   const seconds = last === null ? 0 : Math.min(0.05, (time - last) / 1000);

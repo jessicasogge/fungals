@@ -803,9 +803,18 @@ a.gal-card:active {
 }
 
 .sandbox-said {
-  min-height: 3em;
   margin: 0.75rem 0 0;
   color: #134e4a;
+}
+
+.sandbox-said:empty {
+  display: none;
+}
+
+.sandbox-shell .back-link {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
 }
 
 /* Who’s That Gal? (game/whos-that-gal.js): a fact with "this gal" in place of
