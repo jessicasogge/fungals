@@ -738,6 +738,94 @@ a.gal-card:active {
   text-decoration: none;
 }
 
+/* Dish garden */
+.garden-shell {
+  width: min(640px, 100%);
+}
+
+.garden-intro {
+  margin: 0.25rem 0 0;
+  color: #475569;
+}
+
+.garden-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.garden-pick {
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+}
+
+.garden-pick .gal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  border-radius: 13px;
+}
+
+.garden-pick .gal-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.garden-pick[aria-pressed="true"] {
+  border-color: #0f766e;
+}
+
+.garden-picked {
+  margin: 0.6rem 0 0;
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.garden-dish {
+  width: min(480px, 100%);
+  margin-top: 0.5rem;
+  cursor: crosshair;
+}
+
+.garden-dish:focus-visible,
+.garden-pick:focus-visible {
+  outline: 3px solid #7c5cc4;
+  outline-offset: 2px;
+}
+
+/* A yeast's colonies in the dish garden: smooth and round in her colors.
+   Her layer casts one soft edge around them all, so touching ones merge. */
+.colonies.yeasts {
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--edge) 60%, transparent))
+    drop-shadow(0 1px 1.5px color-mix(in srgb, var(--edge) 30%, transparent));
+}
+
+.colony.yeasty {
+  border-radius: 50%;
+  background: var(--fill);
+  box-shadow: none;
+}
+
+.garden-said {
+  margin: 0.75rem 0 0;
+  color: #134e4a;
+}
+
+.garden-said:empty {
+  display: none;
+}
+
+.garden-shell .back-link {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+}
+
 /* Who’s That Gal? (game/whos-that-gal.js): a fact with "this gal" in place of
    her name, over a button for every gal. */
 .guess-shell {
