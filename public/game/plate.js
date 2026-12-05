@@ -31,7 +31,7 @@ export function inside(c, x, y, pad = 0) {
   return Math.hypot(x - c.x, y - c.y) < reach(c, Math.atan2(y - c.y, x - c.x)) + pad;
 }
 
-export const canPlant = (colonies, x, y) => Math.hypot(x, y) <= 0.9 && !colonies.some((c) => inside(c, x, y));
+export const canPlant = (colonies, x, y) => Math.hypot(x, y) < RIM && !colonies.some((c) => inside(c, x, y));
 
 export function grow(colonies, seconds, onMeet = () => {}) {
   for (const c of colonies) {

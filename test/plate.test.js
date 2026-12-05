@@ -86,6 +86,7 @@ describe('planting', () => {
     const c = newColony({ id: 'fumi', x: 0, y: 0, kind: 'mold' });
     expect(canPlant([c], 0.5, 0)).toBe(true);
     expect(canPlant([c], 0, 0)).toBe(false);
-    expect(canPlant([], 0.95, 0)).toBe(false);
+    expect(canPlant([], 0.95, 0)).toBe(true);
+    expect(canPlant([], 0.99, 0)).toBe(false);
   });
 });
