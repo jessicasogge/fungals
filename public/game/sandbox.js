@@ -1,11 +1,9 @@
-// The plate sandbox (plate-sandbox.html): pick any gal and tap the plate to
-// plant her. No disks, no goal; colonies grow until they meet (plate.js).
+// The plate sandbox page.
 import { SPECIES } from './config.js';
 import { byScientificName, galById, galTile } from './gals.js';
 import { pageReady, watchLoading } from './loading.js';
 import { canPlant, grow, newColony, RAYS, smoothRays } from './plate.js';
 
-// "Growing the colony…" while the next screen loads.
 watchLoading();
 
 const canvas = document.querySelector('.sandbox-plate');
@@ -17,13 +15,10 @@ const TIP = 'Tip: plant two different gals near each other and see where they me
 
 let colonies = [];
 let current = null;
-// Each meeting is told once per plate, so the line under it doesn't flicker.
 const told = new Set();
 
-// Molds spread; yeasts (and Bea's pods) make small colonies.
 const kindOf = (species) => (species.kind === 'mold' && !species.pods ? 'mold' : 'small');
 
-// The tray: every gal, in picker order.
 function pick(gal) {
   current = gal;
   for (const b of tray.children) b.setAttribute('aria-pressed', String(b.dataset.gal === gal.id));
@@ -48,7 +43,6 @@ function say(key, text) {
   said.textContent = text;
 }
 
-// Plant the picked gal at (x, y), in dish radii.
 function plant(x, y) {
   if (!canPlant(colonies, x, y)) return;
   const species = SPECIES[current.id];
@@ -57,7 +51,6 @@ function plant(x, y) {
   }));
 }
 
-// When colonies meet, say what happened, naming the one planted first first.
 function meet(c, other, same) {
   if (same) {
     say(`merge-${c.id}`, `Two ${galById(c.id).name} colonies grew together into one.`);
@@ -70,7 +63,6 @@ function meet(c, other, same) {
     `${a} and ${b} stopped short of each other, leaving a thin clear line, like on a real plate.`);
 }
 
-// ---- drawing ----
 let size = 0;
 const radius = () => (size / 2) * 0.9;
 const at = (x, y) => [size / 2 + x * radius(), size / 2 + y * radius()];
@@ -87,7 +79,6 @@ function fit() {
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
 }
 
-// A colony's softened edge as a path.
 function outline(c) {
   const points = c.edge.map((r, i) => {
     const a = (i / RAYS) * Math.PI * 2;
@@ -100,8 +91,7 @@ function outline(c) {
   ctx.closePath();
 }
 
-// Three passes over all the colonies (base, color, fuzz), so two colonies of
-// the same gal merge into one with no seam between them.
+// Separate passes so same-gal colonies merge without a seam.
 function base(c) {
   outline(c);
   ctx.fillStyle = c.kind === 'mold' ? '#fbfbf7' : SPECIES[c.id].colors.fill;
@@ -146,7 +136,6 @@ function fuzz(c) {
 function draw() {
   const middle = size / 2;
   ctx.clearRect(0, 0, size, size);
-  // The dish and its agar, like the game's.
   ctx.beginPath();
   ctx.arc(middle, middle, middle - 2, 0, Math.PI * 2);
   ctx.fillStyle = '#f7f3fd';
@@ -165,7 +154,6 @@ function draw() {
   ctx.strokeStyle = '#ddc98e';
   ctx.stroke();
   for (const c of colonies) c.edge = smoothRays(c);
-  // One soft shadow under the colonies, then the passes.
   ctx.save();
   ctx.shadowColor = 'rgba(120,110,90,0.25)';
   ctx.shadowBlur = 4;
@@ -176,8 +164,6 @@ function draw() {
   colonies.forEach(fuzz);
 }
 
-// Tap the plate to plant, or press Enter or Space on it to plant somewhere
-// random (for keyboards).
 canvas.addEventListener('pointerdown', (event) => {
   const box = canvas.getBoundingClientRect();
   plant((event.clientX - box.left - size / 2) / radius(), (event.clientY - box.top - size / 2) / radius());

@@ -1,8 +1,6 @@
-// plate.js: how the plate sandbox's colonies grow, and where they stop.
 import { describe, expect, it, vi } from 'vitest';
 import { canPlant, FULL, GAP, grow, inside, newColony, RAYS, reach, smoothRays } from '../public/game/plate.js';
 
-// Grow for `seconds`, a frame at a time.
 function growFor(colonies, seconds, onMeet) {
   for (let t = 0; t < seconds; t += 0.05) grow(colonies, 0.05, onMeet);
 }

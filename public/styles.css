@@ -738,7 +738,7 @@ a.gal-card:active {
   text-decoration: none;
 }
 
-/* The plate sandbox (game/sandbox.js): a tray of gals over a plate of agar. */
+/* Plate sandbox */
 .sandbox-shell {
   width: min(640px, 100%);
 }

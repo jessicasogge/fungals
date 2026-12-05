@@ -1,7 +1,4 @@
 // @vitest-environment jsdom
-// The plate sandbox page (sandbox.js): a tray of every gal, a plate to plant
-// them on, and a line saying what happens when colonies meet. jsdom can't
-// draw, so the plate gets a stand-in canvas that takes every drawing call.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,7 +7,7 @@ import { byScientificName } from '../public/game/gals.js';
 
 const page = readFileSync(resolve(process.cwd(), 'public/plate-sandbox.html'), 'utf8');
 
-// A drawing context that accepts anything and draws nothing, counting fills.
+// jsdom can't draw: a stand-in context that counts fills.
 let fills;
 function fakeContext() {
   fills = [];
@@ -37,7 +34,6 @@ function frame(ms = 50) {
   for (const run of waiting) run(now);
 }
 const play = (seconds) => { for (let t = 0; t < seconds; t += 0.05) frame(); };
-// What one frame fills in.
 function drawn() {
   fills.length = 0;
   frame();
@@ -55,7 +51,6 @@ async function open() {
 }
 const plate = () => document.querySelector('.sandbox-plate');
 const said = () => document.querySelector('.sandbox-said').textContent;
-// Tap the plate at (x, y) in dish radii (the plate's radius is 0.9 of half its size).
 function tap(x, y) {
   const r = (SIZE / 2) * 0.9;
   plate().dispatchEvent(new MouseEvent('pointerdown', { clientX: SIZE / 2 + x * r, clientY: SIZE / 2 + y * r }));
@@ -98,12 +93,11 @@ describe('the plate sandbox', () => {
     tap(-0.4, 0);
     pick('sasha');
     tap(0.5, 0.3);
-    tap(0.5, 0.3); // already a colony there: nothing new
+    tap(0.5, 0.3);
     const once = drawn();
     expect(once).toHaveLength(4); // the dish, its agar and two colonies
     expect(once).toContain('#fbfbf7');
     expect(once).toContain(SPECIES.sasha.colors.fill);
-    // Off the plate: nothing.
     tap(2, 2);
     expect(drawn()).toHaveLength(4);
   });
@@ -130,7 +124,7 @@ describe('the plate sandbox', () => {
     plate().dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
     expect(drawn()).toHaveLength(2); // just the dish and its agar
     plate().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-    plate().dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })); // same spot: taken
+    plate().dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
     expect(drawn()).toHaveLength(3); // the dish, its agar and one colony
   });
 
@@ -144,7 +138,6 @@ describe('the plate sandbox', () => {
     document.querySelector('.sandbox-clear').click();
     expect(said()).toBe('A fresh plate. Plant away!');
     expect(drawn()).toHaveLength(2);
-    // The same meeting is told again on the new plate.
     pick('fumi');
     tap(-0.3, 0);
     pick('penelope');
