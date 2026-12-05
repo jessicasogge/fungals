@@ -738,6 +738,76 @@ a.gal-card:active {
   text-decoration: none;
 }
 
+/* The plate sandbox (game/sandbox.js): a tray of gals over a plate of agar. */
+.sandbox-shell {
+  width: min(640px, 100%);
+}
+
+.sandbox-intro {
+  margin: 0.25rem 0 0;
+  color: #475569;
+}
+
+.sandbox-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.sandbox-pick {
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+}
+
+.sandbox-pick .gal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  border-radius: 13px;
+}
+
+.sandbox-pick .gal-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.sandbox-pick[aria-pressed="true"] {
+  border-color: #0f766e;
+}
+
+.sandbox-picked {
+  margin: 0.6rem 0 0;
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.sandbox-plate {
+  display: block;
+  width: min(480px, 100%);
+  aspect-ratio: 1;
+  margin: 0.5rem auto 0;
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sandbox-plate:focus-visible,
+.sandbox-pick:focus-visible {
+  outline: 3px solid #7c5cc4;
+  outline-offset: 2px;
+}
+
+.sandbox-said {
+  min-height: 3em;
+  margin: 0.75rem 0 0;
+  color: #134e4a;
+}
+
 /* Who’s That Gal? (game/whos-that-gal.js): a fact with "this gal" in place of
    her name, over a button for every gal. */
 .guess-shell {

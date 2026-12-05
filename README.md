@@ -35,6 +35,10 @@ Tap **Who’s That Gal?** on the home page for a quiz on the gals' fun facts, li
 ### Family Tree
 
 Tap **Family Tree** on the home page to see how the gals are related. It shows one branch at a time, phone-sized: each branch is a card with a kid-friendly name, its science name, a short note and the faces of the gals on it. Tap a branch to go in, and **Back** (or a step in the trail at the top) to go back up, and **Back to home** from any screen. Tap a gal at the tip of a branch to see her branches and all her fun facts, and tap her again to close it. It starts from the fungi, then splits into the chytrids (Bea, whose spores swim) and the sac fungi and club fungi. A link like `family-tree.html#club` opens right on a branch. The tree, simplified to show only the gals in the game, is in `public/game/tree.js`; a new gal needs a spot on it, and a test checks that every gal is there.
+
+### Plate Sandbox
+
+A calm mode with no disks and no goal (`plate-sandbox.html`, from the home page). Pick any gal from the tray and tap the plate to plant her, as often as you like. Colonies grow out until they run into something ([`game/plate.js`](public/game/plate.js)): two colonies of the same gal grow into one, and two different gals stop just short of each other, leaving a thin clear line, as fungi often do on a real plate. Molds spread wide, Ember fastest; yeasts (and Bea's pods) make small, smooth colonies in their own color.
 ## The gals
 
 The home page shows 12 of them at most (`HOME` in `public/game/gals.js`), so not every gal is on it; the picker shows them all, in A-to-Z order by scientific name, and remembers which page you were on.

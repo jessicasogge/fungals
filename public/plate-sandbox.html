@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FunGals | Plate Sandbox</title>
+    <meta name="description" content="Plant any FunGals on a plate of agar and watch their colonies grow and meet. No disks, no goal." />
+    <link rel="canonical" href="https://jessicasogge.github.io/fungals/plate-sandbox.html" />
+    <!-- How the link looks when it's shared (iMessage, Slack, Discord, social media) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FunGals" />
+    <meta property="og:title" content="FunGals | Plate Sandbox" />
+    <meta property="og:description" content="Plant any FunGals on a plate of agar and watch their colonies grow and meet. No disks, no goal." />
+    <meta property="og:url" content="https://jessicasogge.github.io/fungals/plate-sandbox.html" />
+    <meta property="og:image" content="https://jessicasogge.github.io/fungals/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Penelope, Sasha, Miri, Candi, Fumi, Olive and Yara, seven cartoon yeasts and molds, above the words FunGals: Grow your colony. Dodge antifungals." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+    <!-- The icon (and name) for "Add to Home Screen" on an iPhone or iPad. -->
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="FunGals" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="picker-page">
+    <!-- "Growing the colony…" covers the page until game/sandbox.js has
+         filled it in (see game/loading.js). -->
+    <div class="loading-overlay arriving">
+      <div class="loading-card" role="status">
+        <span class="loading-cells" aria-hidden="true"><span></span><span></span></span>
+        <span class="loading-text">Growing the colony…</span>
+      </div>
+    </div>
+    <main class="picker-shell sandbox-shell">
+      <h1>Plate Sandbox</h1>
+      <p class="sandbox-intro">Pick a gal, then tap the plate to plant her. No disks, no goal. Just watch them grow.</p>
+      <!-- A button for every gal, made by game/sandbox.js. -->
+      <div class="sandbox-tray" role="group" aria-label="Pick a gal to plant"></div>
+      <p class="sandbox-picked"></p>
+      <canvas class="sandbox-plate" tabindex="0" aria-label="A plate of agar. Tap to plant the gal you picked, or press Enter."></canvas>
+      <p class="sandbox-said" aria-live="polite"></p>
+      <button class="pick-btn sandbox-clear" type="button">Clear the plate</button>
+      <a class="back-link" href="./index.html">Back to home</a>
+    </main>
+    <footer class="signature">jsogge 2026</footer>
+    <script type="module" src="./game/sandbox.js"></script>
+    <script data-goatcounter="https://petripals.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+  </body>
+</html>
