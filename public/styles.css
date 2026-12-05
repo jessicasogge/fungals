@@ -811,13 +811,8 @@ a.gal-card:active {
   box-shadow: none;
 }
 
-.garden-said {
-  margin: 0.75rem 0 0;
-  color: #134e4a;
-}
-
-.garden-said:empty {
-  display: none;
+.garden-clear {
+  margin-top: 1.25rem;
 }
 
 .garden-shell .back-link {

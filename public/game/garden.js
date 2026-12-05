@@ -1,6 +1,6 @@
 // The dish garden page: the game's own colonies, trimmed where gals meet.
 import { SPECIES } from './config.js';
-import { byScientificName, galById, galTile } from './gals.js';
+import { byScientificName, galTile } from './gals.js';
 import { pageReady, watchLoading } from './loading.js';
 import { colonyRadius, moldColonies } from './mold.js';
 import { canPlant, clipPath, grow, newColony } from './plate.js';
@@ -10,7 +10,6 @@ watchLoading();
 const dish = document.querySelector('.garden-dish');
 const agar = dish.querySelector('.agar');
 const picked = document.querySelector('.garden-picked');
-const said = document.querySelector('.garden-said');
 const tray = document.querySelector('.garden-tray');
 const LOOKS = ['drops', 'wrinkled', 'powdery', 'caps', 'pods', 'fast', 'tufts', 'inky', 'pinheads', 'glowing',
   'pearly', 'staining', 'leaning', 'velvety', 'rind'];
@@ -19,7 +18,6 @@ let plants = [];
 let molds = new Map(); // one layer of the game's colonies per mold gal
 let yeasts = new Map(); // one layer per yeast gal, so hers merge
 let current = null;
-const told = new Set();
 
 function pick(gal) {
   current = gal;
@@ -88,20 +86,13 @@ function plant(x, y) {
   plants.push({ model: newColony({ id, x, y, r: colony.r }), colony });
 }
 
-function meet(c) {
-  const key = `merge-${c.id}`;
-  if (told.has(key)) return;
-  told.add(key);
-  said.textContent = `Two ${galById(c.id).name} colonies grew together into one.`;
-}
-
 function step(seconds) {
   for (const api of molds.values()) api.grow(seconds);
   for (const p of plants) {
     p.colony.grow?.(seconds);
     p.model.r = p.colony.r;
   }
-  grow(plants.map((p) => p.model), meet);
+  grow(plants.map((p) => p.model));
   for (const p of plants) p.colony.el.style.clipPath = clipPath(p.model);
 }
 
@@ -122,8 +113,6 @@ document.querySelector('.garden-clear').addEventListener('click', () => {
   plants = [];
   molds = new Map();
   yeasts = new Map();
-  told.clear();
-  said.textContent = '';
 });
 
 let last = null;
