@@ -52,7 +52,7 @@ describe('the dish garden', () => {
     const ids = [...document.querySelectorAll('.garden-pick')].map((b) => b.dataset.gal);
     expect(ids).toEqual(byScientificName().map((g) => g.id));
     const first = byScientificName()[0];
-    expect(document.querySelector('.garden-picked').textContent).toBe(`Planting ${first.name}`);
+    expect(document.querySelector('.garden-picked').textContent).toBe(first.name);
     expect(document.querySelector(`.garden-pick[data-gal="${first.id}"]`).getAttribute('aria-pressed')).toBe('true');
   });
 
@@ -62,7 +62,7 @@ describe('the dish garden', () => {
     plant('sasha', 0.5, 0.3);
     tap(0.5, 0.3);
     tap(2, 2);
-    expect(document.querySelector('.garden-picked').textContent).toBe('Planting Sasha');
+    expect(document.querySelector('.garden-picked').textContent).toBe('Sasha');
     const [ruby, sasha] = colonies();
     expect(colonies()).toHaveLength(2);
     expect(ruby.querySelectorAll('.drop')).toHaveLength(3);

@@ -24,7 +24,7 @@ const told = new Set();
 function pick(gal) {
   current = gal;
   for (const b of tray.children) b.setAttribute('aria-pressed', String(b.dataset.gal === gal.id));
-  picked.textContent = `Planting ${gal.name}`;
+  picked.textContent = gal.name;
   picked.style.color = SPECIES[gal.id].color;
 }
 for (const gal of byScientificName()) {
