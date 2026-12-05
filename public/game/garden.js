@@ -1,22 +1,25 @@
-// The dish garden page.
+// The dish garden page: the game's own colonies, trimmed where gals meet.
 import { SPECIES } from './config.js';
 import { byScientificName, galById, galTile } from './gals.js';
 import { pageReady, watchLoading } from './loading.js';
-import { canPlant, grow, newColony, RAYS, smoothRays } from './plate.js';
+import { colonyRadius, moldColonies } from './mold.js';
+import { canPlant, clipPath, grow, newColony } from './plate.js';
 
 watchLoading();
 
-const canvas = document.querySelector('.garden-plate');
-const ctx = canvas.getContext('2d');
+const dish = document.querySelector('.garden-dish');
+const agar = dish.querySelector('.agar');
 const picked = document.querySelector('.garden-picked');
 const said = document.querySelector('.garden-said');
 const tray = document.querySelector('.garden-tray');
+const LOOKS = ['drops', 'wrinkled', 'powdery', 'caps', 'pods', 'fast', 'tufts', 'inky', 'pinheads', 'glowing',
+  'pearly', 'staining', 'leaning', 'velvety', 'rind'];
 
-let colonies = [];
+let plants = [];
+let molds = new Map(); // one layer of the game's colonies per mold gal
+let yeasts = null; // one layer for every yeast's colonies
 let current = null;
 const told = new Set();
-
-const kindOf = (species) => (species.kind === 'mold' && !species.pods ? 'mold' : 'small');
 
 function pick(gal) {
   current = gal;
@@ -36,148 +39,94 @@ for (const gal of byScientificName()) {
 }
 pick(byScientificName()[0]);
 
-function say(key, text) {
-  if (told.has(key)) return;
-  told.add(key);
-  said.textContent = text;
+function newLayer() {
+  const layer = document.createElement('div');
+  layer.className = 'colonies';
+  agar.append(layer);
+  return layer;
+}
+
+function moldsFor(id) {
+  if (!molds.has(id)) {
+    const species = SPECIES[id];
+    const looks = Object.fromEntries(LOOKS.map((look) => [look, Boolean(species[look])]));
+    molds.set(id, moldColonies({ layer: newLayer(), nutrients: { eatNear() {} }, colors: species.colors, ...looks }));
+  }
+  return molds.get(id);
+}
+
+// A yeast's colony: smooth and round in her own colors, the game's colony size.
+function yeastColony(id, x, y) {
+  yeasts ??= newLayer();
+  const el = document.createElement('div');
+  el.className = 'colony yeasty';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.setProperty('--fill', SPECIES[id].colors.fill);
+  el.style.setProperty('--edge', SPECIES[id].colors.stroke);
+  el.style.left = `${50 + x * 50}%`;
+  el.style.top = `${50 + y * 50}%`;
+  yeasts.append(el);
+  const colony = {
+    el, age: 0, r: colonyRadius(0),
+    grow(seconds) {
+      colony.age += seconds;
+      colony.r = colonyRadius(colony.age);
+      el.style.width = `${colony.r * 100}%`;
+    },
+  };
+  colony.grow(0);
+  return colony;
 }
 
 function plant(x, y) {
-  if (!canPlant(colonies, x, y)) return;
-  const species = SPECIES[current.id];
-  colonies.push(newColony({
-    id: current.id, x, y, kind: kindOf(species), fast: Boolean(species.fast), seed: Math.random() * 10,
-  }));
+  if (!canPlant(plants.map((p) => p.model), x, y)) return;
+  const { id } = current;
+  const colony = SPECIES[id].kind === 'mold' ? moldsFor(id).plant(x, y) : yeastColony(id, x, y);
+  plants.push({ model: newColony({ id, x, y, r: colony.r }), colony });
 }
 
-function meet(c, other, same) {
-  if (same) say(`merge-${c.id}`, `Two ${galById(c.id).name} colonies grew together into one.`);
+function meet(c) {
+  const key = `merge-${c.id}`;
+  if (told.has(key)) return;
+  told.add(key);
+  said.textContent = `Two ${galById(c.id).name} colonies grew together into one.`;
 }
 
-let size = 0;
-const radius = () => (size / 2) * 0.9;
-const at = (x, y) => [size / 2 + x * radius(), size / 2 + y * radius()];
-const rgb = (hex) => {
-  const n = parseInt(hex.slice(1), 16);
-  return [n >> 16, (n >> 8) & 255, n & 255].join(',');
-};
-
-function fit() {
-  const scale = Math.min(2, window.devicePixelRatio || 1);
-  size = canvas.getBoundingClientRect().width;
-  canvas.width = size * scale;
-  canvas.height = size * scale;
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-}
-
-function outline(c) {
-  const points = c.edge.map((r, i) => {
-    const a = (i / RAYS) * Math.PI * 2;
-    return at(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r);
-  });
-  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  ctx.beginPath();
-  ctx.moveTo(...mid(points[RAYS - 1], points[0]));
-  points.forEach((p, i) => ctx.quadraticCurveTo(...p, ...mid(p, points[(i + 1) % RAYS])));
-  ctx.closePath();
-}
-
-// Separate passes so same-gal colonies merge without a seam.
-function base(c) {
-  outline(c);
-  ctx.fillStyle = c.kind === 'mold' ? '#fbfbf7' : SPECIES[c.id].colors.fill;
-  ctx.fill();
-}
-function color(c) {
-  if (c.kind !== 'mold') return;
-  const [x, y] = at(c.x, c.y);
-  const span = Math.max(...c.rays) * radius();
-  const ripe = Math.min(1, c.age / 8);
-  const spores = rgb(SPECIES[c.id].colors.spores ?? SPECIES[c.id].colors.stroke);
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, span);
-  gradient.addColorStop(0, `rgba(${spores},${0.25 + 0.5 * ripe})`);
-  gradient.addColorStop(Math.max(0.05, 0.55 * ripe), `rgba(${spores},${0.1 + 0.28 * ripe})`);
-  gradient.addColorStop(Math.min(0.95, 0.55 * ripe + 0.3), `rgba(${spores},0)`);
-  ctx.save();
-  outline(c);
-  ctx.clip();
-  ctx.fillStyle = gradient;
-  ctx.fillRect(x - span, y - span, span * 2, span * 2);
-  ctx.restore();
-}
-function fuzz(c) {
-  if (c.kind !== 'mold') return;
-  const [x, y] = at(c.x, c.y);
-  const span = Math.max(...c.rays) * radius();
-  ctx.save();
-  outline(c);
-  ctx.clip();
-  ctx.strokeStyle = 'rgba(120,120,110,0.06)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 48; i++) {
-    const a = c.seed + (i * Math.PI * 2) / 48;
-    ctx.beginPath();
-    ctx.moveTo(x + Math.cos(a) * span * 0.2, y + Math.sin(a) * span * 0.2);
-    ctx.lineTo(x + Math.cos(a) * span, y + Math.sin(a) * span);
-    ctx.stroke();
+function step(seconds) {
+  for (const api of molds.values()) api.grow(seconds);
+  for (const p of plants) {
+    p.colony.grow?.(seconds);
+    p.model.r = p.colony.r;
   }
-  ctx.restore();
+  grow(plants.map((p) => p.model), meet);
+  for (const p of plants) p.colony.el.style.clipPath = clipPath(p.model);
 }
 
-function draw() {
-  const middle = size / 2;
-  ctx.clearRect(0, 0, size, size);
-  ctx.beginPath();
-  ctx.arc(middle, middle, middle - 2, 0, Math.PI * 2);
-  ctx.fillStyle = '#f7f3fd';
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#a7c8cc';
-  ctx.stroke();
-  const agar = ctx.createRadialGradient(middle * 0.7, middle * 0.6, 0, middle, middle, radius());
-  agar.addColorStop(0, '#fbf8d8');
-  agar.addColorStop(1, '#efedb0');
-  ctx.beginPath();
-  ctx.arc(middle, middle, radius(), 0, Math.PI * 2);
-  ctx.fillStyle = agar;
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#ddc98e';
-  ctx.stroke();
-  for (const c of colonies) c.edge = smoothRays(c);
-  ctx.save();
-  ctx.shadowColor = 'rgba(120,110,90,0.25)';
-  ctx.shadowBlur = 4;
-  ctx.shadowOffsetY = 1;
-  colonies.forEach(base);
-  ctx.restore();
-  colonies.forEach(color);
-  colonies.forEach(fuzz);
+// Where a tap lands, in dish radii from the middle of the agar.
+function spot(event) {
+  const box = agar.getBoundingClientRect();
+  const half = box.width / 2;
+  return [(event.clientX - box.left - half) / half, (event.clientY - box.top - half) / half];
 }
-
-canvas.addEventListener('pointerdown', (event) => {
-  const box = canvas.getBoundingClientRect();
-  plant((event.clientX - box.left - size / 2) / radius(), (event.clientY - box.top - size / 2) / radius());
-});
-canvas.addEventListener('keydown', (event) => {
+dish.addEventListener('pointerdown', (event) => plant(...spot(event)));
+dish.addEventListener('keydown', (event) => {
   if (event.key !== 'Enter' && event.key !== ' ') return;
   event.preventDefault();
   plant((Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 1.2);
 });
 document.querySelector('.garden-clear').addEventListener('click', () => {
-  colonies = [];
+  for (const layer of agar.querySelectorAll('.colonies')) layer.remove();
+  plants = [];
+  molds = new Map();
+  yeasts = null;
   told.clear();
   said.textContent = '';
 });
 
-window.addEventListener('resize', fit);
-fit();
 let last = null;
 function frame(time) {
-  const seconds = last === null ? 0 : Math.min(0.05, (time - last) / 1000);
+  step(last === null ? 0 : Math.min(0.05, (time - last) / 1000));
   last = time;
-  grow(colonies, seconds, meet);
-  draw();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

@@ -786,20 +786,23 @@ a.gal-card:active {
   font-weight: 700;
 }
 
-.garden-plate {
-  display: block;
+.garden-dish {
   width: min(480px, 100%);
-  aspect-ratio: 1;
-  margin: 0.5rem auto 0;
-  border-radius: 50%;
+  margin-top: 0.5rem;
   cursor: crosshair;
-  touch-action: none;
 }
 
-.garden-plate:focus-visible,
+.garden-dish:focus-visible,
 .garden-pick:focus-visible {
   outline: 3px solid #7c5cc4;
   outline-offset: 2px;
+}
+
+/* A yeast's colony in the dish garden: smooth, round and domed, in her colors. */
+.colony.yeasty {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--fill) 0 55%, color-mix(in srgb, var(--fill) 75%, var(--edge)) 100%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--edge) 35%, transparent);
 }
 
 .garden-said {

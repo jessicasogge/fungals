@@ -38,7 +38,7 @@ Tap **Family Tree** on the home page to see how the gals are related. It shows o
 
 ### Dish Garden
 
-A calm mode with no disks and no goal (`dish-garden.html`, from the home page). Pick any gal from the tray and tap the plate to plant her, as often as you like. Colonies grow out until they run into something ([`game/plate.js`](public/game/plate.js)): two colonies of the same gal grow into one, and two different gals stop just short of each other, leaving a thin clear line, as fungi often do on a real plate. Molds spread wide, Ember fastest; yeasts (and Bea's pods) make small, smooth colonies in their own color.
+A calm mode with no disks and no goal (`dish-garden.html`, from the home page). Pick any gal from the tray and tap the plate to plant her, as often as you like. Molds grow the same colonies as in the game ([`game/mold.js`](public/game/mold.js)), with all their looks, and yeasts grow smooth, round colonies in their colors, the size of a game colony. Two colonies of the same gal overlap and grow together, while two different gals stop just short of each other, leaving a thin clear line, as fungi often do on a real plate ([`game/plate.js`](public/game/plate.js)).
 ## The gals
 
 The home page shows 12 of them at most (`HOME` in `public/game/gals.js`), so not every gal is on it; the picker shows them all, in A-to-Z order by scientific name, and remembers which page you were on.

@@ -7,24 +7,6 @@ import { byScientificName } from '../public/game/gals.js';
 
 const page = readFileSync(resolve(process.cwd(), 'public/dish-garden.html'), 'utf8');
 
-// jsdom can't draw: a stand-in context that counts fills.
-let fills;
-function fakeContext() {
-  fills = [];
-  return new Proxy({}, {
-    get(target, key) {
-      if (key in target) return target[key];
-      if (key === 'createRadialGradient') return () => ({ addColorStop() {} });
-      if (key === 'fill') return () => fills.push(target.fillStyle);
-      return () => {};
-    },
-    set(target, key, value) {
-      target[key] = value;
-      return true;
-    },
-  });
-}
-
 let frames;
 let now;
 function frame(ms = 50) {
@@ -34,28 +16,25 @@ function frame(ms = 50) {
   for (const run of waiting) run(now);
 }
 const play = (seconds) => { for (let t = 0; t < seconds; t += 0.05) frame(); };
-function drawn() {
-  fills.length = 0;
-  frame();
-  return [...fills];
-}
 
 const SIZE = 400;
 async function open() {
   document.body.outerHTML = page.slice(page.indexOf('<body'), page.indexOf('</body>'));
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(fakeContext);
-  vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect')
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
     .mockReturnValue({ left: 0, top: 0, width: SIZE, height: SIZE });
   vi.resetModules();
   await import('../public/game/garden.js');
+  frame();
 }
-const plate = () => document.querySelector('.garden-plate');
+const dish = () => document.querySelector('.garden-dish');
+const colonies = () => [...document.querySelectorAll('.garden-dish .colony')];
 const said = () => document.querySelector('.garden-said').textContent;
 function tap(x, y) {
-  const r = (SIZE / 2) * 0.9;
-  plate().dispatchEvent(new MouseEvent('pointerdown', { clientX: SIZE / 2 + x * r, clientY: SIZE / 2 + y * r }));
+  const r = SIZE / 2;
+  dish().dispatchEvent(new MouseEvent('pointerdown', { clientX: r + x * r, clientY: r + y * r }));
 }
 const pick = (id) => document.querySelector(`.garden-pick[data-gal="${id}"]`).click();
+const plant = (id, x, y) => { pick(id); tap(x, y); };
 
 beforeEach(() => {
   frames = [];
@@ -68,85 +47,69 @@ afterEach(() => {
 });
 
 describe('the dish garden', () => {
-  it('offers every gal in the tray, in picker order, with the first one picked', async () => {
+  it('lists every gal in picker order, with the first one picked', async () => {
     await open();
     const ids = [...document.querySelectorAll('.garden-pick')].map((b) => b.dataset.gal);
     expect(ids).toEqual(byScientificName().map((g) => g.id));
     const first = byScientificName()[0];
     expect(document.querySelector('.garden-picked').textContent).toBe(`Planting ${first.name}`);
     expect(document.querySelector(`.garden-pick[data-gal="${first.id}"]`).getAttribute('aria-pressed')).toBe('true');
-    expect(said()).toBe('');
-    expect(document.querySelector('.loading-overlay').hidden).toBe(true);
   });
 
-  it('picks another gal from the tray', async () => {
+  it('plants the game\'s own colonies for molds, and smooth ones for yeasts', async () => {
     await open();
-    pick('camille');
-    expect(document.querySelector('.garden-picked').textContent).toBe('Planting Camille');
-    expect(document.querySelector('.garden-picked').style.color).not.toBe('');
-    expect(document.querySelector('.garden-pick[data-gal="camille"]').getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('plants where you tap, and draws molds white with her color and yeasts in her own color', async () => {
-    await open();
-    pick('fumi');
-    tap(-0.4, 0);
-    pick('sasha');
+    plant('ruby', -0.5, 0);
+    plant('sasha', 0.5, 0.3);
     tap(0.5, 0.3);
-    tap(0.5, 0.3);
-    const once = drawn();
-    expect(once).toHaveLength(4); // the dish, its agar and two colonies
-    expect(once).toContain('#fbfbf7');
-    expect(once).toContain(SPECIES.sasha.colors.fill);
     tap(2, 2);
-    expect(drawn()).toHaveLength(4);
+    expect(document.querySelector('.garden-picked').textContent).toBe('Planting Sasha');
+    const [ruby, sasha] = colonies();
+    expect(colonies()).toHaveLength(2);
+    expect(ruby.querySelectorAll('.drop')).toHaveLength(3);
+    expect(sasha.classList.contains('yeasty')).toBe(true);
+    expect(sasha.style.getPropertyValue('--fill')).toBe(SPECIES.sasha.colors.fill);
+    const small = parseFloat(sasha.style.width);
+    play(6);
+    expect(parseFloat(sasha.style.width)).toBeGreaterThan(small);
   });
 
-  it('says when two of the same gal grow together, and nothing when different gals meet', async () => {
+  it('trims different gals where they meet, and says when the same gal grows together', async () => {
     await open();
-    pick('fumi');
-    tap(-0.3, 0);
-    pick('penelope');
-    tap(0.3, 0);
-    play(10);
+    plant('fumi', -0.15, 0);
+    plant('penelope', 0.15, 0);
+    play(6);
     expect(said()).toBe('');
-    document.querySelector('.garden-clear').click();
-    pick('camille');
-    tap(-0.3, 0);
-    tap(0.3, 0);
-    play(10);
+    for (const c of colonies()) expect(c.style.clipPath).toMatch(/^polygon\(/);
+    plant('camille', -0.12, 0.6);
+    tap(0.12, 0.6);
+    play(6);
     expect(said()).toBe('Two Camille colonies grew together into one.');
+    expect(document.querySelectorAll('.colonies.rind')).toHaveLength(1);
   });
 
   it('plants somewhere random with Enter or Space, for keyboards', async () => {
     await open();
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
-    plate().dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
-    expect(drawn()).toHaveLength(2); // just the dish and its agar
-    plate().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-    plate().dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
-    expect(drawn()).toHaveLength(3); // the dish, its agar and one colony
+    dish().dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
+    expect(colonies()).toHaveLength(0);
+    dish().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    dish().dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    expect(colonies()).toHaveLength(1);
   });
 
   it('clears the plate', async () => {
     await open();
-    pick('camille');
-    tap(-0.3, 0);
-    tap(0.3, 0);
-    play(10);
+    plant('camille', -0.12, 0);
+    tap(0.12, 0);
+    plant('sasha', 0.5, 0.5);
+    play(6);
     document.querySelector('.garden-clear').click();
     expect(said()).toBe('');
-    expect(drawn()).toHaveLength(2);
-    tap(-0.3, 0);
-    tap(0.3, 0);
-    play(10);
+    expect(colonies()).toHaveLength(0);
+    expect(document.querySelectorAll('.garden-dish .colonies')).toHaveLength(0);
+    plant('camille', -0.12, 0);
+    tap(0.12, 0);
+    play(6);
     expect(said()).toMatch(/grew together/);
-  });
-
-  it('refits the plate when the window changes size', async () => {
-    await open();
-    window.devicePixelRatio = 2;
-    window.dispatchEvent(new Event('resize'));
-    expect(plate().width).toBe(SIZE * 2);
   });
 });

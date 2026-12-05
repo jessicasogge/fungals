@@ -1,22 +1,15 @@
-// Dish garden growth, in dish radii (rim at 1). Different gals stop GAP apart.
+// Dish garden trimming, in dish radii (rim at 1). Each colony grows to the
+// size the game gives it (`c.r`), but where it would reach a different gal
+// it stops GAP short, ray by ray. The same gal just overlaps, like in the game.
 
 export const RAYS = 90;
 export const GAP = 0.018;
 export const RIM = 0.97;
-export const FULL = { mold: 0.42, small: 0.16 };
-export const SPEED = { mold: 0.05, small: 0.02 };
-// Ember's boost.
-const FAST = 1.9;
-const FAST_FULL = 1.1;
+// How far past its edge an untrimmed ray reaches, so soft edges and glows show.
+export const MARGIN = 0.06;
 
-export function newColony({ id, x, y, kind, fast = false, seed = 0 }) {
-  return {
-    id, x, y, kind, seed, age: 0,
-    speed: SPEED[kind] * (fast ? FAST : 1),
-    full: FULL[kind] * (fast ? FAST_FULL : 1),
-    rays: new Array(RAYS).fill(0.012),
-    stopped: new Array(RAYS).fill(false),
-  };
+export function newColony({ id, x, y, r = 0 }) {
+  return { id, x, y, r, rays: new Array(RAYS).fill(r), stopped: new Array(RAYS).fill(false) };
 }
 
 export function reach(c, a) {
@@ -33,33 +26,41 @@ export function inside(c, x, y, pad = 0) {
 
 export const canPlant = (colonies, x, y) => Math.hypot(x, y) < RIM && !colonies.some((c) => inside(c, x, y));
 
-export function grow(colonies, seconds, onMeet = () => {}) {
+// Bring every colony's rays out to its current `r`. Calls onMeet(c, other)
+// when one of c's rays reaches another colony of the same gal.
+export function grow(colonies, onMeet = () => {}) {
   for (const c of colonies) {
-    c.age += seconds;
     for (let i = 0; i < RAYS; i++) {
-      if (c.stopped[i]) continue;
+      if (c.stopped[i] || c.rays[i] >= c.r) continue;
       const a = (i / RAYS) * Math.PI * 2;
-      const next = Math.min(c.full, c.rays[i] + c.speed * seconds * (0.9 + 0.2 * Math.sin(c.seed + i * 0.7)));
-      const x = c.x + Math.cos(a) * next;
-      const y = c.y + Math.sin(a) * next;
-      const other = Math.hypot(x, y) > RIM ? null
-        : colonies.find((o) => o !== c && inside(o, x, y, o.id === c.id ? 0 : GAP));
-      if (Math.hypot(x, y) > RIM || other) {
+      const x = c.x + Math.cos(a) * c.r;
+      const y = c.y + Math.sin(a) * c.r;
+      const others = colonies.filter((o) => o !== c && inside(o, x, y, o.id === c.id ? 0 : GAP));
+      for (const o of others) if (o.id === c.id) onMeet(c, o);
+      if (others.some((o) => o.id !== c.id)) {
         c.stopped[i] = true;
-        if (other) onMeet(c, other, other.id === c.id);
         continue;
       }
-      c.rays[i] = next;
-      if (next >= c.full) c.stopped[i] = true;
+      c.rays[i] = c.r;
     }
   }
 }
 
-// Softened edge for drawing; never past a ray's own reach.
-export function smoothRays(c) {
-  return c.rays.map((r, i) => {
+// The colony's outline as a CSS clip-path, in percent of its box (2r across),
+// or 'none' when nothing has trimmed it.
+export function clipPath(c) {
+  if (!c.stopped.some(Boolean)) return 'none';
+  const far = c.r + MARGIN;
+  const lengths = c.rays.map((r, i) => (c.stopped[i] ? r : far));
+  const soft = lengths.map((r, i) => {
     let sum = 0;
-    for (let k = -4; k <= 4; k++) sum += c.rays[(i + k + RAYS) % RAYS];
-    return Math.min(r, sum / 9);
+    for (let k = -2; k <= 2; k++) sum += lengths[(i + k + RAYS) % RAYS];
+    return Math.min(r, sum / 5);
   });
+  const points = soft.map((r, i) => {
+    const a = (i / RAYS) * Math.PI * 2;
+    const at = (v) => `${(50 + (v * r * 50) / c.r).toFixed(2)}%`;
+    return `${at(Math.cos(a))} ${at(Math.sin(a))}`;
+  });
+  return `polygon(${points.join(', ')})`;
 }
