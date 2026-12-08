@@ -70,7 +70,7 @@ The home page shows 12 of them at most (`HOME` in `public/game/gals.js`), so not
 | **Maizey** | *Ustilago maydis* | A plum yeast: one long, cigar-shaped cell with a small bud at her tip |
 | **Fiona** | *Schizosaccharomyces pombe* | A periwinkle fission yeast, drawn mid-split: one long, capsule-shaped cell pinching in at the middle, where a new wall is forming |
 | **Esme** | *Ustilago esculenta* | A sage-green yeast: one long, slim oval cell with rounded ends, and a long, slim bud growing from her tip with a little vacuole beside it |
-| **Lacey** | *Kluyveromyces lactis* | A soft coral yeast: one round cell with two buds at once, a big one at her upper right and a small one at her lower left |
+| **Lacey** | *Kluyveromyces lactis* | A lemon-yellow yeast: one round cell with two buds at once, a big one at her upper right and a small one at her lower left |
 | **Peachy** | *Komagataella phaffii* | A rose-pink yeast: one plump oval cell with round peroxisomes inside and a small bud on top |
 | **Miri** | *Aspergillus oryzae* | A golden puff of spore chains pointing every way, on a tall, bumpy stalk. In the dish, one round golden spore |
 
