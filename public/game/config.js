@@ -256,6 +256,34 @@ export const SPECIES = {
       { code: 'FLC', name: 'fluconazole', zone: 12 },
     ],
   },
+  lacey: {
+    facts: [
+      "Lacey's species name, *lactis*, comes from the Latin word for milk.",
+      "Lacey can eat lactose, the sugar in milk, which her cousin Sasha can't.",
+      "Lacey makes lactase, an enzyme that splits milk sugar into two smaller sugars.",
+      "Lactase from yeasts like Lacey is used to make lactose-free milk.",
+      "Lacey is often found in milk and cheese, and was named for them.",
+      "Scientists use Lacey to make chymosin, the enzyme that curdles milk into cheese.",
+      "Lacey's ancestors couldn't eat lactose until they borrowed genes from a relative.",
+      "Lacey buds from different spots around her cell, so daughters can pop out anywhere.",
+      "With oxygen around, Lacey mostly breathes instead of making alcohol, unlike Sasha.",
+      "Lacey's genus, *Kluyveromyces*, is named for Albert Kluyver, a Dutch microbiologist.",
+    ],
+    scientific: 'Kluyveromyces lactis',
+    color: '#857600', // for her name above the dish
+    kind: 'yeast',
+    // All lemon yellow. Her cells have no glint, so `highlight` goes unused.
+    colors: { fill: '#fff6ad', stroke: '#a89600', highlight: '#fffbd9', dark: '#4a4200' },
+    // There are no standard disk sizes for Kluyveromyces, so these are
+    // estimates, close to Sasha's.
+    antifungals: [
+      { code: 'AMB', name: 'amphotericin B', zone: 17 },
+      { code: 'NY', name: 'nystatin', zone: 20 },
+      { code: 'VOR', name: 'voriconazole', zone: 26 },
+      { code: 'CAS', name: 'caspofungin', zone: 18 },
+      { code: 'FLC', name: 'fluconazole', zone: 15 },
+    ],
+  },
   ruby: {
     facts: [
       "Ruby is the \"bleeding tooth fungus\": her young white cap oozes bright red drops.",

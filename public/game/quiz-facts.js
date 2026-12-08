@@ -149,6 +149,12 @@ export const QUIZ_FACTS = {
     "Phoebe can sense objects nearby and bend away from them without touching them.",
     "Phoebe makes beta-carotene, the same golden pigment that makes carrots orange.",
   ],
+  lacey: [
+    "Lacey's species name, *lactis*, comes from the Latin word for milk.",
+    "Lacey's ancestors couldn't eat lactose until they borrowed genes from a relative.",
+    "Lacey's genus, *Kluyveromyces*, is named for Albert Kluyver, a Dutch microbiologist.",
+    "Lacey can eat lactose, the sugar in milk, which her cousin Sasha can't.",
+  ],
   esme: [
     "Esme is the wild rice smut, who makes wild rice stems swell into a crunchy vegetable.",
     "People in China have eaten the stems Esme swells, called *jiaobai*, for centuries.",

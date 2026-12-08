@@ -475,6 +475,24 @@ export const GALS = [
       ${face(63, 112, '#2b2d6e')}
     `,
   },
+  // Lacey: Kluyveromyces lactis, the milk yeast: a round, lemon-yellow cell
+  // with two buds at once in different spots, since she buds from all
+  // around her cell
+  {
+    id: 'lacey',
+    name: 'Lacey',
+    looks: 'a lemon-yellow Kluyveromyces lactis yeast: one round cell with two buds at once, a big one at her upper right and a small one at her lower left',
+    motion: 'squish',
+    frames: { home: '20 28 160 160', picker: '28 36 144 144', dish: '30 42 144 144' },
+    art: `
+      <!-- her two buds, swelling out of different spots on her cell -->
+      <circle cx="150" cy="80" r="19" fill="#fff6ad" stroke="#a89600" stroke-width="4" />
+      <circle cx="50" cy="146" r="12" fill="#fff6ad" stroke="#a89600" stroke-width="4" />
+      <!-- the mother cell -->
+      <ellipse cx="100" cy="118" rx="50" ry="46" fill="#fff6ad" stroke="#a89600" stroke-width="4" />
+      ${face(100, 120, '#4a4200')}
+    `,
+  },
   // Ruby: Hydnellum peckii, the bleeding tooth fungus: a fuzzy white
   // mushroom cap beaded with red drops, with spikes ("teeth") underneath. In
   // the dish she plays like Fumi (see mold.js), and her colonies bead with
