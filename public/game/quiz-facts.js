@@ -149,6 +149,12 @@ export const QUIZ_FACTS = {
     "Phoebe can sense objects nearby and bend away from them without touching them.",
     "Phoebe makes beta-carotene, the same golden pigment that makes carrots orange.",
   ],
+  lacey: [
+    "Lacey can eat lactose, the sugar in milk, which her cousin Sasha can't.",
+    "Lactase from yeasts like Lacey is used to make lactose-free milk.",
+    "Lacey has helped make chymosin, the enzyme that curdles milk into cheese.",
+    "Lacey buds from different spots around her cell, so daughters can pop out anywhere.",
+  ],
   esme: [
     "Esme is the wild rice smut, who makes wild rice stems swell into a crunchy vegetable.",
     "People in China have eaten the stems Esme swells, called *jiaobai*, for centuries.",

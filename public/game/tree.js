@@ -35,7 +35,7 @@ export const TREE = {
             {
               id: 'budding', name: 'Budding yeasts', sci: 'Saccharomycotina',
               note: 'Single cells that bud to multiply.',
-              kids: gals('sasha', 'candi', 'peachy', 'yara'),
+              kids: gals('sasha', 'lacey', 'candi', 'peachy', 'yara'),
             },
             {
               id: 'molds', name: 'Filamentous sac fungi', sci: 'Pezizomycotina',
