@@ -475,22 +475,22 @@ export const GALS = [
       ${face(63, 112, '#2b2d6e')}
     `,
   },
-  // Lacey: Kluyveromyces lactis, the milk yeast: a round, milky-teal cell
+  // Lacey: Kluyveromyces lactis, the milk yeast: a round, soft coral cell
   // with two buds at once in different spots, since she buds from all
   // around her cell
   {
     id: 'lacey',
     name: 'Lacey',
-    looks: 'a milky-teal Kluyveromyces lactis yeast: one round cell with two buds at once, a big one at her upper right and a small one at her lower left',
+    looks: 'a soft coral Kluyveromyces lactis yeast: one round cell with two buds at once, a big one at her upper right and a small one at her lower left',
     motion: 'squish',
     frames: { home: '20 28 160 160', picker: '28 36 144 144', dish: '30 42 144 144' },
     art: `
       <!-- her two buds, swelling out of different spots on her cell -->
-      <circle cx="150" cy="80" r="19" fill="#d3efec" stroke="#23857c" stroke-width="4" />
-      <circle cx="50" cy="146" r="12" fill="#d3efec" stroke="#23857c" stroke-width="4" />
+      <circle cx="150" cy="80" r="19" fill="#ffe0d8" stroke="#d2553f" stroke-width="4" />
+      <circle cx="50" cy="146" r="12" fill="#ffe0d8" stroke="#d2553f" stroke-width="4" />
       <!-- the mother cell -->
-      <ellipse cx="100" cy="118" rx="50" ry="46" fill="#d3efec" stroke="#23857c" stroke-width="4" />
-      ${face(100, 120, '#0f4540')}
+      <ellipse cx="100" cy="118" rx="50" ry="46" fill="#ffe0d8" stroke="#d2553f" stroke-width="4" />
+      ${face(100, 120, '#6b2316')}
     `,
   },
   // Ruby: Hydnellum peckii, the bleeding tooth fungus: a fuzzy white

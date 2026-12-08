@@ -270,10 +270,10 @@ export const SPECIES = {
       "Lacey's genus, *Kluyveromyces*, is named for Albert Kluyver, a Dutch microbiologist.",
     ],
     scientific: 'Kluyveromyces lactis',
-    color: '#1d7168', // for her name above the dish
+    color: '#b8442f', // for her name above the dish
     kind: 'yeast',
-    // All milky teal. Her cells have no glint, so `highlight` goes unused.
-    colors: { fill: '#d3efec', stroke: '#23857c', highlight: '#e6f6f4', dark: '#0f4540' },
+    // All soft coral. Her cells have no glint, so `highlight` goes unused.
+    colors: { fill: '#ffe0d8', stroke: '#d2553f', highlight: '#fff1ec', dark: '#6b2316' },
     // There are no standard disk sizes for Kluyveromyces, so these are
     // estimates, close to Sasha's.
     antifungals: [
