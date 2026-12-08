@@ -150,10 +150,10 @@ export const QUIZ_FACTS = {
     "Phoebe makes beta-carotene, the same golden pigment that makes carrots orange.",
   ],
   lacey: [
+    "Lacey's species name, *lactis*, comes from the Latin word for milk.",
+    "Lacey's ancestors couldn't eat lactose until they borrowed genes from a relative.",
+    "Lacey's genus, *Kluyveromyces*, is named for Albert Kluyver, a Dutch microbiologist.",
     "Lacey can eat lactose, the sugar in milk, which her cousin Sasha can't.",
-    "Lactase from yeasts like Lacey is used to make lactose-free milk.",
-    "Lacey has helped make chymosin, the enzyme that curdles milk into cheese.",
-    "Lacey buds from different spots around her cell, so daughters can pop out anywhere.",
   ],
   esme: [
     "Esme is the wild rice smut, who makes wild rice stems swell into a crunchy vegetable.",
