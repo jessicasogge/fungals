@@ -7,7 +7,7 @@
 import { SPECIES } from './config.js';
 import { speciesName } from './italics.js';
 import { pageReady, watchLoading } from './loading.js';
-import { byScientificName, galTile, pickerPages } from './gals.js';
+import { byScientificName, cellLength, galTile, pickerPages, sizeArt, toScale } from './gals.js';
 
 // "Growing the colony…" while the next screen loads.
 watchLoading();
@@ -79,9 +79,41 @@ function card(gal) {
   species.className = 'species';
   species.append(...speciesName(SPECIES[gal.id].scientific));
 
-  link.append(galTile(gal), name, species);
+  // In Compare sizes mode, about how long one cell really is.
+  const size = document.createElement('p');
+  size.className = 'size-note';
+  size.textContent = `~${cellLength(gal)} µm`;
+
+  link.append(galTile(gal), name, species, size);
   return link;
 }
+
+// Compare sizes: one cell of every gal, shrunk so their sizes compare.
+const shell = document.querySelector('.picker-shell');
+const scaleBtn = document.querySelector('.scale-btn');
+const pictures = new Map();
+
+function showScale(scaled) {
+  shell.classList.toggle('to-scale', scaled);
+  scaleBtn.setAttribute('aria-pressed', String(scaled));
+  scaleBtn.querySelector('.scale-label').textContent = scaled ? 'Full size' : 'Compare sizes';
+  document.querySelector('.scale-caption').hidden = !scaled;
+  for (const page of pages) {
+    for (const [i, svg] of [...page.querySelectorAll('.gal-icon svg')].entries()) {
+      const gal = pickerPages(byScientificName())[pages.indexOf(page)][i];
+      if (!pictures.has(gal.id)) pictures.set(gal.id, svg.innerHTML);
+      svg.innerHTML = scaled ? sizeArt(gal) : pictures.get(gal.id);
+      if (scaled) {
+        const { scale, x, y } = toScale(gal);
+        svg.style.transform = `scale(${scale}) translate(${(0.5 - x) * 100}%, ${(0.5 - y) * 100}%)`;
+      } else {
+        svg.style.transform = '';
+      }
+    }
+  }
+}
+
+scaleBtn.addEventListener('click', () => showScale(!shell.classList.contains('to-scale')));
 
 // All filled in: take the loading card away.
 pageReady();

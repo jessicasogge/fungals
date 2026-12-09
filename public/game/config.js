@@ -30,6 +30,8 @@ export const SPECIES = {
     scientific: 'Saccharomyces cerevisiae',
     color: '#8a5a2b', // for her name above the dish
     kind: 'yeast',
+    micrometers: 9,
+    cellMicrometers: 7,
     colors: { fill: '#f3dfbf', stroke: '#8a5a2b', highlight: '#fbf3e4', dark: '#5b3a1e' },
     antifungals: [
       { code: 'AMB', name: 'amphotericin B', zone: 17 },
@@ -58,6 +60,8 @@ export const SPECIES = {
     scientific: 'Candida albicans',
     color: '#1d4ed8', // for her name above the dish
     kind: 'yeast',
+    micrometers: 6,
+    cellMicrometers: 5,
     colors: { fill: '#d6e8ff', stroke: '#2563eb', highlight: '#ffffff', dark: '#1e3a8a' },
     antifungals: [
       { code: 'FLC', name: 'fluconazole', zone: 30 },
@@ -86,6 +90,8 @@ export const SPECIES = {
     scientific: 'Malassezia furfur',
     color: '#556b14', // for her name above the dish
     kind: 'yeast',
+    micrometers: 5,
+    cellMicrometers: 4,
     // She buds again and again from the same end of her cell (monopolar
     // budding), so her bud always grows from the top.
     budsFromOneEnd: true,
@@ -116,6 +122,8 @@ export const SPECIES = {
     scientific: 'Yarrowia lipolytica',
     color: '#b4532f', // for her name above the dish
     kind: 'yeast',
+    micrometers: 13,
+    cellMicrometers: 10,
     // Plump, egg-shaped cells that bud from their ends, with daughters that
     // line up end to end in chains instead of bunching (see yeast.js).
     chains: true,
@@ -149,6 +157,8 @@ export const SPECIES = {
     scientific: 'Komagataella phaffii',
     color: '#be3f73', // for her name above the dish
     kind: 'yeast',
+    micrometers: 6,
+    cellMicrometers: 5,
     // Pink peroxisomes inside her cells (see yeast.js).
     peroxisomes: true,
     // All rose; `perox` is her peroxisomes.
@@ -180,6 +190,8 @@ export const SPECIES = {
     scientific: 'Ustilago maydis',
     color: '#6b3f96', // for her name above the dish
     kind: 'yeast',
+    micrometers: 16,
+    cellMicrometers: 15,
     // Long cigar-shaped cells that bud from their tips (see yeast.js).
     cigars: true,
     // All plum, a nod to huitlacoche's inky color.
@@ -211,6 +223,8 @@ export const SPECIES = {
     scientific: 'Ustilago esculenta',
     color: '#4d7a24', // for her name above the dish
     kind: 'yeast',
+    micrometers: 12,
+    cellMicrometers: 10,
     // Long cells that bud from their tips, like Maizey's (see yeast.js).
     cigars: true,
     // All sage green, like the vegetable she makes. Her highlight is barely
@@ -241,6 +255,8 @@ export const SPECIES = {
     scientific: 'Schizosaccharomyces pombe',
     color: '#4a4fb8', // for her name above the dish
     kind: 'yeast',
+    micrometers: 13,
+    cellMicrometers: 12,
     // Capsule-shaped cells that split in two instead of budding (see
     // yeast.js), with a new wall (septum) in her `wall` color.
     fission: true,
@@ -272,6 +288,8 @@ export const SPECIES = {
     scientific: 'Kluyveromyces lactis',
     color: '#857600', // for her name above the dish
     kind: 'yeast',
+    micrometers: 6.5,
+    cellMicrometers: 5,
     // All lemon yellow. Her cells have no glint, so `highlight` goes unused.
     colors: { fill: '#fff6ad', stroke: '#a89600', highlight: '#fffbd9', dark: '#4a4200' },
     // There are no standard disk sizes for Kluyveromyces, so these are
@@ -301,6 +319,7 @@ export const SPECIES = {
     scientific: 'Hydnellum peckii',
     color: '#b0283a', // for her name above the dish
     kind: 'mold',
+    micrometers: 5.5,
     // Her colonies bead with red drops as they ripen (see mold.js).
     drops: true,
     colors: {
@@ -334,6 +353,7 @@ export const SPECIES = {
     scientific: 'Sporothrix schenckii',
     color: '#3d3632', // for her name above the dish
     kind: 'mold',
+    micrometers: 3,
     // Her colonies darken and wrinkle as they ripen (see mold.js).
     wrinkled: true,
     // Cream and charcoal-brown: `fill`/`stroke`/`highlight`/`dark` for her
@@ -369,6 +389,8 @@ export const SPECIES = {
     scientific: 'Cryptococcus neoformans',
     color: '#0e7490', // for her name above the dish
     kind: 'yeast',
+    micrometers: 8,
+    cellMicrometers: 5,
     capsule: true,
     // `capsule` is her capsule's rim and `capsuleFill` its faint cyan tint,
     // so in the dish her cells stand out a little from the white disks.
@@ -404,6 +426,7 @@ export const SPECIES = {
     scientific: 'Trichophyton mentagrophytes',
     color: '#1c8a60', // for her name above the dish
     kind: 'mold',
+    micrometers: 3,
     powdery: true,
     colors: { fill: '#d3f3e3', stroke: '#1c8a60', highlight: '#ffffff', dark: '#0e4a33', spores: '#c99a5e' },
     // There are no standard disk sizes for Trichophyton, so these are
@@ -433,6 +456,7 @@ export const SPECIES = {
     scientific: 'Flammulina velutipes',
     color: '#b4500a', // for her name above the dish
     kind: 'mold',
+    micrometers: 7,
     caps: true,
     colors: { fill: '#ffd9a0', stroke: '#d2600a', highlight: '#fff4e3', dark: '#6b2c05', spores: '#f2b46a' },
     // There are no standard disk sizes for Flammulina, so these are
@@ -463,6 +487,8 @@ export const SPECIES = {
     scientific: 'Batrachochytrium dendrobatidis',
     color: '#9d1fa8', // for her name above the dish
     kind: 'mold',
+    micrometers: 7,
+    cellMicrometers: 4,
     // Her spores settle into round pods that burst into little swimmers,
     // which start new pods on their own (see mold.js).
     pods: true,
@@ -494,6 +520,7 @@ export const SPECIES = {
     scientific: 'Neurospora intermedia',
     color: '#c2361a', // for her name above the dish
     kind: 'mold',
+    micrometers: 7,
     // Her colonies grow faster than anyone else's, and a little wider, and
     // turn orange with tufts of spores as they ripen (see mold.js).
     fast: true,
@@ -526,6 +553,7 @@ export const SPECIES = {
     scientific: 'Fusarium venenatum',
     color: '#a01c72', // for her name above the dish
     kind: 'mold',
+    micrometers: 40,
     colors: { fill: '#f9d6ec', stroke: '#b3207f', highlight: '#fdeef6', dark: '#5a0b3e', spores: '#c2479a' },
     // There are no standard disk sizes for Fusarium, so these are estimates.
     // Like other Fusarium molds she's naturally resistant to caspofungin and
@@ -553,6 +581,7 @@ export const SPECIES = {
     scientific: 'Coprinus comatus',
     color: '#2b2d3a', // for her name above the dish
     kind: 'mold',
+    micrometers: 12,
     // Her full-size colonies melt into black ink (see mold.js).
     inky: true,
     colors: { fill: '#fbfbfd', stroke: '#2b2d3a', highlight: '#ffffff', dark: '#1a1b24', spores: '#22232e' },
@@ -583,6 +612,7 @@ export const SPECIES = {
     scientific: 'Rhizopus stolonifer',
     color: '#3a2f28', // for her name above the dish
     kind: 'mold',
+    micrometers: 10,
     // Her colonies fill with tiny dark gray pinhead pods (see mold.js).
     pinheads: true,
     colors: { fill: '#efe2cc', stroke: '#3a2f28', highlight: '#fffaf0', dark: '#241c17', spores: '#5a5658' },
@@ -613,6 +643,7 @@ export const SPECIES = {
     scientific: 'Panellus stipticus',
     color: '#5a7a0c', // for her name above the dish
     kind: 'mold',
+    micrometers: 4,
     // Her colonies take on a soft glow as they ripen (see mold.js).
     glowing: true,
     colors: { fill: '#f1fad9', stroke: '#6a8f10', highlight: '#ffffff', dark: '#34470a', spores: '#cdf078' },
@@ -643,6 +674,7 @@ export const SPECIES = {
     scientific: 'Pleurotus ostreatus',
     color: '#5f5660', // for her name above the dish
     kind: 'mold',
+    micrometers: 9,
     // Her colonies take on a pearly sheen as they ripen (see mold.js).
     pearly: true,
     colors: { fill: '#f4f1ef', stroke: '#5f5660', highlight: '#ffffff', dark: '#37313a', spores: '#d9cce4' },
@@ -673,6 +705,7 @@ export const SPECIES = {
     scientific: 'Monascus purpureus',
     color: '#8c1d3a', // for her name above the dish
     kind: 'mold',
+    micrometers: 6,
     // Her colonies turn deep red, and her pigment stains the agar around
     // them as they ripen (see mold.js).
     staining: true,
@@ -702,6 +735,7 @@ export const SPECIES = {
     scientific: 'Phycomyces blakesleeanus',
     color: '#95600a', // for her name above the dish
     kind: 'mold',
+    micrometers: 9,
     // Her colonies turn golden as they ripen, gathered on the side facing
     // the light (see mold.js).
     leaning: true,
@@ -731,6 +765,7 @@ export const SPECIES = {
     scientific: 'Alternaria alternata',
     color: '#6b5a2e', // for her name above the dish
     kind: 'mold',
+    micrometers: 35,
     // Colonies darken to a velvety olive-brown (mold.js).
     velvety: true,
     colors: { fill: '#f1ead2', stroke: '#6b5a2e', highlight: '#ffffff', dark: '#3a2f12', spores: '#4f4626' },
@@ -758,6 +793,7 @@ export const SPECIES = {
     scientific: 'Penicillium camemberti',
     color: '#7a6857', // for her name above the dish
     kind: 'mold',
+    micrometers: 4,
     // Snow-white colonies that merge into one rind (mold.js).
     rind: true,
     colors: { fill: '#fbf7ee', stroke: '#8a7867', highlight: '#ffffff', dark: '#4a3f35', spores: '#f1e8d6' },
@@ -789,6 +825,7 @@ export const SPECIES = {
     scientific: 'Aspergillus fumigatus',
     color: '#2f6b5e', // for her name above the dish
     kind: 'mold',
+    micrometers: 2.5,
     // `fill`/`stroke`/`highlight`/`dark` are her spore's colors; `spores` is
     // the smoky green her colonies turn as they make spores.
     colors: { fill: '#dcebe5', stroke: '#3f7a6c', highlight: '#f4faf7', dark: '#1f4d43', spores: '#5b8c80' },
@@ -821,6 +858,7 @@ export const SPECIES = {
     scientific: 'Penicillium rubens',
     color: '#3d5a8f', // for her name above the dish
     kind: 'mold',
+    micrometers: 3,
     // All denim blue: `fill`/`stroke`/`highlight`/`dark` for her stalk,
     // and `spores` for the blue her colonies turn as they make spores.
     colors: { fill: '#dde6f0', stroke: '#3d5a80', highlight: '#f5f8fc', dark: '#26385a', spores: '#5f7fa8' },
@@ -853,6 +891,7 @@ export const SPECIES = {
     scientific: 'Aspergillus oryzae',
     color: '#8c6d0f', // for her name above the dish
     kind: 'mold',
+    micrometers: 6,
     // All golden honey: `fill`/`stroke`/`highlight`/`dark` for her spore
     // head and stalk, and `spores` for the olive yellow-green her colonies
     // turn as they make spores.

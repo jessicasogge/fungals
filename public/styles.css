@@ -236,8 +236,80 @@ body {
 
 /* A heading at the very top of the card sits on the card's own padding,
    without the browser's extra margin on top. */
-.picker-shell > h1:first-child {
+.picker-shell > h1:first-child,
+.picker-shell > .scale-btn + h1 {
   margin-top: 0;
+}
+
+/* Compare sizes (game/gal-picker.js): a button in the picker's top left
+   corner that shows the gals' sizes relative to each other. */
+.picker-shell {
+  position: relative;
+}
+
+.scale-btn {
+  position: absolute;
+  top: 1.75rem;
+  left: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.45em 0.85em;
+  border: 2px solid #c4b5fd;
+  border-radius: 999px;
+  background: #f5f3ff;
+  color: #0f766e;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scale-btn:hover {
+  background: #ede9fe;
+}
+
+.scale-btn[aria-pressed='true'] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+
+.scale-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.scale-caption {
+  margin: -0.5rem 0 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.gal-icon svg {
+  transition: transform 0.5s ease;
+}
+
+.size-note {
+  display: none;
+}
+
+.to-scale .size-note {
+  display: block;
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+/* On a phone the corner is too close to the heading, so the button sits
+   above it instead. */
+@media (max-width: 760px) {
+  .scale-btn {
+    position: static;
+    margin: 0 auto 1rem;
+  }
 }
 
 /* Four across on a computer (two rows of four), two on a tablet or phone. */

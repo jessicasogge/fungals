@@ -34,7 +34,16 @@
       </div>
     </div>
     <main class="picker-shell picker-wide">
+      <!-- Compare sizes: shows the gals' sizes relative to each other. -->
+      <button class="scale-btn" type="button" aria-pressed="false">
+        <span class="scale-icon" aria-hidden="true">📏</span>
+        <span class="scale-label">Compare sizes</span>
+      </button>
       <h1>Pick a Gal</h1>
+      <p class="scale-caption" hidden>
+        Sizes compared: each gal is one cell (a spore, for molds and mushrooms).
+        Quinn nearly fills her tile, while tiny Fumi is just a speck.
+      </p>
 
       <!-- A page of cards for each page of gals, made by game/gal-picker.js
            from game/gals.js. One page shows at a time. -->

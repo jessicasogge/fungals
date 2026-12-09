@@ -50,6 +50,7 @@ export const GALS = [
     looks: 'a wheat-colored oval Saccharomyces yeast cell with a little bud growing from her side',
     motion: 'squish',
     frames: { home: '28 20 160 160', picker: '36 28 144 144', dish: '40 32 136 136' },
+    sizeBox: '48 42 170 156',
     art: `
       <!-- the bud, swelling out of her upper right -->
       <circle cx="150" cy="62" r="20" fill="#f3dfbf" stroke="#8a5a2b" stroke-width="4" />
@@ -71,6 +72,7 @@ export const GALS = [
     looks: 'a sky-blue oval Candida albicans yeast cell with a little bud growing from her side',
     motion: 'bob',
     frames: { home: '12 20 160 160', picker: '20 28 144 144', dish: '24 32 136 136' },
+    sizeBox: '30 42 152 156',
     art: `
       <!-- the bud, swelling out of her upper left: Sasha's bud, mirrored, so
            both attach the same way -->
@@ -94,6 +96,7 @@ export const GALS = [
     looks: 'an olive-green Malassezia furfur yeast cell shaped like a bowling pin, budding from one end',
     motion: 'wobble',
     frames: { home: '16 22 168 168', picker: '22 28 156 156', dish: '26 32 148 148' },
+    sizeBox: '51 34 149 178',
     art: `
       <!-- one bowling-pin outline: both cells' outlines first, then both
            fills on top, so the outline runs smoothly round the neck -->
@@ -121,6 +124,7 @@ export const GALS = [
     looks: 'a smoky green Aspergillus fumigatus mold: a round head on a stalk, topped with columns of spores',
     motion: 'bob',
     frames: { home: '20 32 160 160', picker: '29 44 142 142', dish: '50 50 100 100' },
+    sizeBox: '54 55 147 145',
     art: `
       <!-- the stalk (stipe) -->
       <rect class="bleed" x="93" y="150" width="14" height="36" rx="6" fill="#dcebe5" stroke="#3f7a6c" stroke-width="4" />
@@ -167,6 +171,7 @@ export const GALS = [
     looks: 'a denim-blue Penicillium rubens mold shaped like a paintbrush, with chains of spores for bristles',
     motion: 'bob',
     frames: { home: '8 12 184 184', picker: '12 16 176 176', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- the handle (stipe), the bristles (chains of spores on short
            branches), and the band where they meet, with her face -->
@@ -279,6 +284,7 @@ export const GALS = [
     looks: 'a golden Aspergillus oryzae mold: a round puff of spore chains pointing every way, on a tall bumpy stalk',
     motion: 'bob',
     frames: { home: '4 6 192 192', picker: '8 10 184 184', dish: '50 50 100 100' },
+    sizeBox: '53 53 147 147',
     art: `
       <!-- the bumpy stalk (stipe) on its foot, the spore chains all around,
            and the round head (vesicle) with her face -->
@@ -376,6 +382,7 @@ export const GALS = [
     looks: 'an apricot Yarrowia lipolytica yeast: one plump, egg-shaped cell with droplets of fat inside, budding at her end',
     motion: 'bob',
     frames: { home: '14 10 180 180', picker: '18 14 172 172', dish: '14 10 180 180' },
+    sizeBox: '25 53 185 156',
     art: `
       <!-- a smaller bud at her end, still attached -->
       <path d="M 159.4 61 A 21.6 14 0 0 1 159.4 89 A 18.4 14 0 0 1 159.4 61 Z" fill="#fbd3bd" stroke="#b4532f" stroke-width="4" transform="rotate(-28 161 75)" />
@@ -399,6 +406,7 @@ export const GALS = [
     looks: 'a rose-pink Komagataella phaffii yeast: one plump oval cell with round peroxisomes inside and a small bud on top',
     motion: 'squish',
     frames: { home: '14 14 176 176', picker: '20 18 168 168', dish: '14 14 176 176' },
+    sizeBox: '25 29 181 172',
     art: `
       <!-- a small bud on her shoulder -->
       <ellipse cx="152" cy="56" rx="22" ry="19" fill="#fcd5e3" stroke="#be3f73" stroke-width="4" transform="rotate(-30 152 56)" />
@@ -420,6 +428,7 @@ export const GALS = [
     looks: 'a plum-colored Ustilago maydis yeast: one long, cigar-shaped cell with a small bud at her tip',
     motion: 'bob',
     frames: { home: '12 14 184 184', picker: '16 18 176 176', dish: '12 14 184 184' },
+    sizeBox: '15 51 196 166',
     art: `
       <g transform="rotate(-14 92 112)">
         <!-- a small bud at her tip: she buds from her ends -->
@@ -442,6 +451,7 @@ export const GALS = [
     looks: 'a sage-green Ustilago esculenta yeast: one long, slim oval cell with rounded ends, and a long, slim bud growing from her tip',
     motion: 'bob',
     frames: { home: '-6 -4 216 216', picker: '-4 -2 212 212', dish: '-6 -4 216 216' },
+    sizeBox: '0 31 206 179',
     art: `
       <g transform="translate(-19 -6) rotate(30.0 121 110)">
         <!-- one outline for her cell and the bud at her tip, so the bud grows out of her through a narrow neck: outlines first, then fills -->
@@ -465,6 +475,7 @@ export const GALS = [
     looks: 'a periwinkle Schizosaccharomyces pombe yeast: one long, capsule-shaped cell, pinching in at the middle where a new wall is forming, about to split in two',
     motion: 'bob',
     frames: { home: '12 14 184 184', picker: '16 18 176 176', dish: '12 14 184 184' },
+    sizeBox: '21 64 179 158',
     art: `
       <g transform="rotate(-10 100 111)">
         <!-- her capsule-shaped cell, grown long and pinching in a little at the middle, where she is about to split in two -->
@@ -484,6 +495,7 @@ export const GALS = [
     looks: 'a lemon-yellow Kluyveromyces lactis yeast: one round cell with two buds at once, a big one at her upper right and a small one at her lower left',
     motion: 'squish',
     frames: { home: '20 28 160 160', picker: '28 36 144 144', dish: '30 42 144 144' },
+    sizeBox: '38 61 169 164',
     art: `
       <!-- her two buds, swelling out of different spots on her cell -->
       <circle cx="150" cy="80" r="19" fill="#fff6ad" stroke="#a89600" stroke-width="4" />
@@ -503,6 +515,7 @@ export const GALS = [
     looks: 'a white Hydnellum peckii mushroom: a fuzzy cap beaded with bright red drops, with little spikes underneath',
     motion: 'bob',
     frames: { home: '14 22 172 172', picker: '18 30 164 164', dish: '50 50 100 100' },
+    sizeBox: '53 53 147 147',
     art: `
       <!-- her short, stout stalk -->
       <rect x="83" y="122" width="34" height="50" rx="12" fill="#f6dcd6" stroke="#a8323f" stroke-width="4" />
@@ -536,6 +549,7 @@ export const GALS = [
     looks: 'a Sporothrix schenckii mold: a short stalk crowned with a fan of cream and dusty-rose teardrop spores, with dark spores along her thread',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '62 56 138 144',
     art: `
       <!-- her thread (hypha) along the agar, and the short stalk (conidiophore) rising from it -->
       <g fill="none" stroke-linecap="round">
@@ -572,6 +586,7 @@ export const GALS = [
     looks: 'a round, soft-aqua Cryptococcus neoformans yeast in a thick, glossy, see-through capsule, with a small bud joined to her by a narrow neck',
     motion: 'bob',
     frames: { home: '14 14 176 176', picker: '18 18 168 168', dish: '14 14 176 176' },
+    sizeBox: '24 39 169 180',
     art: `
       <!-- her capsule: a thick, glossy, see-through sugar coat, the bright halo
            you see around her in ink. The bud has one of its own. -->
@@ -601,6 +616,7 @@ export const GALS = [
     looks: 'a mint Trichophyton mentagrophytes mold: a round head on a stalk in a grape-like bunch of round spores, with a springy spiral thread',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- her stalk and a curly, springy coiled thread (a spiral hypha) -->
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -634,6 +650,7 @@ export const GALS = [
     looks: 'an orange Flammulina velutipes mushroom, the velvet shank: a bunch of broad orange caps on stems that turn dark, velvety brown at the bottom, growing from a bit of dead wood',
     motion: 'bob',
     frames: { home: '10 13 180 180', picker: '14 21 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- the bit of dead wood she grows from -->
       <path d="M 66 176 Q 64 170 72 169 L 128 169 Q 136 170 134 176 L 134 184 Q 134 190 126 190 L 74 190 Q 66 190 66 184 Z" fill="#b8835a" stroke="#43220e" stroke-width="3" stroke-linejoin="round" />
@@ -674,6 +691,7 @@ export const GALS = [
     looks: 'an orchid Batrachochytrium dendrobatidis chytrid: a round, swimming spore with a long, wavy tail and a little fat droplet inside',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '-2 58 142 142',
     art: `
       <!-- her tail (flagellum), the one thing that lets her swim -->
       <path d="M 118 114 C 132 132 112 142 128 158 C 142 172 160 160 172 178" fill="none" stroke="#9d1fa8" stroke-width="5.5" stroke-linecap="round" />
@@ -708,6 +726,7 @@ export const GALS = [
     looks: 'an orange Neurospora intermedia mold: a stalk that splits into uneven branches, carrying chains of orange spores like flames',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- her thread along the agar, her stalk, and the uneven branches it splits into above her face -->
       <path d="M 28 182 C 58 176 80 186 100 180 C 122 174 144 184 172 178 M 100 180 L 100 160" fill="none" stroke="#e0421b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
@@ -744,6 +763,7 @@ export const GALS = [
     looks: 'a magenta Fusarium venenatum mold: a stem topped with a loose bunch of long, curved, canoe-shaped spores, each split into cells',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '52 72 148 114',
     art: `
       <!-- her thread along the agar, and her stem -->
       <path d="M 24 178 C 54 171 80 183 100 176 C 122 169 146 181 176 172 M 100 176 L 100 162 M 100 110 L 100 98" fill="none" stroke="#b3207f" stroke-width="7" stroke-linecap="round" />
@@ -776,6 +796,7 @@ export const GALS = [
     looks: 'a white Coprinus comatus mushroom, the shaggy ink cap: a tall, shaggy bell cap on a slim stem, its edge melting into dripping black ink',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '56 62 144 138',
     art: `
       <!-- her slim stem, with a little ring -->
       <path d="M 92 132 L 90 182 Q 100 186 110 182 L 108 132 Z" fill="#fbfbfd" stroke="#2b2d3a" stroke-width="3.5" stroke-linejoin="round" />
@@ -807,6 +828,7 @@ export const GALS = [
     looks: 'a Rhizopus stolonifer bread mold: arching runners with root tufts, and tall stalks topped with round black pinhead spore pods',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- her runners (stolons) arching along the agar, with root tufts (rhizoids) where they touch down, and tall stalks -->
       <path d="M 62 176 l -6 8 M 62 176 l 0 9 M 62 176 l 6 8 M 138 176 l -6 8 M 138 176 l 0 9 M 138 176 l 6 8" fill="none" stroke="#3a2f28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
@@ -849,6 +871,7 @@ export const GALS = [
     looks: 'a chartreuse Panellus stipticus mushroom, the bitter oyster: little shelf-shaped caps sticking out from dead wood, with glowing gills underneath',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <circle cx="100" cy="104" r="70" fill="#d4f58a" opacity="0.2" />
       <!-- the upright bit of dead wood she grows on -->
@@ -884,6 +907,7 @@ export const GALS = [
     looks: 'a pearly Pleurotus ostreatus mushroom, the oyster mushroom: wide shelves growing in tiers out of the side of a tree trunk',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- the side of the tree trunk she grows from -->
       <path class="bleed" d="M 24 22 Q 22 16 30 16 L 52 16 Q 58 60 53 100 Q 48 140 56 182 Q 56 188 50 188 L 30 188 Q 24 188 24 182 Z" fill="#e3ddd8" stroke="#5f5660" stroke-width="3.5" stroke-linejoin="round" />
@@ -912,6 +936,7 @@ export const GALS = [
     looks: 'a wine-red Monascus purpureus mold: a round spore pod on a short stalk, with short chains of pear-shaped spores on side branches',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '62 56 138 144',
     art: `
       <!-- her thread along the agar, a short stalk up to her pod, and two little side branches -->
       <path d="M 24 180 C 54 172 80 186 100 178 C 122 170 146 184 176 176 M 54 177 C 50 160 46 148 40 136 M 146 176 C 150 160 154 148 160 136" fill="none" stroke="#8c1d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
@@ -948,6 +973,7 @@ export const GALS = [
     looks: 'a golden Phycomyces blakesleeanus pin mold: a round golden spore pod on a tall stalk, with two taller stalks topped with dark ripe pods, all leaning toward the light',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- her thread along the agar, and very tall stalks that lean a little toward the light -->
       <path d="M 22 182 C 60 175 140 187 178 179" fill="none" stroke="#a5680a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -976,6 +1002,7 @@ export const GALS = [
     looks: 'an olive-bronze Alternaria alternata mold: a short chain of club-shaped spores, each tapering to a beak where the next grows, divided into little windowpanes',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '60 54 140 146',
     art: `
       <!-- her stalk -->
       <path class="bleed" d="M 100 192 L 100 174" stroke="#6b5a2e" stroke-width="9" stroke-linecap="round" />
@@ -1000,6 +1027,7 @@ export const GALS = [
     looks: 'a cream-white Penicillium camemberti mold: a small brush of upright spore chains on three short branches, her face on a soft rounded stalk',
     motion: 'bob',
     frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    sizeBox: '58 58 142 142',
     art: `
       <!-- her stalk up from the agar -->
       <path class="bleed" d="M 100 192 L 100 168" fill="none" stroke="#8a7867" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
@@ -1087,6 +1115,30 @@ function drawing(gal, page) {
     for (const wiggle of svg.querySelectorAll('animate')) wiggle.remove();
   }
   return svg;
+}
+
+// Compare sizes on the picker shows one cell of each gal: a yeast's own
+// cell, or the spore a mold or mushroom plays as in the dish. Her picture's
+// square on the tile stands for TILE_MICROMETERS across, so Quinn, the
+// biggest, nearly fills hers.
+export const TILE_MICROMETERS = 44;
+
+export const sizeArt = (gal) => gal.dishArt ?? gal.art;
+
+// About how long one cell is, in µm, for her label.
+export const cellLength = (gal) => SPECIES[gal.id].cellMicrometers ?? SPECIES[gal.id].micrometers;
+
+// How much to shrink her picture, and where its middle is in her picker
+// frame (0 to 1 across and down), so it can be centered on her tile.
+export function toScale(gal) {
+  const [x0, y0, x1, y1] = gal.sizeBox.split(' ').map(Number);
+  const [fx, fy, size] = gal.frames.picker.split(' ').map(Number);
+  const length = Math.max(x1 - x0, y1 - y0);
+  return {
+    scale: (size * SPECIES[gal.id].micrometers) / (length * TILE_MICROMETERS),
+    x: ((x0 + x1) / 2 - fx) / size,
+    y: ((y0 + y1) / 2 - fy) / size,
+  };
 }
 
 // For the home page's row of gals.
