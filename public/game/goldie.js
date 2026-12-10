@@ -32,6 +32,24 @@ export const GOLDIE_ART = `
     <path d="M95 132 Q100 137 105 132" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round" />
   </g>`;
 
+// Each of her colonies is a little cluster of her round, golden cells, like
+// her: CLUSTER is where they sit (in a 100 x 100 box) and how big they are.
+export const CLUSTER = [
+  [50, 50, 17], [30, 38, 14], [68, 32, 14], [74, 60, 14], [52, 76, 14], [27, 66, 13],
+];
+
+// The drawing of one colony, turned by `turn` (radians) so they don't all
+// look the same.
+export function clusterArt(turn) {
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+  const cells = CLUSTER.slice(1).concat([CLUSTER[0]]).map(([x, y, r]) => {
+    const cx = (50 + (x - 50) * cos - (y - 50) * sin).toFixed(1);
+    const cy = (50 + (x - 50) * sin + (y - 50) * cos).toFixed(1);
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fde68a" stroke="#b45309" stroke-width="5" />`;
+  });
+  return `<svg viewBox="0 0 100 100">${cells.join('')}</svg>`;
+}
+
 // Whether (fx, fy), with radius r, is somewhere Goldie can't grow: inside the
 // penicillin ring around one of Penelope's colonies, or an antifungal zone.
 export function blocked(fx, fy, r, colonies, disks) {
@@ -58,7 +76,7 @@ export function landingSpot(colonies, disks, rand = Math.random) {
   return best ?? { fx: 0, fy: 0 };
 }
 
-// Her colonies: up to GOLDIE_COLONIES small, round, golden spots within
+// Her colonies: up to GOLDIE_COLONIES little golden clusters within
 // GOLDIE_PATCH of where she landed, not overlapping each other or her, and
 // on the agar. Each knows how far out it is, so they appear as the patch
 // spreads.
@@ -67,12 +85,12 @@ export function goldieSpots(land, rand = Math.random) {
   for (let i = 0; i < GAME.GOLDIE_COLONIES * 20 && spots.length < GAME.GOLDIE_COLONIES; i++) {
     const angle = rand() * Math.PI * 2;
     const dist = GAME.GOLDIE_SIZE + Math.sqrt(rand()) * (GAME.GOLDIE_PATCH - GAME.GOLDIE_SIZE);
-    const r = GAME.GOLDIE_DOT * (0.6 + rand() * 0.6);
+    const r = GAME.GOLDIE_DOT * (0.7 + rand() * 0.6);
     const fx = land.fx + Math.cos(angle) * dist;
     const fy = land.fy + Math.sin(angle) * dist;
     if (Math.hypot(fx, fy) > 0.95 - r) continue;
     if (spots.some((s) => Math.hypot(fx - s.fx, fy - s.fy) < s.r + r + 0.005)) continue;
-    spots.push({ fx, fy, r, dist });
+    spots.push({ fx, fy, r, dist, turn: rand() * Math.PI * 2 });
   }
   return spots;
 }
@@ -148,6 +166,7 @@ export function goldieVisit({ layer, colonies, disks = [], rand = Math.random })
           spot.el.style.left = `${50 + spot.fx * 50}%`;
           spot.el.style.top = `${50 + spot.fy * 50}%`;
           spot.el.style.width = `${spot.r * 100}%`;
+          spot.el.innerHTML = clusterArt(spot.turn);
           layer.prepend(spot.el);
         }
       }
