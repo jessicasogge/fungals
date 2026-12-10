@@ -8,6 +8,7 @@ import { GAME, LEVELS } from './config.js';
 import { showDrugFact, showFact } from './facts.js';
 import { arrowKeys } from './keyboard.js';
 import { keepInDish } from './physics.js';
+import { goldieVisit } from './goldie.js';
 import { sporeBurst } from './spores.js';
 import { steer, touchSteering } from './touch.js';
 import { track } from './track.js';
@@ -373,6 +374,16 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
     pods: Boolean(species.pods), onBurst: (pod) => swimmers.release(pod.fx, pod.fy, pod.r),
   });
 
+  // Penelope's plate gets a visitor from PetriPals: Goldie, a bacterium her
+  // penicillin keeps back. She and her colonies go just over Penelope's.
+  let goldie = null;
+  if (species.penicillin) {
+    const visit = document.createElement('div');
+    visit.className = 'colonies goldie-layer';
+    layer.after(visit);
+    goldie = goldieVisit({ layer: visit, colonies: colonies.colonies, disks });
+  }
+
   let finished = false;
   let lastTime = null;
   let elapsed = 0; // for how far the zones have spread, as in game.js
@@ -426,6 +437,7 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
     // Colonies keep spreading, and swimmers swimming, even after the level ends.
     colonies.grow(seconds);
     swimmers?.step(seconds, dishRadius());
+    goldie?.step(seconds, !finished);
 
     requestAnimationFrame(step);
   }

@@ -614,6 +614,25 @@ describe('playing as a mold', () => {
     expect(agar.firstElementChild.className).toBe('colonies');
   });
 
+  it("brings Goldie from PetriPals to Penelope's plate, and no one else's", () => {
+    start();
+    play(GAME.GOLDIE_AFTER + 1);
+    expect(agar.querySelector('.goldie-layer')).toBeNull();
+
+    frames = [];
+    vi.stubGlobal('requestAnimationFrame', (run) => frames.push(run));
+    const galEl = document.createElement('div');
+    galEl.dataset.gal = 'penelope';
+    galEl.dataset.name = 'Penelope';
+    playMold(galEl, SPECIES.penelope, fakeNutrients(), []);
+    const visit = agar.querySelector('.goldie-layer');
+    // Just over Penelope's colonies.
+    expect(visit.previousElementSibling.className).toBe('colonies');
+    play(GAME.GOLDIE_AFTER + GAME.GOLDIE_DRIFT + GAME.GOLDIE_SPREAD);
+    expect(visit.querySelector('.goldie')).not.toBeNull();
+    expect(visit.querySelectorAll('.goldie-colony').length).toBeGreaterThan(0);
+  });
+
   it('defaults to level 1', () => {
     vi.stubGlobal('requestAnimationFrame', () => {});
     playMold(document.createElement('div'), SPECIES.fumi, fakeNutrients(), []);

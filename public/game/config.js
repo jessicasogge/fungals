@@ -821,6 +821,9 @@ export const SPECIES = {
     scientific: 'Penicillium rubens',
     color: '#3d5a8f', // for her name above the dish
     kind: 'mold',
+    // Goldie from PetriPals visits her plate, and can't grow near her
+    // colonies (goldie.js).
+    penicillin: true,
     // All denim blue: `fill`/`stroke`/`highlight`/`dark` for her stalk,
     // and `spores` for the blue her colonies turn as they make spores.
     colors: { fill: '#dde6f0', stroke: '#3d5a80', highlight: '#f5f8fc', dark: '#26385a', spores: '#5f7fa8' },
@@ -958,4 +961,19 @@ export const GAME = {
   SWIM_RANGE: 0.5,
   SWIM_SECONDS: 5,
   SWIMMER_R: 0.016,
+  // Goldie's visit to Penelope's plate (goldie.js): GOLDIE_AFTER seconds into
+  // the level she drifts in over GOLDIE_DRIFT seconds, landing about
+  // GOLDIE_NEAR from one of Penelope's colonies. GOLDIE_SIZE is her radius.
+  // Up to GOLDIE_COLONIES of her colonies (radius about GOLDIE_DOT) spread
+  // GOLDIE_PATCH out from her over GOLDIE_SPREAD seconds, but none grow
+  // within GOLDIE_RING of a Penelope colony's edge: the penicillin ring.
+  GOLDIE_AFTER: 4,
+  GOLDIE_DRIFT: 2.5,
+  GOLDIE_NEAR: 0.4,
+  GOLDIE_SIZE: 0.1,
+  GOLDIE_COLONIES: 120,
+  GOLDIE_DOT: 0.02,
+  GOLDIE_PATCH: 0.5,
+  GOLDIE_SPREAD: 6,
+  GOLDIE_RING: 0.09,
 };

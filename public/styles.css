@@ -1580,6 +1580,43 @@ body:not(.picker-page) .signature {
   pointer-events: none;
 }
 
+/* Goldie, visiting Penelope's plate from PetriPals (game/goldie.js), and her
+   small, smooth golden colonies. Any that Penelope's penicillin reaches
+   fade away. */
+.goldie,
+.goldie-colony {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: opacity 1.2s ease;
+}
+
+.goldie {
+  overflow: visible;
+}
+
+.goldie-colony {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f3c64b;
+  box-shadow: inset 0 0 0 1.5px #c08d16;
+  animation: goldie-colony 0.6s ease-out;
+}
+
+@keyframes goldie-colony {
+  from { transform: translate(-50%, -50%) scale(0); }
+}
+
+.goldie.cleared,
+.goldie-colony.cleared {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goldie-colony {
+    animation: none;
+  }
+}
+
 /* A colony: white and fluffy, with a soft greenish middle (--spores, the
    gal's color) where it's started making spores; --ripe is how far out that
    reaches. Over the white, fine streaks fanning out from the middle (the
