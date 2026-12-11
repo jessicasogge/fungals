@@ -1042,6 +1042,33 @@ export const GALS = [
       ${face(100, 104, '#4a3f35')}
     `,
   },
+  // Molly: Mucor circinelloides, a pin mold: one tall stalk straight up
+  // from the agar (no runners or root tufts, unlike Poppy), her face on the
+  // big pale spore pod on top, and two curled side branches, each ending in
+  // a small dark pod (circinelloides means curled)
+  {
+    id: 'molly',
+    name: 'Molly',
+    looks: 'a dusty mauve Mucor circinelloides pin mold: a round pale spore pod on a tall stalk, with two curled side branches ending in small dark pods',
+    motion: 'bob',
+    frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    art: `
+      <!-- her stalk and its two curled side branches: outline, then fill -->
+      <path d="M 100 180 C 101 154 99 132 100 110 M 100 166 C 80 160 48 152 40 126 C 34 106 50 94 62 104 M 100 144 C 118 138 152 134 160 110 C 165 92 152 84 142 92" fill="none" stroke="#8a4f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 100 180 C 101 154 99 132 100 110 M 100 166 C 80 160 48 152 40 126 C 34 106 50 94 62 104 M 100 144 C 118 138 152 134 160 110 C 165 92 152 84 142 92" fill="none" stroke="#ecc8e2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- small ripe spore pods at the ends of the curls -->
+      <circle cx="63" cy="116" r="12" fill="#7a3f6c" stroke="#8a4f7d" stroke-width="3" />
+      <circle cx="141" cy="103" r="11" fill="#7a3f6c" stroke="#8a4f7d" stroke-width="3" />
+      <!-- her pod: a young one, still pale, with her face -->
+      <circle cx="100" cy="72" r="38" fill="#ecc8e2" stroke="#8a4f7d" stroke-width="4" />
+      ${face(100, 70, '#4a2442')}
+    `,
+    dishArt: `
+      <!-- one small, round spore -->
+      <circle cx="100" cy="100" r="42" fill="#ecc8e2" stroke="#8a4f7d" stroke-width="4" />
+      ${face(100, 104, '#4a2442')}
+    `,
+  },
 ];
 
 // The home row shows at most HOME_MAX gals, so not every gal is on it.

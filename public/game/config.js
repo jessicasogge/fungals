@@ -769,6 +769,32 @@ export const SPECIES = {
       { code: 'AMB', name: 'amphotericin B', zone: 16 },
     ],
   },
+  molly: {
+    facts: [
+      "Molly is a pin mold that grows fast and fluffy on bread, fruit and lab plates.",
+      "Molly's species name, *circinelloides*, means \"curled,\" for her hooked side branches.",
+      "Molly's genus name, *Mucor*, is the Latin word for mold.",
+      "Without air, Molly can switch to growing as round, yeast-like cells.",
+      "Molly's cousins help turn tofu into *sufu*, a creamy, cheese-like treat.",
+      "Molly has no runners or root tufts, unlike her cousin Poppy.",
+      "Molly's stalks branch, and each branch ends in its own round spore pod.",
+      "Scientists study Molly to learn how fungi switch between mold and yeast shapes.",
+      "Molly can make beta-carotene, the pigment that makes carrots orange.",
+      "Molly is naturally resistant to some antifungals, like voriconazole.",
+    ],
+    scientific: 'Mucor circinelloides',
+    color: '#8a4f7d', // for her name above the dish
+    kind: 'mold',
+    colors: { fill: '#ecc8e2', stroke: '#8a4f7d', highlight: '#ffffff', dark: '#4a2442', spores: '#9a6a8e' },
+    // There are no standard disk sizes for Mucor, so these are estimates.
+    // Like other pin molds she's naturally resistant to voriconazole and
+    // fluconazole (no disks for them); amphotericin B is what doctors use.
+    antifungals: [
+      { code: 'AMB', name: 'amphotericin B', zone: 23 },
+      { code: 'POS', name: 'posaconazole', zone: 17 },
+      { code: 'ITC', name: 'itraconazole', zone: 12 },
+    ],
+  },
   fumi: {
     facts: [
       "Fumi's species name, *fumigatus*, means \"smoky,\" for her smoky grey-green colonies.",
