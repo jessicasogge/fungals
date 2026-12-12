@@ -181,8 +181,8 @@ export const QUIZ_FACTS = {
   ],
   molly: [
     "Molly's side branches curl like hooks, which gave her species name, *circinelloides*.",
-    "Without air, Molly switches from fuzzy threads to round, yeast-like cells.",
-    "Molly is a pin mold with no runners or root tufts, unlike her cousin Poppy.",
+    "Molly's mold stalks branch, and each hooked branch ends in its own round spore pod.",
+    "Scientists use Molly as a model for how fungi make and store oils.",
     "Molly's relatives help make *sufu*, a creamy, cheese-like fermented tofu.",
   ],
 };
