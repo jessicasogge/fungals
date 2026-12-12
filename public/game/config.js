@@ -772,7 +772,7 @@ export const SPECIES = {
   molly: {
     facts: [
       "Molly is a pin mold that grows fast and fluffy on bread, fruit and lab plates.",
-      "Molly's species name, *circinelloides*, means \"curled,\" for her hooked side branches.",
+      "Molly's species name, *circinelloides*, nods to her curled, hooked side branches.",
       "Molly's genus name, *Mucor*, is the Latin word for mold.",
       "Without air, Molly can switch to growing as round, yeast-like cells.",
       "Molly's cousins help turn tofu into *sufu*, a creamy, cheese-like treat.",
