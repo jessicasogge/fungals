@@ -31,9 +31,9 @@ describe('the family tree page', () => {
     expect(document.querySelector('.tree-trail').hidden).toBe(true);
     expect(document.querySelector('.tree-note').hidden).toBe(true);
     expect([...document.querySelectorAll('.tree-branch')].map((b) => b.dataset.branch)).toEqual(['chytrids', 'pin', 'dikarya']);
-    // Every gal but Bea, the only chytrid, and Poppy, the only pin mold.
-    expect(branch('dikarya').querySelector('.tree-count').textContent).toBe(`${GALS.length - 3} gals ›`);
-    expect(branch('dikarya').querySelectorAll('.tree-faces .gal-icon')).toHaveLength(GALS.length - 3);
+    // Every gal but Bea, the only chytrid, and the three pin molds.
+    expect(branch('dikarya').querySelector('.tree-count').textContent).toBe(`${GALS.length - 4} gals ›`);
+    expect(branch('dikarya').querySelectorAll('.tree-faces .gal-icon')).toHaveLength(GALS.length - 4);
     expect(document.querySelector('.loading-overlay').hidden).toBe(true);
   });
 

@@ -179,4 +179,10 @@ export const QUIZ_FACTS = {
     "Camille's species is named for Camembert cheese, which is named for a Normandy village.",
     "Camille's wild relatives are gray-green, but cheesemakers chose white ones like her.",
   ],
+  molly: [
+    "Molly's side branches curl like hooks, which gave her species name, *circinelloides*.",
+    "Molly's mold stalks branch, and each hooked branch ends in its own round spore pod.",
+    "Scientists use Molly as a model for how fungi make and store oils.",
+    "Molly's relatives help make *sufu*, a creamy, cheese-like fermented tofu.",
+  ],
 };
