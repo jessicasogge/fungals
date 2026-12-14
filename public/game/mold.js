@@ -42,6 +42,7 @@ export function colonyRadius(seconds, { full = GAME.COLONY_FULL, grow = GAME.COL
 // on the side facing the light (--lean, 0 to 1). `velvety` (Allie): it
 // darkens to a velvety olive-brown. `rind` (Camille): snow-white colonies
 // that merge into one rind where they touch (the layer casts one shadow).
+// `ringed` (Tessa): it ripens in green rings, from the middle out.
 // Positions and sizes use fractions of the dish radius.
 export const DROPS = [
   // Where each drop sits on the colony (percent across and down), and how
@@ -123,7 +124,7 @@ export function moldColonies({
   layer, disks = [], nutrients, colors, drops = false, wrinkled = false, powdery = false, caps = false,
   pods = false, onBurst = () => {}, fast = false, tufts = false, inky = false,
   pinheads = false, glowing = false, pearly = false, staining = false,
-  leaning = false, velvety = false, rind = false,
+  leaning = false, velvety = false, rind = false, ringed = false,
 }) {
   const colonies = [];
   // Camille's rind: one shadow around all her colonies, so touching ones merge.
@@ -169,7 +170,7 @@ export function moldColonies({
       el.className = ['colony', wrinkled && 'wrinkled', powdery && 'powdery', caps && 'cottony', pods && 'pod',
         tufts && 'fiery', inky && 'inky', pinheads && 'pinned', glowing && 'glowing',
         pearly && 'pearly', staining && 'staining',
-        leaning && 'leaning', velvety && 'velvety', rind && 'rind'].filter(Boolean).join(' ');
+        leaning && 'leaning', velvety && 'velvety', rind && 'rind', ringed && 'ringed'].filter(Boolean).join(' ');
       el.setAttribute('aria-hidden', 'true');
       el.style.setProperty('--spores', colors.spores);
       // A slightly uneven edge, different for each colony.
@@ -370,6 +371,7 @@ export function playMold(galEl, species, nutrients, disks, { level = 1, target =
     leaning: Boolean(species.leaning),
     velvety: Boolean(species.velvety),
     rind: Boolean(species.rind),
+    ringed: Boolean(species.ringed),
     pods: Boolean(species.pods), onBurst: (pod) => swimmers.release(pod.fx, pod.fy, pod.r),
   });
 

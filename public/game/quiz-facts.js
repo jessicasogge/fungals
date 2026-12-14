@@ -184,5 +184,11 @@ export const QUIZ_FACTS = {
     "Molly's mold stalks branch, and each hooked branch ends in its own round spore pod.",
     "Scientists use Molly as a model for how fungi make and store oils.",
     "Molly's relatives help make *sufu*, a creamy, cheese-like fermented tofu.",
+  ],  tessa: [
+    "Tessa's enzymes help make stonewashed jeans soft and faded.",
+    "Tessa was first found eating cotton army tents in the Solomon Islands.",
+    "Tessa's branches pair up on her stalk like a tiny green pine tree.",
+    "Tessa grows across agar in bright green rings.",
   ],
+
 };

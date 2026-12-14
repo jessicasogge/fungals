@@ -54,7 +54,7 @@ export const TREE = {
                 {
                   id: 'flask', name: 'Flask fungi', sci: 'Sordariomycetes',
                   note: 'Many make their spores in flask-shaped bodies.',
-                  kids: gals('rosie', 'ember', 'quinn'),
+                  kids: gals('rosie', 'ember', 'quinn', 'tessa'),
                 },
               ],
             },

@@ -507,6 +507,10 @@ a.gal-card:active {
   background: rgba(246, 228, 241, 0.9);
 }
 
+.tessa {
+  background: rgba(222, 244, 220, 0.9);
+}
+
 .allie {
   background: rgba(240, 232, 210, 0.9);
 }
@@ -1930,6 +1934,17 @@ body:not(.picker-page) .signature {
   box-shadow:
     0 0 0 1px rgba(165, 104, 10, 0.2),
     0 0 5px 2px rgba(255, 255, 255, 0.95);
+}
+
+/* Tessa's colonies (mold.js): ripen in green rings, from the middle out,
+   with a white fluffy edge. */
+.colony.ringed {
+  background:
+    radial-gradient(circle, transparent 0 calc(var(--ripe, 0%) * 0.9), #f4f9f2 var(--ripe, 0%) 70%,
+      #fdfefd 90%, rgba(255, 255, 255, 0.8) 100%),
+    repeating-radial-gradient(circle, color-mix(in srgb, var(--spores, #3fa83c) 85%, white) 0 6%,
+      color-mix(in srgb, var(--spores, #3fa83c) 30%, white) 9% 14%, color-mix(in srgb, var(--spores, #3fa83c) 85%, white) 17%),
+    #f4f9f2;
 }
 
 /* Allie's colonies (mold.js): darken to a velvety olive-brown. */

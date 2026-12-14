@@ -1068,7 +1068,35 @@ export const GALS = [
       <circle cx="100" cy="100" r="42" fill="#ecc8e2" stroke="#8a4f7d" stroke-width="4" />
       ${face(100, 104, '#4a2442')}
     `,
+  },  // Tessa: Trichoderma reesei, the blue jeans mold: a stalk with paired side
+  // branches, longest at the bottom like a little pine tree, each ending in
+  // bottle-shaped tips holding sticky green balls of spores, and her face on
+  // the big spore ball at the top. In the dish she plays like Fumi (see
+  // mold.js), and her colonies ripen in green rings.
+  {
+    id: 'tessa',
+    name: 'Tessa',
+    looks: 'a green Trichoderma reesei mold: a stalk with paired branches like a little pine tree, each ending in green balls of spores',
+    motion: 'bob',
+    frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    art: `
+  <!-- her stalk and its paired side branches, longest at the bottom like a little pine tree: outline, then fill -->
+  <path class="bleed" d="M 100 190 L 100 92 M 100 172 Q 72 170 44 148 M 100 172 Q 128 170 156 148 M 100 148 Q 76.5 146 53 124 M 100 148 Q 123.5 146 147 124 M 100 124 Q 82 122 64 100 M 100 124 Q 118 122 136 100" fill="none" stroke="#1a8c22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="bleed" d="M 100 190 L 100 92 M 100 172 Q 72 170 44 148 M 100 172 Q 128 170 156 148 M 100 148 Q 76.5 146 53 124 M 100 148 Q 123.5 146 147 124 M 100 124 Q 82 122 64 100 M 100 124 Q 118 122 136 100" fill="none" stroke="#ddf6df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- bottle-shaped tips (phialides), each holding a sticky green ball of spores -->
+  <path d="M 44 148 L 37.1 144 M 44 148 L 43.3 140 M 156 148 L 162.9 144 M 156 148 L 156.7 140 M 53 124 L 46.1 120 M 53 124 L 52.3 116 M 147 124 L 153.9 120 M 147 124 L 147.7 116 M 64 100 L 57.1 96 M 64 100 L 63.3 92 M 136 100 L 142.9 96 M 136 100 L 136.7 92" fill="none" stroke="#1a8c22" stroke-width="4" stroke-linecap="round" />
+  <g fill="#4cb84a" stroke="#1a8c22" stroke-width="2"><circle cx="32.3" cy="141.3" r="7" /><circle cx="42.8" cy="134.6" r="7" /><circle cx="167.7" cy="141.3" r="7" /><circle cx="157.2" cy="134.6" r="7" /><circle cx="41.3" cy="117.3" r="7" /><circle cx="51.8" cy="110.6" r="7" /><circle cx="158.7" cy="117.3" r="7" /><circle cx="148.2" cy="110.6" r="7" /><circle cx="52.3" cy="93.3" r="7" /><circle cx="62.8" cy="86.6" r="7" /><circle cx="147.7" cy="93.3" r="7" /><circle cx="137.2" cy="86.6" r="7" /></g>
+  <!-- her big spore ball at the top, with her face -->
+  <circle cx="100" cy="62" r="32" fill="#ddf6df" stroke="#1a8c22" stroke-width="4" />
+  ${face(100, 62, '#0c4a12')}
+    `,
+    dishArt: `
+      <!-- one small, round spore -->
+      <circle cx="100" cy="100" r="42" fill="#ddf6df" stroke="#1a8c22" stroke-width="4" />
+      ${face(100, 104, '#0c4a12')}
+    `,
   },
+
 ];
 
 // The home row shows at most HOME_MAX gals, so not every gal is on it.
