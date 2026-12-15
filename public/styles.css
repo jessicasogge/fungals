@@ -1940,7 +1940,7 @@ body:not(.picker-page) .signature {
    with a white fluffy edge. */
 .colony.ringed {
   background:
-    radial-gradient(circle, transparent 0 calc(var(--ripe, 0%) * 0.9), #f4f9f2 var(--ripe, 0%) 70%,
+    radial-gradient(circle, transparent 0 calc(var(--ripe, 0%) * 0.72), #f4f9f2 calc(var(--ripe, 0%) * 1.15) 70%,
       #fdfefd 90%, rgba(255, 255, 255, 0.8) 100%),
     repeating-radial-gradient(circle, color-mix(in srgb, var(--spores, #3fa83c) 85%, white) 0 6%,
       color-mix(in srgb, var(--spores, #3fa83c) 30%, white) 9% 14%, color-mix(in srgb, var(--spores, #3fa83c) 85%, white) 17%),
