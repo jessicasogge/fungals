@@ -799,7 +799,7 @@ export const SPECIES = {
       "Tessa is a fast mold that spreads across agar in bright green rings.",
       "Tessa's enzymes help give stonewashed jeans their soft, faded look.",
       "Tessa's enzymes break down cellulose, the tough stuff in plant walls.",
-      "Tessa was first found munching on cotton army tents in the Solomon Islands.",
+      "Tessa was first found munching on army tent canvas in the Solomon Islands.",
       "Tessa's species name, *reesei*, honors Elwyn Reese, the scientist who studied her.",
       "Tessa's genus name, *Trichoderma*, means \"hair skin\" in Greek.",
       "Tessa's spores sit in sticky green balls at the tips of bottle-shaped branches.",
