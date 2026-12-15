@@ -441,6 +441,17 @@ describe("Allie's colonies", () => {
   });
 });
 
+describe("Tessa's colonies", () => {
+  it('ripen in green rings', () => {
+    const layer = document.createElement('div');
+    document.querySelector('.agar').append(layer);
+    const colonies = moldColonies({ layer, nutrients: fakeNutrients(), colors: SPECIES.tessa.colors, ringed: true });
+    const colony = colonies.plant(0, 0);
+    expect(colony.el.classList).toContain('ringed');
+    expect(colony.el.style.getPropertyValue('--spores')).toBe(SPECIES.tessa.colors.spores);
+  });
+});
+
 describe("Camille's colonies", () => {
   it('merge into one white rind: one shadow around the whole layer', () => {
     const layer = document.createElement('div');

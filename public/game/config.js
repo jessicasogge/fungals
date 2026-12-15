@@ -794,7 +794,36 @@ export const SPECIES = {
       { code: 'POS', name: 'posaconazole', zone: 17 },
       { code: 'ITC', name: 'itraconazole', zone: 12 },
     ],
+  },  tessa: {
+    facts: [
+      "Tessa is a fast mold that spreads across agar in bright green rings.",
+      "Tessa's enzymes help give stonewashed jeans their soft, faded look.",
+      "Tessa's enzymes break down cellulose, the tough stuff in plant walls.",
+      "Tessa was first found munching on army tent canvas in the Solomon Islands.",
+      "Tessa's species name, *reesei*, honors Elwyn Reese, the scientist who studied her.",
+      "Tessa's genus name, *Trichoderma*, means \"hair skin\" in Greek.",
+      "Tessa's spores sit in sticky green balls at the tips of bottle-shaped branches.",
+      "Tessa's branches pair up on her stalk, longest at the bottom, like a tiny pine tree.",
+      "Tessa's cousins guard plant roots by attacking harmful molds.",
+      "Tessa's enzymes help turn plant scraps into sugar for making fuel.",
+    ],
+    scientific: 'Trichoderma reesei',
+    color: '#1a8c22', // for her name above the dish
+    kind: 'mold',
+    // Her colonies ripen in green rings, the way she grows on agar (see mold.js).
+    ringed: true,
+    colors: { fill: '#ddf6df', stroke: '#1a8c22', highlight: '#ffffff', dark: '#0c4a12', spores: '#3fa83c' },
+    // There are no standard disk sizes for Trichoderma, so these are
+    // estimates. Terbinafine works best on her; she shrugs off fluconazole
+    // (no disk for it), and itraconazole barely touches her.
+    antifungals: [
+      { code: 'TRB', name: 'terbinafine', zone: 27 },
+      { code: 'VOR', name: 'voriconazole', zone: 19 },
+      { code: 'AMB', name: 'amphotericin B', zone: 15 },
+      { code: 'POS', name: 'posaconazole', zone: 12 },
+    ],
   },
+
   fumi: {
     facts: [
       "Fumi's species name, *fumigatus*, means \"smoky,\" for her smoky grey-green colonies.",
