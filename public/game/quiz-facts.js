@@ -188,7 +188,7 @@ export const QUIZ_FACTS = {
     "Tessa's enzymes help make stonewashed jeans soft and faded.",
     "Tessa was first found eating cotton army tents in the Solomon Islands.",
     "Tessa's branches pair up on her stalk like a tiny green pine tree.",
-    "Tessa grows across agar in bright green rings.",
+    "Tessa's species name, *reesei*, honors Elwyn Reese, who studied her for the US Army.",
   ],
 
 };
