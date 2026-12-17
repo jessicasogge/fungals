@@ -697,6 +697,46 @@ export const GALS = [
       ${face(100, 104, '#4f0b55')}
     `,
   },
+  // Claudia: Cladochytrium replicatum, a pond chytrid: her face on a round
+  // spore pod with a short spout, sitting on a thread network that creeps
+  // through the agar, with more pods and a spindle-shaped swelling along it
+  // and fine threads reaching down. In the dish she plays like Bea.
+  {
+    id: 'claudia',
+    name: 'Claudia',
+    looks: 'a violet Cladochytrium chytrid: a round spore pod with a little spout, sitting on a creeping thread with more small pods along it',
+    motion: 'bob',
+    frames: { home: '10 10 180 180', picker: '14 14 172 172', dish: '50 50 100 100' },
+    art: `
+  <!-- fine threads reaching down into the agar, thinning to hair-fine tips -->
+  <path class="bleed" d="M 52 149 Q 48.3 154.9 48.4 162.5 M 124 152 Q 123.7 159.5 127.9 166.5" fill="none" stroke="#6823c7" stroke-width="2.60" stroke-linecap="round" />
+  <path class="bleed" d="M 48.4 162.5 Q 47.8 167.4 50.2 172.1 M 48.4 162.5 Q 44.6 165.1 42.8 169.7 M 127.9 166.5 Q 130 171.3 134.7 174.4 M 127.9 166.5 Q 125.8 170.9 126.5 176.1" fill="none" stroke="#6823c7" stroke-width="1.56" stroke-linecap="round" />
+  <path class="bleed" d="M 50.2 172.1 Q 51.3 175.4 54.3 177.7 M 50.2 172.1 Q 48.7 174.9 48.9 178.4 M 42.8 169.7 Q 41.2 172.5 41.4 175.9 M 42.8 169.7 Q 39.9 170.3 37.6 172.6 M 134.7 174.4 Q 137.5 176.8 141.5 177.4 M 134.7 174.4 Q 134.8 177.9 136.8 180.9 M 126.5 176.1 Q 126.6 179.6 128.6 182.6 M 126.5 176.1 Q 124.2 178.3 123.3 181.6" fill="none" stroke="#6823c7" stroke-width="0.94" stroke-linecap="round" />
+  <path class="bleed" d="M 170 149 Q 167.7 154.6 169 161" fill="none" stroke="#6823c7" stroke-width="2.20" stroke-linecap="round" />
+  <path class="bleed" d="M 169 161 Q 169.2 165.1 171.9 168.8 M 169 161 Q 166.2 163.7 165.3 167.8" fill="none" stroke="#6823c7" stroke-width="1.32" stroke-linecap="round" />
+  <path class="bleed" d="M 171.9 168.8 Q 173.4 171.4 176.2 172.9 M 171.9 168.8 Q 171 171.4 171.7 174.3 M 165.3 167.8 Q 164.4 170.4 165.1 173.3 M 165.3 167.8 Q 163 168.8 161.4 171" fill="none" stroke="#6823c7" stroke-width="0.79" stroke-linecap="round" />
+  <!-- her thread network (rhizomycelium), creeping through the agar: outline, then fill -->
+  <path class="bleed" d="M 14 150 C 40 142 62 156 86 149 C 106 143 122 156 148 150 C 164 146 176 152 188 148" fill="none" stroke="#6823c7" stroke-width="8" stroke-linecap="round" />
+  <path class="bleed" d="M 14 150 C 40 142 62 156 86 149 C 106 143 122 156 148 150 C 164 146 176 152 188 148" fill="none" stroke="#e9dff6" stroke-width="3.6" stroke-linecap="round" />
+  <!-- a spindle-shaped swelling along the thread -->
+  <ellipse cx="148" cy="150" rx="9" ry="5.5" fill="#e9dff6" stroke="#6823c7" stroke-width="3" transform="rotate(-8 148 150)" />
+  <!-- more spore pods growing along the same thread -->
+  <circle cx="34" cy="134" r="11" fill="#b493e6" stroke="#6823c7" stroke-width="3" />
+  <circle cx="174" cy="136" r="9" fill="#b493e6" stroke="#6823c7" stroke-width="3" />
+  <!-- her short, wide spout, where the swimmers pour out -->
+  <path d="M 127 71 L 137 61" fill="none" stroke="#6823c7" stroke-width="15" stroke-linecap="round" />
+  <path d="M 127 71 L 137 61" fill="none" stroke="#e9dff6" stroke-width="7" stroke-linecap="round" />
+  <!-- her round spore pod (sporangium), sitting on the thread, with her face -->
+  <circle cx="98" cy="100" r="46" fill="#e9dff6" stroke="#6823c7" stroke-width="4" />
+  ${face(98, 100, '#33105f')}
+    `,
+    // Her tail sticks out behind her, like Bea's (styles.css lets it show).
+    dishArt: `
+      <path class="tail" d="M 58 104 C 46 96 38 116 26 106 C 16 98 8 112 -2 104" fill="none" stroke="#6823c7" stroke-width="6" stroke-linecap="round" />
+      <circle cx="100" cy="100" r="42" fill="#e9dff6" stroke="#6823c7" stroke-width="4" />
+      ${face(100, 104, '#33105f')}
+    `,
+  },
   // Ember: Neurospora intermedia, the fire mold that blooms on burnt
   // sugarcane: her face on a slightly wider stretch of stalk, which splits
   // above into uneven branches carrying chains of orange spores at different

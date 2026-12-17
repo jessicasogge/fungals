@@ -11,7 +11,7 @@ export const TREE = {
     {
       id: 'chytrids', name: 'Chytrids', sci: 'Chytridiomycota',
       note: 'One of the earliest branches of the fungal family tree.',
-      kids: gals('bea'),
+      kids: gals('bea', 'claudia'),
     },
     {
       id: 'pin', name: 'Pin molds', sci: 'Mucoromycota',

@@ -475,6 +475,10 @@ a.gal-card:active {
   background: rgba(240, 212, 248, 0.85);
 }
 
+.claudia {
+  background: rgba(228, 216, 250, 0.9);
+}
+
 .ember {
   background: rgba(255, 214, 170, 0.8);
 }
@@ -1775,13 +1779,15 @@ body:not(.picker-page) .signature {
   to { transform: rotate(14deg); }
 }
 
-/* Bea's tail sticks out behind her, past the edge of her drawing, and
-   wiggles as she swims. */
-.dish-gal[data-gal='bea'] {
+/* Bea's and Claudia's tails stick out behind them, past the edge of their
+   drawings, and wiggle as they swim. */
+.dish-gal[data-gal='bea'],
+.dish-gal[data-gal='claudia'] {
   overflow: visible;
 }
 
-.dish-gal[data-gal='bea'] .tail {
+.dish-gal[data-gal='bea'] .tail,
+.dish-gal[data-gal='claudia'] .tail {
   transform-origin: 58px 104px;
   animation: bea-tail 0.5s ease-in-out infinite alternate;
 }
@@ -2025,7 +2031,8 @@ body:not(.picker-page) .signature {
   }
 
   .colonies .swimmer::after,
-  .dish-gal[data-gal='bea'] .tail {
+  .dish-gal[data-gal='bea'] .tail,
+  .dish-gal[data-gal='claudia'] .tail {
     animation: none;
   }
 }

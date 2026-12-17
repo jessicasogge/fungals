@@ -101,6 +101,12 @@ export const QUIZ_FACTS = {
     "Bea's species name, *dendrobatidis*, refers to the poison dart frogs she was found on.",
     "Bea causes chytridiomycosis, a skin disease that disrupts water and salt balance."
   ],
+  claudia: [
+    "Claudia is a pond chytrid that feeds on dead leaves and stems.",
+    "Claudia grows many spore pods along one creeping thread.",
+    "Claudia's genus name, *Cladochytrium*, means \"branched little pot.\"",
+    "Claudia's swimmers pour out of her pods through a little spout.",
+  ],
   ember: [
     "Ember quickly grows on scorched sugarcane after a fire.",
     "In Indonesia, Ember ferments soy pulp into a food called red oncom.",
