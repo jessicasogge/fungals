@@ -102,10 +102,10 @@ export const QUIZ_FACTS = {
     "Bea causes chytridiomycosis, a skin disease that disrupts water and salt balance."
   ],
   claudia: [
-    "Claudia is a pond chytrid that feeds on dead leaves and stems.",
-    "Claudia grows many spore pods along one creeping thread.",
+    "Claudia grows many spore pods along her branching threads, not just one.",
     "Claudia's genus name, *Cladochytrium*, means \"branched little pot.\"",
-    "Claudia's swimmers pour out of her pods through a little spout.",
+    "Claudia's threads have little spindle-shaped swellings along them.",
+    "Karling described Claudia's species in 1931, long after her genus was named.",
   ],
   ember: [
     "Ember quickly grows on scorched sugarcane after a fire.",
