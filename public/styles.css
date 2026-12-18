@@ -1779,8 +1779,7 @@ body:not(.picker-page) .signature {
   to { transform: rotate(14deg); }
 }
 
-/* Bea's and Claudia's tails stick out behind them, past the edge of their
-   drawings, and wiggle as they swim. */
+/* Chytrid tails overflow and wiggle. */
 .dish-gal[data-gal='bea'],
 .dish-gal[data-gal='claudia'] {
   overflow: visible;

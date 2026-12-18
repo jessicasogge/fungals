@@ -494,12 +494,10 @@ export const SPECIES = {
     scientific: 'Cladochytrium replicatum',
     color: '#6823c7', // for her name above the dish
     kind: 'mold',
-    // Like Bea, her spores settle into round pods that burst into little
-    // swimmers, which start new pods on their own (see mold.js).
+    // Pods burst into swimmers, like Bea's (see mold.js).
     pods: true,
     colors: { fill: '#e9dff6', stroke: '#6823c7', highlight: '#ffffff', dark: '#33105f', spores: '#9a6fe0' },
-    // Nobody tests Cladochytrium against antifungals, so these are
-    // estimates, borrowed from what works on chytrids like Bea.
+    // Estimates: Cladochytrium is untested, so borrowed from chytrids.
     antifungals: [
       { code: 'ITC', name: 'itraconazole', zone: 26 },
       { code: 'TRB', name: 'terbinafine', zone: 22 },
