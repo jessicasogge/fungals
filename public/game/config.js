@@ -478,6 +478,33 @@ export const SPECIES = {
       { code: 'FLC', name: 'fluconazole', zone: 14 },
     ],
   },
+  claudia: {
+    facts: [
+      "Claudia is a chytrid, a fungus whose spores swim with one tail each.",
+      "Claudia lives in ponds and wet soil, feeding on dead leaves and stems.",
+      "Claudia's genus name, *Cladochytrium*, means \"branched little pot.\"",
+      "Claudia grows a network of threads that creeps through the plant bits she eats.",
+      "Claudia makes many spore pods along her threads, not just one like Bea.",
+      "Claudia's threads have little spindle-shaped swellings along them.",
+      "Claudia's spore pods let their swimmers out through a little spout.",
+      "Claudia helps break down plants in water, so their food goes back to the pond.",
+      "Claudia can be grown in the lab on agar, with bits of plant to feed on.",
+      "Scientists study chytrids like Claudia to learn how early fungi lived.",
+    ],
+    scientific: 'Cladochytrium replicatum',
+    color: '#6823c7', // for her name above the dish
+    kind: 'mold',
+    // Pods burst into swimmers, like Bea's (see mold.js).
+    pods: true,
+    colors: { fill: '#e9dff6', stroke: '#6823c7', highlight: '#ffffff', dark: '#33105f', spores: '#9a6fe0' },
+    // Estimates: Cladochytrium is untested, so borrowed from chytrids.
+    antifungals: [
+      { code: 'ITC', name: 'itraconazole', zone: 26 },
+      { code: 'TRB', name: 'terbinafine', zone: 22 },
+      { code: 'VOR', name: 'voriconazole', zone: 19 },
+      { code: 'AMB', name: 'amphotericin B', zone: 16 },
+    ],
+  },
   ember: {
     facts: [
       "Ember can quickly colonize burnt sugarcane after a fire.",

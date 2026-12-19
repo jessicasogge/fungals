@@ -31,22 +31,27 @@ describe('the family tree page', () => {
     expect(document.querySelector('.tree-trail').hidden).toBe(true);
     expect(document.querySelector('.tree-note').hidden).toBe(true);
     expect([...document.querySelectorAll('.tree-branch')].map((b) => b.dataset.branch)).toEqual(['chytrids', 'pin', 'dikarya']);
-    // Every gal but Bea, the only chytrid, and the three pin molds.
-    expect(branch('dikarya').querySelector('.tree-count').textContent).toBe(`${GALS.length - 4} gals ›`);
-    expect(branch('dikarya').querySelectorAll('.tree-faces .gal-icon')).toHaveLength(GALS.length - 4);
+    // Every gal but the two chytrids, Bea and Claudia, and the three pin molds.
+    expect(branch('dikarya').querySelector('.tree-count').textContent).toBe(`${GALS.length - 5} gals ›`);
+    expect(branch('dikarya').querySelectorAll('.tree-faces .gal-icon')).toHaveLength(GALS.length - 5);
     expect(document.querySelector('.loading-overlay').hidden).toBe(true);
   });
 
   it("goes in one branch at a time, showing each one's science name", async () => {
     await open();
     expect(branch('chytrids').querySelector('.tree-branch-name').textContent).toBe('Chytrids Chytridiomycota');
-    expect(branch('chytrids').querySelector('.tree-count').textContent).toBe('1 gal ›');
+    expect(branch('chytrids').querySelector('.tree-count').textContent).toBe('2 gals ›');
     branch('dikarya').click();
     branch('club').click();
     expect(trail()).toEqual(['Fungi', 'Dikarya', 'Club fungi']);
     expect(document.querySelector('.tree-trail').hidden).toBe(false);
     expect(note()).toBe('Make their spores on tiny club-shaped cells.');
     expect(document.querySelector('.tree-view > div').className).toContain('tree-branches');
+  });
+
+  it('counts one gal in the singular', async () => {
+    await open('#sac');
+    expect(branch('fission').querySelector('.tree-count').textContent).toBe('1 gal ›');
   });
 
   it('shows the gals at the tip of a branch, in her own color', async () => {
