@@ -41,6 +41,12 @@ export const QUIZ_FACTS = {
     "By D-Day in 1944, enough of Penelope's penicillin was made to treat wounded soldiers.",
     "Penelope's cousins make blue cheese like Roquefort and the white rind on Brie.",
   ],
+  isla: [
+    "Isla is the blue mold that spoils oranges, lemons and limes.",
+    "Isla's species name, *italicum*, means \"Italian.\"",
+    "Isla can spread from one moldy orange to the healthy ones it touches.",
+    "Isla keeps growing in the fridge, so she spoils fruit kept cold.",
+  ],
   miri: [
     "Miri is the koji mold, grown on steamed rice or soybeans to make soy sauce and miso.",
     "Miri helps brew sake by turning the starch in rice into sugar that yeast can ferment.",

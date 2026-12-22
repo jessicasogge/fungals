@@ -270,6 +270,64 @@ export const GALS = [
       ${face(100, 104, '#26385a')}
     `,
   },
+  // Isla: Penicillium italicum, the blue mold on citrus.
+  {
+    id: 'isla',
+    name: 'Isla',
+    looks: 'a navy Penicillium italicum mold: her face on a tapering stalk that branches into a brush of upright blue spore chains',
+    motion: 'bob',
+    frames: { home: '10 16 180 180', picker: '14 18 172 172', dish: '50 50 100 100' },
+    art: `
+      <!-- brush (penicillus): branches, then spore chains -->
+      <path d="M 100 120 L 84 104 M 100 120 L 100 100 M 100 120 L 116 104 M 84 104 L 72 92 L 68.7 85.8 M 84 104 L 86 89 L 84.3 82.2 M 100 100 L 95 86 L 94.4 79 M 100 100 L 105 86 L 105.6 79 M 116 104 L 114 89 L 115.7 82.2 M 116 104 L 128 92 L 131.3 85.8 " fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 100 120 L 84 104 M 100 120 L 100 100 M 100 120 L 116 104 M 84 104 L 72 92 L 68.7 85.8 M 84 104 L 86 89 L 84.3 82.2 M 100 100 L 95 86 L 94.4 79 M 100 100 L 105 86 L 105.6 79 M 116 104 L 114 89 L 115.7 82.2 M 116 104 L 128 92 L 131.3 85.8 " fill="none" stroke="#dce4f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="66.4" cy="81.4" r="4.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="62.1" cy="73.5" r="4.5" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="57.9" cy="65.5" r="4.3" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="53.7" cy="57.6" r="4.1" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="49.5" cy="49.6" r="3.9" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="45.2" cy="41.7" r="3.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="83.1" cy="77.4" r="4.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="80.9" cy="68.6" r="4.5" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="78.7" cy="59.9" r="4.3" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="76.6" cy="51.2" r="4.1" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="74.4" cy="42.4" r="3.9" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="72.2" cy="33.7" r="3.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="94" cy="74" r="4.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="93.2" cy="65.1" r="4.5" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="92.4" cy="56.1" r="4.3" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="91.6" cy="47.1" r="4.1" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="90.8" cy="38.2" r="3.9" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="90" cy="29.2" r="3.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="106" cy="74" r="4.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="106.8" cy="65.1" r="4.5" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="107.6" cy="56.1" r="4.3" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="108.4" cy="47.1" r="4.1" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="109.2" cy="38.2" r="3.9" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="110" cy="29.2" r="3.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="116.9" cy="77.4" r="4.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="119.1" cy="68.6" r="4.5" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="121.3" cy="59.9" r="4.3" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="123.4" cy="51.2" r="4.1" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="125.6" cy="42.4" r="3.9" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="127.8" cy="33.7" r="3.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="133.6" cy="81.4" r="4.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="137.9" cy="73.5" r="4.5" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="142.1" cy="65.5" r="4.3" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="146.3" cy="57.6" r="4.1" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="150.5" cy="49.6" r="3.9" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+      <circle cx="154.8" cy="41.7" r="3.7" fill="#7d99d8" stroke="#1e3a8a" stroke-width="1.8" />
+  
+      <!-- stalk -->
+      <path class="bleed" d="M 64 200 C 64 156 92 146 95 120 L 105 120 C 108 146 136 156 136 200 Z" fill="#dce4f5" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round" />
+      ${face(100, 162, '#0f1d4a')}
+    `,
+    dishArt: `
+      <!-- an oval spore -->
+      <ellipse cx="100" cy="100" rx="44" ry="36" fill="#c4d2f0" stroke="#1e3a8a" stroke-width="4" />
+      ${face(100, 103, '#0f1d4a')}
+    `,
+  },
   // Miri (Aspergillus oryzae): koji mold behind soy sauce, miso, and sake.
   // Fumi's cousin, with a round golden spore head on a tall bumpy stalk.
   // Plays like Fumi in dishArt/mold.js: spore-guided colonies.
