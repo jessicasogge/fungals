@@ -917,6 +917,32 @@ export const SPECIES = {
       { code: 'CAS', name: 'caspofungin', zone: 16 },
     ],
   },
+  isla: {
+    facts: [
+      "Isla is the blue mold that grows on old oranges, lemons and limes.",
+      "Isla's species name, *italicum*, means \"Italian.\"",
+      "Isla gets into fruit through tiny cuts and scrapes in the peel.",
+      "Isla can spread from a moldy orange to the healthy ones touching it.",
+      "Isla still grows in the fridge, so she spoils fruit kept cold.",
+      "Isla's cousin, the green mold *Penicillium digitatum*, often shows up on the same fruit.",
+      "Isla's stalks can bundle together into little tufts on fruit.",
+      "Isla's spores grow in chains on brush-shaped stalks, like Penelope's and Camille's.",
+      "Isla's colonies on agar are blue-green and velvety, with a white edge.",
+      "Fruit packers wash and wax oranges to help keep Isla away.",
+      "Isla is a sac fungus, in the same big group as Penelope, Camille and Fumi.",
+    ],
+    scientific: 'Penicillium italicum',
+    color: '#172554', // for her name above the dish
+    kind: 'mold',
+    colors: { fill: '#dce4f5', stroke: '#1e3a8a', highlight: '#ffffff', dark: '#0f1d4a', spores: '#4a6cc4' },
+    // Estimated zones. No fluconazole: she shrugs it off.
+    antifungals: [
+      { code: 'POS', name: 'posaconazole', zone: 25 },
+      { code: 'VOR', name: 'voriconazole', zone: 22 },
+      { code: 'ITC', name: 'itraconazole', zone: 19 },
+      { code: 'AMB', name: 'amphotericin B', zone: 14 },
+    ],
+  },
   miri: {
     facts: [
       "Miri is koji mold, grown on rice and soybeans to make miso and soy sauce.",
