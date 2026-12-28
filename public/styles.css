@@ -435,6 +435,10 @@ a.gal-card:active {
   background: rgba(214, 226, 238, 0.75);
 }
 
+.isla {
+  background: rgba(214, 224, 248, 0.9);
+}
+
 .miri {
   background: rgba(247, 230, 160, 0.6);
 }
