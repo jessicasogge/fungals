@@ -44,8 +44,8 @@ export const QUIZ_FACTS = {
   isla: [
     "Isla is the blue mold that spoils oranges, lemons and limes.",
     "Isla's species name, *italicum*, means \"Italian.\"",
-    "Isla can spread from one moldy orange to the healthy ones it touches.",
-    "Isla keeps growing in the fridge, so she spoils fruit kept cold.",
+    "Wehmer gave Isla her species name in 1894.",
+    "Isla's green-spored cousin, Penicillium digitatum, often rots the same fruit.",
   ],
   miri: [
     "Miri is the koji mold, grown on steamed rice or soybeans to make soy sauce and miso.",
